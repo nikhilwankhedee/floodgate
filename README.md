@@ -6,9 +6,10 @@
 
 **Event:** CMR Hackfest 4.0, Problem Statement #10
 
-**Status:** P0 only. The four frozen source documents are in `docs/`. The safety
-spine is intentionally RED. No model code has been written. P1 starts only after
-the CTO replies "P0 accepted".
+**Status:** P0 accepted. The four frozen source documents are in `docs/`. The
+safety spine is intentionally RED. No model code has been written. P1 has not
+started and begins only when the CTO sends the P1 contract. Governance records:
+`docs/ENGINEERING_LOG.md`, `docs/CLAIM_LEDGER.md`, `docs/PROVENANCE.md`.
 
 ## Frozen sources
 
