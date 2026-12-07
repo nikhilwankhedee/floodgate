@@ -1,0 +1,23 @@
+{
+  "manifest_id": "noise_001",
+  "seed": 4204,
+  "start_event_time": "2024-09-16T00:00:00+05:30",
+  "end_event_time": "2024-09-20T00:00:00+05:30",
+  "faults": [
+    {
+      "type": "noise",
+      "nodes": [
+        "cwc-subarnarekha-ghatsila",
+        "cwc-subarnarekha-jamsholaghat"
+      ],
+      "severity": "partial",
+      "params": {
+        "sigma": 0.15,
+        "distribution": "gaussian"
+      }
+    }
+  ],
+  "rain_scenario": "heavy_cached",
+  "data_version": "cwc-nwdp-river-water-level-hourly-subarnarekha-2021-2025@2026-12-07",
+  "notes": "Gaussian sensor noise (sigma 0.15 m) on two mid/downstream stations. Tests that QC/fusion do not convert noise into false confidence."
+}

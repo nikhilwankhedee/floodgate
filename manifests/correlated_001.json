@@ -1,0 +1,28 @@
+{
+  "manifest_id": "correlated_001",
+  "seed": 4202,
+  "start_event_time": "2024-09-16T00:00:00+05:30",
+  "end_event_time": "2024-09-20T00:00:00+05:30",
+  "faults": [
+    {
+      "type": "correlated_gateway",
+      "nodes": [
+        "cwc-subarnarekha-adityapur",
+        "cwc-subarnarekha-saraikela",
+        "cwc-subarnarekha-chandil-dam"
+      ],
+      "severity": "full",
+      "params": {
+        "gateway_id": "gw-subernarekha-upstream-01",
+        "affected_nodes": [
+          "cwc-subarnarekha-adityapur",
+          "cwc-subarnarekha-saraikela",
+          "cwc-subarnarekha-chandil-dam"
+        ]
+      }
+    }
+  ],
+  "rain_scenario": "heavy_cached",
+  "data_version": "cwc-nwdp-river-water-level-hourly-subarnarekha-2021-2025@2026-12-07",
+  "notes": "Shared upstream gateway outage removes three neighbouring upstream stations at once, so their agreement cannot be counted as independent evidence. Drives T-COMMONMODE-01."
+}

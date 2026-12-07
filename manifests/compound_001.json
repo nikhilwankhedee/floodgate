@@ -1,0 +1,47 @@
+{
+  "manifest_id": "compound_001",
+  "seed": 4206,
+  "start_event_time": "2024-09-16T00:00:00+05:30",
+  "end_event_time": "2024-09-20T00:00:00+05:30",
+  "faults": [
+    {
+      "type": "correlated_gateway",
+      "nodes": [
+        "cwc-subarnarekha-adityapur",
+        "cwc-subarnarekha-saraikela"
+      ],
+      "severity": "full",
+      "params": {
+        "gateway_id": "gw-subernarekha-upstream-01",
+        "affected_nodes": [
+          "cwc-subarnarekha-adityapur",
+          "cwc-subarnarekha-saraikela"
+        ]
+      }
+    },
+    {
+      "type": "drift_bias",
+      "nodes": [
+        "cwc-subarnarekha-ghatsila"
+      ],
+      "severity": "full",
+      "params": {
+        "slope_per_hr": 0.01,
+        "start_offset": 0.0
+      }
+    },
+    {
+      "type": "stale_hold",
+      "nodes": [
+        "cwc-subarnarekha-jamshedpur"
+      ],
+      "severity": "full",
+      "params": {
+        "hold_hours": 6.0
+      }
+    }
+  ],
+  "rain_scenario": "heavy_cached",
+  "data_version": "cwc-nwdp-river-water-level-hourly-subarnarekha-2021-2025@2026-12-07",
+  "notes": "HERO scenario (T-COMPOUND-01, claim C1). Heavy cached rain over the real 2024-09-16..2024-09-20 Subarnarekha flood episode + shared upstream gateway outage on Adityapur/Saraikela + mid-catchment drift at Ghatsila + stale upstream Jamshedpur. Arm 1 is expected to keep high-confidence NO_WARNING; Arm 2 must abstain and let the hard rule fire."
+}

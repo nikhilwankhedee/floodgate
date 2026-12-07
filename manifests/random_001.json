@@ -1,0 +1,24 @@
+{
+  "manifest_id": "random_001",
+  "seed": 4201,
+  "start_event_time": "2024-09-16T00:00:00+05:30",
+  "end_event_time": "2024-09-20T00:00:00+05:30",
+  "faults": [
+    {
+      "type": "random_dropout",
+      "nodes": [
+        "cwc-subarnarekha-jamshedpur",
+        "cwc-subarnarekha-ghatsila",
+        "cwc-subarnarekha-jamsholaghat"
+      ],
+      "severity": "partial",
+      "params": {
+        "drop_prob": 0.15,
+        "independent": true
+      }
+    }
+  ],
+  "rain_scenario": "heavy_cached",
+  "data_version": "cwc-nwdp-river-water-level-hourly-subarnarekha-2021-2025@2026-12-07",
+  "notes": "Independent random dropout on three mid/downstream CWC stations during the 2024-09-16..2024-09-20 Subarnarekha flood episode (Rajghat peak 10.87 m on 2024-09-19). Fault draws are seeded by manifest.seed; replay seed is fixed separately by the harness."
+}

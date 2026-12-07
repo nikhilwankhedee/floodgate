@@ -1,0 +1,5 @@
+# Preserve every tracked file byte-for-byte.
+# The four frozen P0 documents must not be altered by end-of-line conversion on
+# checkout; disabling text conversion guarantees the committed bytes match the
+# working-tree bytes regardless of core.autocrlf.
+* -text

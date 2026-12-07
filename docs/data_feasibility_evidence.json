@@ -1,0 +1,161 @@
+{
+  "record": "FloodGate P0 data feasibility evidence",
+  "generated_at": "2026-12-07T00:00:00+05:30",
+  "generated_by": "P0 data-feasibility probes (HTTP GET only, no auth, no scraping beyond public endpoints)",
+  "catchment": {
+    "name": "Lower Subarnarekha at Rajghat",
+    "river": "Subarnarekha",
+    "states": ["Jharkhand", "Odisha", "West Bengal"],
+    "anchor_gauge_cwc": "Rajghat_1",
+    "anchor_gauge_indofloods": "INDOFLOODS-gauge-731",
+    "anchor_lat": 21.7678,
+    "anchor_lon": 87.1642,
+    "warning_level_m": 9.45,
+    "danger_level_m": 10.36,
+    "upstream_chain": [
+      "cwc-subarnarekha-chandil-dam",
+      "cwc-subarnarekha-adityapur",
+      "cwc-subarnarekha-saraikela",
+      "cwc-subarnarekha-jamshedpur",
+      "cwc-subarnarekha-ghatsila",
+      "cwc-subarnarekha-jamsholaghat",
+      "cwc-subarnarekha-fekoghat",
+      "cwc-subarnarekha-mathani"
+    ]
+  },
+  "decisions": {
+    "RESOLUTION_DECISION": "Stage = hourly (CWC telemetry). Rainfall = daily (INDOFLOODS event accumulations; IMD daily grid not directly verified). Event labels = hourly threshold-exceedance derived from CWC stage, cross-checked against INDOFLOODS daily historical events.",
+    "EVENT_DEFINITION": "Flood = at least one hourly CWC stage reading >= the gauge warning level. Severe flood = at least one hourly reading >= the gauge danger level. For Rajghat_1: warning 9.45 m, danger 10.36 m. Episode = maximal run of consecutive hourly readings above threshold; a gap of one or more readings below threshold closes the episode.",
+    "PIVOT_DECISION": "NORMAL (sub-daily)",
+    "PIVOT_JUSTIFICATION": "D1's fallback condition did not occur. A confirmed, downloadable, hourly CWC/NWDP stage series exists and was verified for the named catchment (71,737,418 bytes, 421,469 rows, 2021-01-01..2025-07-21). Therefore the project does not pivot to the rainfall + INDOFLOODS demonstrator. Sub-daily claims are limited to hourly stage and hourly derived threshold events; no minute-scale flash-flood claims are made because sub-daily rainfall and sub-daily INDOFLOODS event labels were not both verified (D2).",
+    "MINIMUM_EVENT_COUNT_DECLARED": 6,
+    "MINIMUM_EVENT_COUNT_BASIS": "6 danger-level episodes at Rajghat_1 in 2021-2025 (7 warning-level episodes). This is the binding constraint; row count is not."
+  },
+  "sources": [
+    {
+      "id": "cwc-nwdp-hourly-stage",
+      "name": "CWC River Water Level (Telemetry - Hourly), NWDP",
+      "url": "https://nwdp.nwic.gov.in/dataset/river-water-level-telemetry-hourly-central-water-commission-cwc",
+      "api": "https://nwdp.nwic.gov.in/api/3/action/package_show?id=river-water-level-telemetry-hourly-central-water-commission-cwc",
+      "status": "VERIFIED",
+      "http_status": 200,
+      "license": "Other (Open)",
+      "metadata_modified": "2026-12-07T00:46:57.242423",
+      "resource_count": 58,
+      "resources_used": [
+        {
+          "name": "River Water Level CWC Subernarekha (2021 - 2025) Telemetry Hourly",
+          "bytes": 71737418,
+          "data_rows": 421469,
+          "unique_stations": 22,
+          "first_event_time": "01-01-2021 00:00",
+          "last_event_time": "31-12-2025 14:00",
+          "coverage_note": "range is min..max event_time; the file is not guaranteed to be time-sorted",
+          "stage_column": "River Water Level Telemetry Hourly (meter)",
+          "encoding_note": "0 literal 0.0 values and 0 blank stage cells in this file; 31 large negative values across 7 stations (magnitudes 13.42-852.52 m), treated as invalid per ADR-0001"
+        },
+        {
+          "name": "River Water Level Telemetry Hourly CWC Subernarekha (1991-2020)",
+          "bytes": 30080205,
+          "data_rows": 177696,
+          "unique_stations": 21,
+          "first_event_time": "12-06-2019 05:30",
+          "last_event_time": "31-12-2020 13:30",
+          "coverage_note": "filename says 1991-2020 but the file actually contains only 2019-06-12..2020-12-31"
+        },
+        {
+          "name": "River Water Level Telemetry Hourly CWC Subernarekha (1961-1990)",
+          "bytes": 3627,
+          "data_rows": 20,
+          "coverage_note": "tiny historical slice; not sufficient alone"
+        }
+      ],
+      "station_columns": ["Station", "Agency", "State", "District", "River", "Basin", "Latitude", "Longitude", "RL_of_zeroGauge", "Data Acquisition Time", "River Water Level Telemetry Hourly (meter)"]
+    },
+    {
+      "id": "indofloods",
+      "name": "INDOFLOODS: A Comprehensive Database for Flood Events in India Enhanced with Catchment Attributes",
+      "url": "https://zenodo.org/records/14584655",
+      "doi": "10.5281/zenodo.14584655",
+      "publication_date": "2025-01-24",
+      "version": "1.0",
+      "license": "cc-by-4.0",
+      "status": "VERIFIED",
+      "files": [
+        {"key": "variables_description_indofloods.pdf", "bytes": 185357},
+        {"key": "floodevents_indofloods.csv", "bytes": 469728, "rows": 4548},
+        {"key": "precipitation_variables_indofloods.csv", "bytes": 677548, "rows": 4548},
+        {"key": "catchments_shapefiles_indofloods.zip", "bytes": 664787},
+        {"key": "metadata_indofloods.csv", "bytes": 40058, "rows": 214},
+        {"key": "catchment_characteristics_indofloods.csv", "bytes": 146653, "rows": 155}
+      ],
+      "event_columns": ["EventID", "Start Date", "End Date", "Peak Flood Level (m)", "Peak FL Date", "Num Peak FL", "Peak Discharge Q (cumec)", "Peak Discharge Date", "Flood Volume (cumec)", "Event Duration (days)", "Time to Peak (days)", "Recession Time (day)", "Flood Type"],
+      "precipitation_columns": ["EventID", "T1d", "T2d", "T3d", "T4d", "T5d", "T6d", "T7d", "T8d", "T9d", "T10d"],
+      "subarnarekha_gauges": [
+        {"gauge_id": "INDOFLOODS-gauge-308", "station": "Jamshedpur", "lat": 22.8156, "lon": 86.2161, "warning_m": 122.5, "danger_m": 123.5, "start_date": "1972-02-01", "end_date": "2020-05-27", "level_entries": 17033, "reliability": "Safe"},
+        {"gauge_id": "INDOFLOODS-gauge-727", "station": "Jamsholaghat", "lat": 22.2197, "lon": 86.7167, "warning_m": 48.32, "danger_m": 49.16, "start_date": "2004-06-17", "end_date": "2020-05-27", "level_entries": 1923, "reliability": "Safe"},
+        {"gauge_id": "INDOFLOODS-gauge-731", "station": "Rajghat", "lat": 21.7678, "lon": 87.1642, "warning_m": 9.45, "danger_m": 10.36, "start_date": "2017-01-01", "end_date": "2020-05-27", "level_entries": 959, "reliability": "Safe"}
+      ],
+      "subarnarekha_event_count": 49,
+      "subarnarekha_events_by_year": {"1973": 2, "1974": 2, "1975": 1, "1976": 1, "1977": 1, "1978": 1, "1984": 1, "1985": 1, "1988": 1, "1991": 1, "1994": 1, "1997": 1, "2004": 4, "2006": 2, "2007": 6, "2008": 1, "2011": 5, "2013": 4, "2017": 7, "2018": 5, "2019": 1},
+      "subarnarekha_event_types": {"Severe Flood": 25, "Flood": 24},
+      "label_overlap_note": "INDOFLOODS level/event coverage ends 2020-05-27. The CWC '1991-2020' file actually starts 2019-06-12, so the joint labelled window is 2019-06-12..2020-05-27. No gauge-308 event falls inside that window. Consequently the 2021-2025 CWC series is unlabelled by INDOFLOODS and labels must be derived from CWC warning/danger exceedance."
+    },
+    {
+      "id": "imd-gridded-rainfall",
+      "name": "IMD Pune 0.25 degree gridded rainfall NetCDF",
+      "url": "https://www.imdpune.gov.in/cmpg/Griddata/Rainfall_25_NetCDF.html",
+      "status": "GATED",
+      "http_status": 200,
+      "bytes": 14141,
+      "finding": "Landing page is reachable but contains only 5 HTML/CSS/JS links and no data download link. Direct sibling Rainfall_25_Bin.html returns 200 (14159 bytes) but also has no file links; Rainfall_1_Bin.html returns HTTP 404; griddata.html returns HTTPError. No NetCDF file was downloaded or verified at P0.",
+      "action_required": "P1 must verify a direct, authenticated-or-open IMD NetCDF endpoint before using IMD rainfall. Until then, rainfall features are limited to INDOFLOODS daily event accumulations."
+    },
+    {
+      "id": "sub-daily-rainfall",
+      "name": "Sub-daily rainfall",
+      "status": "GATED",
+      "finding": "No sub-daily rainfall source was verified. IMD is daily; INDOFLOODS precipitation is daily cumulative (T1d..T10d). D2 therefore prohibits minute-scale flash-flood claims."
+    }
+  ],
+  "verified_episodes_2021_2025": {
+    "Rajghat_1_warning_9_45m": [
+      {"start": "2024-09-17T10:30:00+05:30", "end": "2024-09-17T12:30:00+05:30", "peak_m": 10.23, "hours": 3},
+      {"start": "2024-09-17T14:30:00+05:30", "end": "2024-09-17T16:30:00+05:30", "peak_m": 10.44, "hours": 3},
+      {"start": "2024-09-17T18:30:00+05:30", "end": "2024-09-17T19:30:00+05:30", "peak_m": 10.64, "hours": 2},
+      {"start": "2024-09-19T10:30:00+05:30", "end": "2024-09-19T17:30:00+05:30", "peak_m": 10.87, "hours": 8},
+      {"start": "2025-06-20T22:30:00+05:30", "end": "2025-06-22T23:30:00+05:30", "peak_m": 10.61, "hours": 2},
+      {"start": "2025-07-01T04:30:00+05:30", "end": "2025-07-02T09:30:00+05:30", "peak_m": 10.44, "hours": 2},
+      {"start": "2025-07-27T12:30:00+05:30", "end": "2025-07-27T21:30:00+05:30", "peak_m": 11.05, "hours": 10}
+    ],
+    "Jamsholaghat_warning_48_32m": [
+      {"start": "2024-05-15T16:30:00+05:30", "end": "2024-05-15T17:30:00+05:30", "peak_m": 58.22, "hours": 2},
+      {"start": "2024-09-17T10:30:00+05:30", "end": "2024-09-17T13:30:00+05:30", "peak_m": 51.03, "hours": 4},
+      {"start": "2024-09-17T15:30:00+05:30", "end": "2024-09-17T17:30:00+05:30", "peak_m": 51.32, "hours": 3},
+      {"start": "2024-09-17T19:30:00+05:30", "end": "2024-09-17T19:30:00+05:30", "peak_m": 51.44, "hours": 1},
+      {"start": "2024-09-19T10:30:00+05:30", "end": "2024-09-19T17:30:00+05:30", "peak_m": 49.9, "hours": 8},
+      {"start": "2025-06-20T00:30:00+05:30", "end": "2025-06-20T22:30:00+05:30", "peak_m": 52.05, "hours": 5},
+      {"start": "2025-07-08T15:30:00+05:30", "end": "2025-07-09T05:30:00+05:30", "peak_m": 49.46, "hours": 3},
+      {"start": "2025-07-27T10:30:00+05:30", "end": "2025-07-27T21:30:00+05:30", "peak_m": 52.19, "hours": 12}
+    ],
+    "hero_window": {
+      "start": "2024-09-16T00:00:00+05:30",
+      "end": "2024-09-20T00:00:00+05:30",
+      "why": "Real multi-gauge flood cluster: Rajghat_1 crosses warning on 2024-09-17 and 2024-09-19 (peak 10.87 m), Jamsholaghat crosses warning on 2024-09-17 and 2024-09-19. Used by all six manifests so the fault class is the only changing variable."
+    }
+  },
+  "data_quality_findings": {
+    "Rajghat_1": {"rows": 20019, "zeros": 0, "min_m": 3.8, "max_m": 11.05, "assessment": "CLEAN; physically plausible; usable anchor"},
+    "Jamshedpur": {"rows": 20304, "zeros": 0, "min_m": -487.4, "max_m": 128.6, "assessment": "CONTAMINATED; impossible negatives and long flat plateaus at 127.58/128.6; must be QC-flagged, not trusted"},
+    "Jamsholaghat": {"rows": 16135, "zeros": 0, "min_m": -596.92, "max_m": 58.22, "assessment": "CONTAMINATED; impossible negatives; QC required"},
+    "Chandil_Dam": {"rows": 18735, "zeros": 0, "min_m": 174.91, "max_m": 802.49, "assessment": "RESERVOIR DATUM; not a river-stage threshold gauge; treat as reservoir node"},
+    "zero_sentinel_note": "Corrected at remediation. Across all 421,469 rows there are 0 literal 0.0 values, 0 blank stage cells, and 31 negative values across 7 stations (magnitudes 13.42-852.52 m, all isolated readings). The earlier claim that CWC encodes gaps as 0.0 was not supported by this file and is withdrawn. Rule frozen in docs/adr/ADR-0001-cwc-sentinel-rule.md: exact 0.0 is missing; value < -10.0 m is missing/invalid; all other numeric values are valid, including 0.02 and -0.01. Missing is NOT zero."
+  },
+  "blocked_or_failed": [
+    {"item": "IMD 0.25 degree NetCDF direct download", "status": "GATED", "reason": "no direct file link verified; landing page only"},
+    {"item": "Sub-daily rainfall", "status": "GATED", "reason": "no verified sub-daily source; IMD daily, INDOFLOODS daily"},
+    {"item": "Joint INDOFLOODS labels with 2021-2025 CWC stage", "status": "GATED", "reason": "INDOFLOODS ends 2020-05-27; CWC recent file starts 2021-01-01; no overlap"},
+    {"item": "Historical CWC 1991-2020 full series", "status": "FAILED_AS_LABELLED", "reason": "resource named 1991-2020 actually contains only 2019-06-12..2020-12-31"},
+    {"item": "Git commit hash provenance", "status": "BLOCKED", "reason": "no git binary on the P0 machine; result files use commit=uncommitted until a repo is initialised"}
+  ]
+}

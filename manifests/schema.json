@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://floodgate.local/manifests/schema.json",
+  "title": "FloodGate FaultManifest",
+  "description": "Machine-checkable form of docs/FAULT_MANIFEST_SCHEMA.md. Unknown fault types and missing required fields are rejected.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "manifest_id",
+    "seed",
+    "start_event_time",
+    "end_event_time",
+    "faults",
+    "rain_scenario",
+    "data_version",
+    "notes"
+  ],
+  "properties": {
+    "manifest_id": { "type": "string", "minLength": 1 },
+    "seed": { "type": "integer" },
+    "start_event_time": { "type": "string", "format": "date-time" },
+    "end_event_time": { "type": "string", "format": "date-time" },
+    "faults": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/fault" }
+    },
+    "rain_scenario": {
+      "enum": ["none", "light_cached", "heavy_cached", "nowcast_hold"]
+    },
+    "data_version": { "type": "string", "minLength": 1 },
+    "notes": { "type": "string" }
+  },
+  "$defs": {
+    "fault": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "nodes", "severity", "params"],
+      "properties": {
+        "type": {
+          "enum": [
+            "random_dropout",
+            "correlated_gateway",
+            "stale_hold",
+            "noise",
+            "drift_bias",
+            "compound"
+          ]
+        },
+        "nodes": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "severity": { "enum": ["partial", "full"] },
+        "params": { "type": "object" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "type": { "const": "random_dropout" } } },
+          "then": {
+            "properties": {
+              "params": {
+                "type": "object",
+                "required": ["drop_prob", "independent"],
+                "properties": {
+                  "drop_prob": { "type": "number", "minimum": 0, "maximum": 1 },
+                  "independent": { "type": "boolean" }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "type": { "const": "correlated_gateway" } } },
+          "then": {
+            "properties": {
+              "params": {
+                "type": "object",
+                "required": ["gateway_id", "affected_nodes"],
+                "properties": {
+                  "gateway_id": { "type": "string", "minLength": 1 },
+                  "affected_nodes": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": { "type": "string", "minLength": 1 }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "type": { "const": "stale_hold" } } },
+          "then": {
+            "properties": {
+              "params": {
+                "type": "object",
+                "required": ["hold_hours"],
+                "properties": {
+                  "hold_hours": { "type": "number", "minimum": 0 }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "type": { "const": "noise" } } },
+          "then": {
+            "properties": {
+              "params": {
+                "type": "object",
+                "required": ["sigma", "distribution"],
+                "properties": {
+                  "sigma": { "type": "number", "minimum": 0 },
+                  "distribution": { "const": "gaussian" }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "type": { "const": "drift_bias" } } },
+          "then": {
+            "properties": {
+              "params": {
+                "type": "object",
+                "required": ["slope_per_hr", "start_offset"],
+                "properties": {
+                  "slope_per_hr": { "type": "number" },
+                  "start_offset": { "type": "number" }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "type": { "const": "compound" } } },
+          "then": {
+            "properties": {
+              "params": { "type": "object", "minProperties": 1 }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,24 @@
+# Results are generated artifacts; only the directory contract is tracked.
+results/*
+!results/README.md
+
+# Python bytecode and test caches
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# CI scratch scan outputs (the clean scan fixture lives in ci/fixtures/scan_clean/)
+ci/scan/
+
+# Local environment / editor noise
+.venv/
+venv/
+.env
+*.log
+.DS_Store
+Thumbs.db

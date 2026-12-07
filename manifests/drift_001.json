@@ -1,0 +1,22 @@
+{
+  "manifest_id": "drift_001",
+  "seed": 4205,
+  "start_event_time": "2024-09-16T00:00:00+05:30",
+  "end_event_time": "2024-09-20T00:00:00+05:30",
+  "faults": [
+    {
+      "type": "drift_bias",
+      "nodes": [
+        "cwc-subarnarekha-ghatsila"
+      ],
+      "severity": "full",
+      "params": {
+        "slope_per_hr": 0.01,
+        "start_offset": 0.0
+      }
+    }
+  ],
+  "rain_scenario": "heavy_cached",
+  "data_version": "cwc-nwdp-river-water-level-hourly-subarnarekha-2021-2025@2026-12-07",
+  "notes": "Slow positive bias drift on mid-catchment Ghatsila (0.01 m/hr), the same drift used in compound_001. Tests calibration honesty under regime shift."
+}
