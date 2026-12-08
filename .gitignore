@@ -1,6 +1,17 @@
 # Results are generated artifacts; only the directory contract is tracked.
 results/*
 !results/README.md
+!results/eacm/
+!results/eacm/**
+
+# Data: raw cache and unreviewed derived artifacts stay local. Only the source
+# manifest, the data README, and the committed truth labels are tracked.
+data/*
+!data/README.md
+!data/manifest.json
+!data/derived/
+data/derived/*
+!data/derived/labels/
 
 # Python bytecode and test caches
 __pycache__/

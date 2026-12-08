@@ -1,12 +1,12 @@
 # src/ingest
 
-**Single responsibility:** Accept local cached sensor and rainfall records,
-validate them against ICD-1, assign monotonic ingest provenance, and hand them to
-the append-only event store. It performs no forecasting and no alerting.
+**Single responsibility:** turn a local CWC replay stream into validated records
+with the ADR-0001 sentinel rule applied.
 
-**ICD boundary:** ICD-1 — `SensorRecord` -> event store. Unknown units are marked
-`clock_quality=UNKNOWN`, not rejected. Missing values are preserved as null.
+- `sentinel.py` — ADR-0001: blank/non-numeric/`0.0`/`< -10.0 m` → MISSING,
+  everything else finite → VALID. Missing is `None`, never zero.
+- `replay_reader.py` — read NDJSON or a JSON array from disk; write NDJSON with
+  LF endings. No sockets, no downloads.
 
-**Failure states:** `REJECTED | UNKNOWN_UNIT | OK`.
-
-**P0 status:** README only. No implementation.
+**P1 status:** implemented. Network staging is a one-time, out-of-band data
+step documented in `docs/PROVENANCE.md`; no delivered code path fetches data.

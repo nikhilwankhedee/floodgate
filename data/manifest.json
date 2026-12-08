@@ -1,0 +1,44 @@
+{
+  "schema_version": "floodgate.data_manifest.v1",
+  "generated_at": "2026-12-08T00:00:00+05:30",
+  "sources": {
+    "cwc_subernarekha_2021_2025": {
+      "name": "River Water Level CWC Subernarekha (2021 - 2025) Telemetry Hourly",
+      "publisher": "Central Water Commission (CWC) / National Water Data Portal (NWDP)",
+      "url": "https://nwdp.nwic.gov.in/dataset/68600163-c5a0-4327-aa1a-fa7157b86cce/resource/578e35aa-7044-4a53-a941-8b5b13906372/download/rwl_tel_hr_cwc_003_2021_2025.csv",
+      "license": "Other (Open)",
+      "filename": "rwl_tel_hr_cwc_003_2021_2025.csv",
+      "cache_dir": "data/cache",
+      "bytes": 71737418,
+      "sha256": "bbf85bb11d7764957c774252a5a4d6e24229def9b05d1f67790c6cf4d55ca1ae",
+      "fetched_at": "2026-12-08T09:40:00+05:30",
+      "rows": 421469,
+      "stations": 22,
+      "observed_range": {
+        "first_event_time": "2021-01-01T00:00:00+05:30",
+        "last_event_time": "2025-12-31T14:00:00+05:30"
+      },
+      "data_version": "cwc-nwdp-river-water-level-hourly-subarnarekha-2021-2025@2026-12-07"
+    },
+    "indofloods": {
+      "name": "INDOFLOODS: A Comprehensive Database for Flood Events in India",
+      "doi": "10.5281/zenodo.14584655",
+      "license": "CC-BY-4.0",
+      "coverage_note": "Historical validation only; ends 2020-05-27. Not used as a 2021-2025 label source (ADR-0002 C-7)."
+    }
+  },
+  "derived": {
+    "labels": {
+      "path": "data/derived/labels",
+      "anchor_station": "Rajghat_1",
+      "device_id": "cwc-subarnarekha-rajghat",
+      "regenerated_by": "scripts/build_labels.py",
+      "contains_raw_values": false
+    },
+    "replay_fixture": {
+      "path": "tests/fixtures/compound_replay.jsonl",
+      "regenerated_by": "scripts/build_replay.py",
+      "note": "Derived 2024-09-16..2024-09-19 hourly replay for the hero window; provenance is the source SHA-256 above."
+    }
+  }
+}
