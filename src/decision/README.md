@@ -1,13 +1,15 @@
 # src/decision
 
-**Single responsibility:** Apply the cost-sensitive policy and abstain rule and
-emit exactly one action per cycle: `NO_WARNING | ADVISORY | WARNING | EMERGENCY |
-ABSTAIN`. Hysteresis is default off. Every alert is written to the append-only
-log before any UI, SMS, or buzzer action.
+**Single responsibility:** Arm 0 policy, the local alert path, and deterministic
+replay.
 
-**ICD boundary:** ICD-4 — `AlertRecord` -> alert log, sync queue, UI, and local
-alarm. `alert_id` is stable forever; dedupe is by `(device_id, seq_id)`.
+- `policy.py` — Arm 0 action/reason: trigger + danger → `EMERGENCY`, trigger →
+  `WARNING`, otherwise `NO_WARNING`. No cost policy, no abstain, no hysteresis.
+- `engine.py` — the one sequencing of features → hard rule → ICD-4 → alert log →
+  alarm → UI state; writes `cycles.ndjson` for EACM joins.
+- `alert_path.py` — T-OFFLINE-01 path; no socket imports.
+- `replay.py` — T-REPLAY-01 path; deterministic seeded identifiers, no wall
+  clock in the alert log.
 
-**Failure states:** emits exactly one action every cycle; log-first is mandatory.
-
-**P0 status:** README only. No implementation.
+**P1 status:** implemented. Arm 1/2 decision policy is P2 and must not be
+smuggled in here.

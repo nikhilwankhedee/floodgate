@@ -1,12 +1,12 @@
 # src/ui
 
-**Single responsibility:** Serve the local FastAPI app, server-rendered HTML,
-static offline map, sensor/evidence panel, alert decision, and alarm status. It
-is degraded-mode tolerant and must never block alerting.
+**Single responsibility:** one local, static UI stub.
 
-**ICD boundary:** reads ICD-3 `ForecastRecord`s and ICD-4 `AlertRecord`s. It does
-not write raw observations or decide alerts.
+- `state.py` — writes `ui_state.json`, `index.html` and a 1x1 static PNG map
+  placeholder. No map tiles, no JS framework, no outbound I/O.
+- `app.py` — optional FastAPI wrapper bound to loopback (`127.0.0.1`). Importing
+  it does not require FastAPI; `create_app` raises a clear install message if
+  FastAPI is absent.
 
-**Failure states:** `DEGRADED_UI` (must never block alerting).
-
-**P0 status:** README only. No implementation.
+**P1 status:** stub only. It shows boot state, the last alert and the last Arm 0
+decision. It does not decide anything.
