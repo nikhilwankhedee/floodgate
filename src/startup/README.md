@@ -1,13 +1,14 @@
 # src/startup
 
-**Single responsibility:** Supervise boot and recovery. Set `UNCERTAIN` first,
-verify event-store sequence continuity and artifact checksums, activate the
-fail-safe rule, and only then allow `UNCERTAIN -> READY` when fresh observations
-arrive and ESS >= ESS_min.
+**Single responsibility:** decide the boot state and never trust a stale
+`READY`.
 
-**ICD boundary:** exposes boot state and checksum/continuity status to every
-module. Does not bypass ICD-1..ICD-4.
+- `state.py` — boot state file (`UNCERTAIN` default) and the durable
+  `alert_in_progress.marker` / pending-alert files.
+- `supervisor.py` — checksum verification, fresh-observation gate, and the rule
+  that a crash marker outranks any prior `READY`. P1 treats model weights as
+  `CHECKSUM_SKIPPED` (not yet present); P2 will make them required.
+- `crash_harness.py` — test support for T-RESTART-01; writes a marker and blocks
+  until killed.
 
-**Failure states:** `UNCERTAIN` (default) | `READY` (only after checksums pass).
-
-**P0 status:** README only. No implementation.
+**P1 status:** implemented. Boot banner/log are local files only.
