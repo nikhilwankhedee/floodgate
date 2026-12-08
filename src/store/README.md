@@ -1,12 +1,16 @@
 # src/store
 
-**Single responsibility:** Own the append-only event store: durable append,
-fsync, per-device sequence continuity, crash recovery, and the immutable alert
-log. It never overwrites or silently repairs raw records.
+**Single responsibility:** durable, append-only persistence for sensor records
+and alerts.
 
-**ICD boundary:** ICD-1 writes raw `SensorRecord`s; ICD-4 writes `AlertRecord`s.
-Exposes read/replay with detectable sequence gaps.
+- `JsonlEventStore` — NDJSON log of record. `flush` + `os.fsync` per append,
+  partial-tail detection/recovery, per-device monotonic `seq_id`, gap reporting.
+- `SqliteEventStore` — SQLite WAL queryable copy with `UPDATE`/`DELETE` triggers
+  that abort.
+- `EventStore(path)` — suffix-based facade (`.sqlite`/`.db` → SQLite, else
+  JSONL).
 
-**Failure states:** `WRITE_FAILED | FSYNC_FAILED | OK`.
+Backend rationale: `docs/adr/ADR-0003-event-store-backend.md`.
 
-**P0 status:** README only. No implementation.
+**P1 status:** implemented and exercised by T-DURABLE-01 and
+`tests/test_store.py`.
