@@ -1,0 +1,52 @@
+{
+  "data_version": "cwc-nwdp-river-water-level-hourly-subarnarekha-2021-2025@2026-12-07",
+  "decision": "NO_SECONDARY_QUALIFIES",
+  "fill_potential": {
+    "anchor_unknown_hours": 76,
+    "jamsholaghat_locf_1h_fillable": 2,
+    "jamsholaghat_locf_3h_fillable": 6,
+    "jamsholaghat_locf_6h_fillable": 12,
+    "jamsholaghat_same_hour_fillable": 0
+  },
+  "generated_by": "scripts/scan_secondary_truth.py",
+  "qualify_threshold": 0.8,
+  "reason": "Neither Jamsholaghat nor Ghatsila reaches 80% valid-hour coverage in the hero window; the missing hours are shared outages, so a same-hour or short-LOCF fallback cannot recover the unknown label rows. ADR-0009 keeps the v1 Rajghat_1-only labels.",
+  "schema_version": "floodgate.secondary_truth_scan.v1",
+  "source_file": "rwl_tel_hr_cwc_003_2021_2025.csv",
+  "source_sha256": "bbf85bb11d7764957c774252a5a4d6e24229def9b05d1f67790c6cf4d55ca1ae",
+  "stations": {
+    "Ghatsila": {
+      "coverage": 0.010417,
+      "coverage_pct": 1.0,
+      "flood": 1,
+      "no_flood": 0,
+      "qualifies_80pct": false,
+      "threshold_m": null,
+      "unknown": 95,
+      "valid": 1
+    },
+    "Jamsholaghat": {
+      "coverage": 0.208333,
+      "coverage_pct": 20.8,
+      "flood": 16,
+      "no_flood": 4,
+      "qualifies_80pct": false,
+      "threshold_m": 48.32,
+      "unknown": 76,
+      "valid": 20
+    },
+    "Rajghat_1": {
+      "coverage": 0.208333,
+      "coverage_pct": 20.8,
+      "flood": 16,
+      "no_flood": 4,
+      "qualifies_80pct": false,
+      "threshold_m": 9.45,
+      "unknown": 76,
+      "valid": 20
+    }
+  },
+  "window_end": "2024-09-21T00:00:00+05:30",
+  "window_hours": 96,
+  "window_start": "2024-09-17T00:00:00+05:30"
+}
