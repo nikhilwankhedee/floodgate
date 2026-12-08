@@ -1,5 +1,8 @@
 # FloodGate — Engineering Log
 
+Claim status changes are governed by docs/CLAIM_LEDGER.md; every status change cites an entry here.
+
+
 **Status:** active from P0 acceptance.
 **Rule:** append-only. New entries are added at the bottom; earlier entries are
 never edited or deleted. Entry IDs are monotonic (`E-0001`, `E-0002`, ...).
@@ -89,3 +92,18 @@ result cited by an entry must also satisfy T-CLAIM-01 (commit, seed,
   **C-8** `data_version = cwc-nwdp-river-water-level-hourly-subarnarekha-2021-2025@<fetch-date>`;
   **C-9** timestamps in IST (`+05:30`).
   `docs/SCOPE_FREEZE.md` points to ADR-0002; D1–D12 are unchanged.
+
+---
+
+## E-0005
+
+- **Date:** 2026-12-08T09:19:18+05:30
+- **Category:** DECISION
+- **Actor:** Agent
+- **Commit:** `d1cd443`
+- **Refs:** `docs/adr/ADR-0001-cwc-sentinel-rule.md`
+- **Status:** DONE
+- **Observation:** ADR-0001 sentinel rule evidence expanded: across 421,469 rows there are 0 literal 0.0 values, 0 blank stage cells, and 31 negative values across 7 stations (13.42–852.52 m). Rajghat_1 has 0 zeros and 0 negatives. The earlier P0 claim that CWC encodes gaps as 0.0 is withdrawn; the 0.0 branch is retained only as a defensive contract for other CWC files.
+- **Decision:** None — evidence expansion of E-0003.
+- **Impact:** paper, verification.
+- **Next:** none.

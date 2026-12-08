@@ -1,5 +1,8 @@
 # FloodGate — Claim Ledger
 
+This ledger is indexed by docs/ENGINEERING_LOG.md; every status change cites an entry ID.
+
+
 **Status:** initialised on P0 acceptance.
 **Rule:** every claim that appears in the UI, slides, paper, or pitch must have a
 row here before it is used. A row may not move to `SUPPORTED` without a result
