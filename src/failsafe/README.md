@@ -1,12 +1,14 @@
 # src/failsafe
 
-**Single responsibility:** Run the threshold + rate-of-rise hard rule and drive
-the local buzzer. This path must not import, call, or wait for the forecast,
-calibration, ESS, or decision modules. It can escalate independently.
+**Single responsibility:** the Arm 0 hard rule and its log-first alert service.
 
-**ICD boundary:** reads raw/fused observations and emits a hard-rule decision and
-`AlertRecord` with `hard_rule_fired=true`, `reason=HARD_RULE_TRIGGERED`.
+- `rule.py` — threshold OR rate-of-rise, stdlib only, no `src.forecast` import.
+  Missing evidence can never trigger and is reported as
+  `HARD_RULE_NO_EVIDENCE`.
+- `service.py` — build an ICD-4 `AlertRecord`, append it to the store, then fire
+  the local alarm. Never the reverse.
 
-**Failure states:** `IDLE | TRIGGERED`.
+This package is the safety spine: it must keep working when the forecast stack
+is disabled (T-FAILSAFE-01).
 
-**P0 status:** README only. No implementation.
+**P1 status:** implemented. No model, no fusion, no ESS, no abstain.
