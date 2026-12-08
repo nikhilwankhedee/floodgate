@@ -1,13 +1,12 @@
 # src/forecast
 
-**Single responsibility:** Produce the short-horizon forecast. The plain GRU is
-the shipping default; persistence, historical-average, ridge, and XGBoost are
-baselines; the graph GRU is an ablation only. No future rainfall, future labels,
-or post-event corrections may enter a feature.
+**Single responsibility (P1):** build leak-free feature rows for Arm 0.
 
-**ICD boundary:** ICD-3 — `ForecastRecord` -> calibration/decision. Emits
-`issue_time`, `target_node`, `horizon_steps`, `y_hat`, and model provenance.
+- `features.py` — one row per observation with `event_time` and `issue_time`;
+  `event_time <= issue_time` is enforced by clamping malformed arrival times;
+  missing values stay `None`; features are current stage, previous stage,
+  delta and rate-of-rise over the configured window.
 
-**Failure states:** `OK | MODEL_LOAD_FAILED | LEAK_GUARD_TRIPPED`.
-
-**P0 status:** README only. No model code.
+**P1 status:** features only. There is no model, no training, and no import of
+`torch`, `sklearn`, `xgboost` or any model dependency. The GRU lives here in P2
+behind the same issue-time contract.
