@@ -1,0 +1,47 @@
+{
+  "manifest_id": "compound_003",
+  "seed": 4208,
+  "start_event_time": "2024-09-17T00:00:00+05:30",
+  "end_event_time": "2024-09-21T00:00:00+05:30",
+  "faults": [
+    {
+      "type": "drift_bias",
+      "nodes": [
+        "cwc-subarnarekha-rajghat"
+      ],
+      "severity": "full",
+      "params": {
+        "slope_per_hr": -0.03,
+        "start_offset": 0.0
+      }
+    },
+    {
+      "type": "correlated_gateway",
+      "nodes": [
+        "cwc-subarnarekha-adityapur",
+        "cwc-subarnarekha-saraikela"
+      ],
+      "severity": "full",
+      "params": {
+        "gateway_id": "gw-subernarekha-upstream-02",
+        "affected_nodes": [
+          "cwc-subarnarekha-adityapur",
+          "cwc-subarnarekha-saraikela"
+        ]
+      }
+    },
+    {
+      "type": "stale_hold",
+      "nodes": [
+        "cwc-subarnarekha-jamshedpur"
+      ],
+      "severity": "full",
+      "params": {
+        "hold_hours": 6.0
+      }
+    }
+  ],
+  "rain_scenario": "heavy_cached",
+  "data_version": "cwc-nwdp-river-water-level-hourly-subarnarekha-2021-2025@2026-12-07",
+  "notes": "THIRD HERO scenario (ADR-0010) in the ADR-0007 window (2024-09-17..2024-09-20). Anchor Rajghat_1 is drifted DOWNWARD in the FEATURE STREAM ONLY (slope -0.03 m/h); labels remain the clean v1 Rajghat_1 truth series and are never corrupted. Jamsholaghat and Ghatsila are present and show the real rise. Supporting triad faults keep the manifest contract: upstream gateway outage on Adityapur/Saraikela and stale hold on coarse witness Jamshedpur. The anchor is deliberately faultable ONLY here, ONLY with drift_bias, per ADR-0010. PENDING-P2: final drift magnitude and witness-fusion weights."
+}

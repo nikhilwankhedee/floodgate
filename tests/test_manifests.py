@@ -166,14 +166,29 @@ def test_manifest_uses_the_adr_0007_hero_window(name: str) -> None:
 
 
 @pytest.mark.parametrize("name", ALL_MANIFESTS)
-def test_anchor_is_never_a_fault_target(name: str) -> None:
-    """ADR-0008: Rajghat_1 defines truth and must never be faulted."""
+def test_anchor_is_never_a_fault_target_except_adr_0010(name: str) -> None:
+    """ADR-0008/ADR-0010: labels are never corrupted.
+
+    Rajghat_1 is a non-target everywhere except ``compound_003``, where
+    ADR-0010 permits a feature-stream ``drift_bias`` only.  Truth labels stay
+    the clean Rajghat_1 series.
+    """
 
     instance = load_manifest(name)
+    anchor_faults = []
     for fault in instance["faults"]:
-        assert ANCHOR_DEVICE_ID not in fault["nodes"], (name, fault["type"])
-        affected = fault["params"].get("affected_nodes", [])
-        assert ANCHOR_DEVICE_ID not in affected, (name, fault["type"])
+        if ANCHOR_DEVICE_ID in fault["nodes"] or ANCHOR_DEVICE_ID in fault[
+            "params"
+        ].get("affected_nodes", []):
+            anchor_faults.append(fault)
+
+    if name == "compound_003.json":
+        assert anchor_faults, "compound_003 must drift the anchor in features"
+        assert all(fault["type"] == "drift_bias" for fault in anchor_faults)
+        assert "feature stream" in instance["notes"].lower()
+        assert "labels" in instance["notes"].lower()
+    else:
+        assert not anchor_faults, (name, [f["type"] for f in anchor_faults])
 
 
 @pytest.mark.parametrize("name", ALL_MANIFESTS)
@@ -240,3 +255,24 @@ def test_compound_002_is_the_second_hero_correlated_evidence_outage() -> None:
         set(correlated["params"]["affected_nodes"])
     )
     assert "PENDING-P2" in instance["notes"]
+
+
+def test_compound_003_drifts_anchor_but_keeps_primary_witnesses() -> None:
+    """ADR-0010: feature-stream anchor drift, clean witnesses, clean labels."""
+
+    instance = load_manifest("compound_003.json")
+    FaultManifest.model_validate(instance)
+
+    drift = next(f for f in instance["faults"] if f["type"] == "drift_bias")
+    assert drift["nodes"] == [ANCHOR_DEVICE_ID]
+    assert drift["params"]["slope_per_hr"] < 0
+
+    targets = _fault_targets(instance)
+    assert targets.isdisjoint(PRIMARY_REDUNDANT_EVIDENCE_DEVICE_IDS), (
+        "compound_003 must leave Jamsholaghat and Ghatsila present"
+    )
+
+    types = {fault["type"] for fault in instance["faults"]}
+    assert {"correlated_gateway", "drift_bias", "stale_hold"} <= types
+    assert "feature stream" in instance["notes"].lower()
+    assert "labels remain" in instance["notes"].lower()
