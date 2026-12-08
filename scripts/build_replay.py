@@ -3,9 +3,9 @@
 
 Outputs:
 
-* ``tests/fixtures/compound_replay.jsonl`` — 2024-09-16..2024-09-19 hourly
-  replay for the hero window, seven stations, one row per station-hour with
-  ``value=null`` where the source has no reading.
+* ``tests/fixtures/compound_replay.jsonl`` — hourly replay for the ADR-0007
+  hero window (2024-09-17T00:00 .. 2024-09-21T00:00, +05:30), seven stations,
+  one row per station-hour with ``value=null`` where the source has no reading.
 * ``tests/fixtures/rajghat_1_stage.jsonl`` — the full verified Rajghat_1 stage
   series used by the ADR-0002 C-5 episode test.
 
@@ -26,7 +26,12 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from scripts.build_labels import IST, STAGE_COLUMN, STATION_COLUMN, TIME_COLUMN  # noqa: E402
-from src.config import HERO_STATIONS, STATION_DEVICE_IDS  # noqa: E402
+from src.config import (  # noqa: E402
+    HERO_STATIONS,
+    HERO_WINDOW_END,
+    HERO_WINDOW_START,
+    STATION_DEVICE_IDS,
+)
 
 
 def _read_rows(source: Path) -> dict[tuple[str, datetime], float | None]:
@@ -49,8 +54,11 @@ def _read_rows(source: Path) -> dict[tuple[str, datetime], float | None]:
 
 
 def build_compound_replay(stage: dict[tuple[str, datetime], float | None], out: Path) -> int:
-    start = datetime(2024, 9, 16, 0, 30, tzinfo=IST)
-    end = datetime(2024, 9, 19, 23, 30, tzinfo=IST)
+    # ADR-0007 half-open window; sample at :30, one row per station-hour.
+    window_start = datetime.fromisoformat(HERO_WINDOW_START.replace("Z", "+00:00"))
+    window_end = datetime.fromisoformat(HERO_WINDOW_END.replace("Z", "+00:00"))
+    start = window_start + timedelta(minutes=30)
+    end = window_end - timedelta(minutes=30)
     rows: list[dict[str, object]] = []
     for station in HERO_STATIONS:
         device_id = STATION_DEVICE_IDS[station]

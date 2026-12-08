@@ -1,13 +1,14 @@
 {
   "manifest_id": "stale_001",
   "seed": 4203,
-  "start_event_time": "2024-09-16T00:00:00+05:30",
-  "end_event_time": "2024-09-20T00:00:00+05:30",
+  "start_event_time": "2024-09-17T00:00:00+05:30",
+  "end_event_time": "2024-09-21T00:00:00+05:30",
   "faults": [
     {
       "type": "stale_hold",
       "nodes": [
-        "cwc-subarnarekha-jamshedpur"
+        "cwc-subarnarekha-jamsholaghat",
+        "cwc-subarnarekha-ghatsila"
       ],
       "severity": "full",
       "params": {
@@ -17,5 +18,5 @@
   ],
   "rain_scenario": "heavy_cached",
   "data_version": "cwc-nwdp-river-water-level-hourly-subarnarekha-2021-2025@2026-12-07",
-  "notes": "Upstream Jamshedpur held at last value for six hours while Rajghat rises. Drives T-STALE-01: Arm 2 must not emit high-confidence NO_WARNING."
+  "notes": "ADR-0008: both primary redundant evidence stations (Jamsholaghat, Ghatsila) are held at their last value for six hours while the anchor Rajghat_1 rises. The anchor is never faulted. Drives T-STALE-01: Arm 2 must not emit high-confidence NO_WARNING. PENDING-P2: stale/reliability caps."
 }

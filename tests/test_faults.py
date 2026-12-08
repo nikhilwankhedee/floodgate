@@ -62,7 +62,7 @@ def test_dropped_values_are_missing_not_zero() -> None:
 
 
 def test_compound_manifest_leaves_anchor_untouched() -> None:
-    """Honest P1 finding: the compound faults target upstream nodes only."""
+    """ADR-0008: compound faults target redundant/upstream nodes, never Rajghat_1."""
 
     from src.faults import apply_manifest
 

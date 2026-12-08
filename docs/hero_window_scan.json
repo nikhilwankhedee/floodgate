@@ -1,0 +1,206 @@
+{
+  "adr0007_window": {
+    "coverage": 0.208333,
+    "coverage_pct": 20.8,
+    "end": "2024-09-21T00:00:00+05:30",
+    "expected_hours": 96,
+    "flood_hours": 16,
+    "missing_reasons": {
+      "blank_cell": 0,
+      "sentinel_below_minus10": 0,
+      "sentinel_zero": 0,
+      "timestamp_absent": 76
+    },
+    "missing_total": 76,
+    "no_flood_hours": 4,
+    "samples": {
+      "blank_cell": null,
+      "sentinel_below_minus10": null,
+      "sentinel_zero": null,
+      "timestamp_absent": {
+        "event_time": "2024-09-17T00:00:00+05:30",
+        "note": "no CSV row for this clock hour",
+        "raw": null,
+        "reason": "timestamp_absent"
+      }
+    },
+    "start": "2024-09-17T00:00:00+05:30",
+    "unknown_hours": 76,
+    "valid_hours": 20
+  },
+  "anchor": "Rajghat_1",
+  "best_coverage_any_window": {
+    "coverage": 1.0,
+    "coverage_pct": 100.0,
+    "days": 4,
+    "end": "2021-01-06T00:00:00+05:30",
+    "expected_hours": 96,
+    "flood_hours": 0,
+    "no_flood_hours": 96,
+    "score": 0.0,
+    "start": "2021-01-02T00:00:00+05:30",
+    "unknown_hours": 0
+  },
+  "best_flood_bearing": {
+    "coverage": 0.208333,
+    "coverage_pct": 20.8,
+    "days": 4,
+    "end": "2024-09-20T00:00:00+05:30",
+    "expected_hours": 96,
+    "flood_hours": 16,
+    "no_flood_hours": 4,
+    "score": 3.333333,
+    "start": "2024-09-16T00:00:00+05:30",
+    "unknown_hours": 76
+  },
+  "coverage_target": 0.8,
+  "data_version": "cwc-nwdp-river-water-level-hourly-subarnarekha-2021-2025@2026-12-07",
+  "distinct_flood_events": [
+    {
+      "coverage": 0.208333,
+      "coverage_pct": 20.8,
+      "days": 4,
+      "end": "2024-09-20T00:00:00+05:30",
+      "expected_hours": 96,
+      "flood_hours": 16,
+      "no_flood_hours": 4,
+      "score": 3.333333,
+      "start": "2024-09-16T00:00:00+05:30",
+      "unknown_hours": 76
+    },
+    {
+      "coverage": 0.15625,
+      "coverage_pct": 15.6,
+      "days": 4,
+      "end": "2025-07-29T00:00:00+05:30",
+      "expected_hours": 96,
+      "flood_hours": 10,
+      "no_flood_hours": 5,
+      "score": 1.5625,
+      "start": "2025-07-25T00:00:00+05:30",
+      "unknown_hours": 81
+    },
+    {
+      "coverage": 0.138889,
+      "coverage_pct": 13.9,
+      "days": 6,
+      "end": "2025-06-26T00:00:00+05:30",
+      "expected_hours": 144,
+      "flood_hours": 2,
+      "no_flood_hours": 18,
+      "score": 0.277778,
+      "start": "2025-06-20T00:00:00+05:30",
+      "unknown_hours": 124
+    },
+    {
+      "coverage": 0.048611,
+      "coverage_pct": 4.9,
+      "days": 6,
+      "end": "2025-07-03T00:00:00+05:30",
+      "expected_hours": 144,
+      "flood_hours": 2,
+      "no_flood_hours": 5,
+      "score": 0.097222,
+      "start": "2025-06-27T00:00:00+05:30",
+      "unknown_hours": 137
+    }
+  ],
+  "generated_by": "scripts/investigate_hero_window.py",
+  "retired_window": {
+    "coverage": 0.208333,
+    "coverage_pct": 20.8,
+    "end": "2024-09-20T00:00:00+05:30",
+    "expected_hours": 96,
+    "flood_hours": 16,
+    "missing_reasons": {
+      "blank_cell": 0,
+      "sentinel_below_minus10": 0,
+      "sentinel_zero": 0,
+      "timestamp_absent": 76
+    },
+    "missing_total": 76,
+    "no_flood_hours": 4,
+    "samples": {
+      "blank_cell": null,
+      "sentinel_below_minus10": null,
+      "sentinel_zero": null,
+      "timestamp_absent": {
+        "event_time": "2024-09-16T00:00:00+05:30",
+        "note": "no CSV row for this clock hour",
+        "raw": null,
+        "reason": "timestamp_absent"
+      }
+    },
+    "start": "2024-09-16T00:00:00+05:30",
+    "unknown_hours": 76,
+    "valid_hours": 20
+  },
+  "schema_version": "floodgate.hero_window_scan.v1",
+  "source_file": "rwl_tel_hr_cwc_003_2021_2025.csv",
+  "source_sha256": "bbf85bb11d7764957c774252a5a4d6e24229def9b05d1f67790c6cf4d55ca1ae",
+  "source_sha256_pinned": "bbf85bb11d7764957c774252a5a4d6e24229def9b05d1f67790c6cf4d55ca1ae",
+  "target_80pct_achievable": false,
+  "top5_flood_bearing": [
+    {
+      "coverage": 0.208333,
+      "coverage_pct": 20.8,
+      "days": 4,
+      "end": "2024-09-20T00:00:00+05:30",
+      "expected_hours": 96,
+      "flood_hours": 16,
+      "no_flood_hours": 4,
+      "score": 3.333333,
+      "start": "2024-09-16T00:00:00+05:30",
+      "unknown_hours": 76
+    },
+    {
+      "coverage": 0.208333,
+      "coverage_pct": 20.8,
+      "days": 4,
+      "end": "2024-09-21T00:00:00+05:30",
+      "expected_hours": 96,
+      "flood_hours": 16,
+      "no_flood_hours": 4,
+      "score": 3.333333,
+      "start": "2024-09-17T00:00:00+05:30",
+      "unknown_hours": 76
+    },
+    {
+      "coverage": 0.166667,
+      "coverage_pct": 16.7,
+      "days": 5,
+      "end": "2024-09-20T00:00:00+05:30",
+      "expected_hours": 120,
+      "flood_hours": 16,
+      "no_flood_hours": 4,
+      "score": 2.666667,
+      "start": "2024-09-15T00:00:00+05:30",
+      "unknown_hours": 100
+    },
+    {
+      "coverage": 0.166667,
+      "coverage_pct": 16.7,
+      "days": 5,
+      "end": "2024-09-21T00:00:00+05:30",
+      "expected_hours": 120,
+      "flood_hours": 16,
+      "no_flood_hours": 4,
+      "score": 2.666667,
+      "start": "2024-09-16T00:00:00+05:30",
+      "unknown_hours": 100
+    },
+    {
+      "coverage": 0.166667,
+      "coverage_pct": 16.7,
+      "days": 5,
+      "end": "2024-09-22T00:00:00+05:30",
+      "expected_hours": 120,
+      "flood_hours": 16,
+      "no_flood_hours": 4,
+      "score": 2.666667,
+      "start": "2024-09-17T00:00:00+05:30",
+      "unknown_hours": 100
+    }
+  ],
+  "warning_m": 9.45
+}

@@ -1,15 +1,16 @@
 {
   "manifest_id": "correlated_001",
   "seed": 4202,
-  "start_event_time": "2024-09-16T00:00:00+05:30",
-  "end_event_time": "2024-09-20T00:00:00+05:30",
+  "start_event_time": "2024-09-17T00:00:00+05:30",
+  "end_event_time": "2024-09-21T00:00:00+05:30",
   "faults": [
     {
       "type": "correlated_gateway",
       "nodes": [
         "cwc-subarnarekha-adityapur",
         "cwc-subarnarekha-saraikela",
-        "cwc-subarnarekha-chandil-dam"
+        "cwc-subarnarekha-jamsholaghat",
+        "cwc-subarnarekha-ghatsila"
       ],
       "severity": "full",
       "params": {
@@ -17,12 +18,13 @@
         "affected_nodes": [
           "cwc-subarnarekha-adityapur",
           "cwc-subarnarekha-saraikela",
-          "cwc-subarnarekha-chandil-dam"
+          "cwc-subarnarekha-jamsholaghat",
+          "cwc-subarnarekha-ghatsila"
         ]
       }
     }
   ],
   "rain_scenario": "heavy_cached",
   "data_version": "cwc-nwdp-river-water-level-hourly-subarnarekha-2021-2025@2026-12-07",
-  "notes": "Shared upstream gateway outage removes three neighbouring upstream stations at once, so their agreement cannot be counted as independent evidence. Drives T-COMMONMODE-01."
+  "notes": "ADR-0008: a shared gateway outage removes upstream drivers (Adityapur, Saraikela) and both primary redundant evidence stations (Jamsholaghat, Ghatsila) at once, so their agreement cannot be counted as independent evidence. The anchor Rajghat_1 is present and is never faulted. Drives T-COMMONMODE-01. PENDING-P2: exact common-mode/independence terms."
 }

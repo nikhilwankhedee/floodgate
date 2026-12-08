@@ -1,0 +1,47 @@
+{
+  "manifest_id": "compound_002",
+  "seed": 4207,
+  "start_event_time": "2024-09-17T00:00:00+05:30",
+  "end_event_time": "2024-09-21T00:00:00+05:30",
+  "faults": [
+    {
+      "type": "correlated_gateway",
+      "nodes": [
+        "cwc-subarnarekha-jamsholaghat",
+        "cwc-subarnarekha-ghatsila"
+      ],
+      "severity": "full",
+      "params": {
+        "gateway_id": "gw-subernarekha-anchor-evidence-01",
+        "affected_nodes": [
+          "cwc-subarnarekha-jamsholaghat",
+          "cwc-subarnarekha-ghatsila"
+        ]
+      }
+    },
+    {
+      "type": "drift_bias",
+      "nodes": [
+        "cwc-subarnarekha-jamshedpur"
+      ],
+      "severity": "full",
+      "params": {
+        "slope_per_hr": 0.01,
+        "start_offset": 0.0
+      }
+    },
+    {
+      "type": "stale_hold",
+      "nodes": [
+        "cwc-subarnarekha-adityapur"
+      ],
+      "severity": "full",
+      "params": {
+        "hold_hours": 6.0
+      }
+    }
+  ],
+  "rain_scenario": "heavy_cached",
+  "data_version": "cwc-nwdp-river-water-level-hourly-subarnarekha-2021-2025@2026-12-07",
+  "notes": "SECOND HERO scenario (ADR-0008) in the ADR-0007 window (2024-09-17..2024-09-20). Central fault: correlated gateway outage of both primary redundant evidence stations (Jamsholaghat + Ghatsila) while the anchor Rajghat_1 is present and a real flood is occurring. Supporting faults: drift on coarse witness Jamshedpur and stale hold on upstream driver Adityapur, present only to keep the frozen compound triad. The anchor is never faulted. PENDING-P2: exact evidence-fusion topology, whether Jamshedpur is usable after QC, and final tuning of the supporting faults."
+}

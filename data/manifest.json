@@ -38,7 +38,7 @@
     "replay_fixture": {
       "path": "tests/fixtures/compound_replay.jsonl",
       "regenerated_by": "scripts/build_replay.py",
-      "note": "Derived 2024-09-16..2024-09-19 hourly replay for the hero window; provenance is the source SHA-256 above."
+      "note": "Derived hourly replay for the ADR-0007 hero window (2024-09-17T00:00..2024-09-21T00:00 +05:30); the retired 2024-09-16..19 P0 window is archived in results/eacm/p1_arm0_eacm_pre_adr0007.md; provenance is the source SHA-256 above."
     }
   }
 }

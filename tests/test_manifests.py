@@ -127,3 +127,116 @@ def test_correlated_gateway_lists_at_least_two_nodes() -> None:
     assert fault["type"] == "correlated_gateway"
     assert len(fault["params"]["affected_nodes"]) >= 2
     assert set(fault["params"]["affected_nodes"]).issubset(set(fault["nodes"]))
+
+
+# --- ADR-0007 / ADR-0008 manifest invariants ------------------------------
+
+ANCHOR_DEVICE_ID = "cwc-subarnarekha-rajghat"
+
+# ADR-0008: redundant evidence for the anchor's current state.  Primary:
+# Jamsholaghat + Ghatsila.  Coarse witness: Jamshedpur.
+REDUNDANT_EVIDENCE_DEVICE_IDS = frozenset(
+    {
+        "cwc-subarnarekha-jamsholaghat",
+        "cwc-subarnarekha-ghatsila",
+        "cwc-subarnarekha-jamshedpur",
+    }
+)
+
+PRIMARY_REDUNDANT_EVIDENCE_DEVICE_IDS = frozenset(
+    {
+        "cwc-subarnarekha-jamsholaghat",
+        "cwc-subarnarekha-ghatsila",
+    }
+)
+
+ALL_MANIFESTS = sorted(
+    path.name for path in MANIFESTS.glob("*.json") if path.name != SCHEMA_PATH.name
+)
+
+
+@pytest.mark.parametrize("name", ALL_MANIFESTS)
+def test_manifest_uses_the_adr_0007_hero_window(name: str) -> None:
+    from src.config import HERO_WINDOW_END, HERO_WINDOW_START
+
+    instance = load_manifest(name)
+    model = FaultManifest.model_validate(instance)
+    assert model.start_event_time.isoformat() == HERO_WINDOW_START
+    assert model.end_event_time.isoformat() == HERO_WINDOW_END
+
+
+@pytest.mark.parametrize("name", ALL_MANIFESTS)
+def test_anchor_is_never_a_fault_target(name: str) -> None:
+    """ADR-0008: Rajghat_1 defines truth and must never be faulted."""
+
+    instance = load_manifest(name)
+    for fault in instance["faults"]:
+        assert ANCHOR_DEVICE_ID not in fault["nodes"], (name, fault["type"])
+        affected = fault["params"].get("affected_nodes", [])
+        assert ANCHOR_DEVICE_ID not in affected, (name, fault["type"])
+
+
+@pytest.mark.parametrize("name", ALL_MANIFESTS)
+def test_manifests_do_not_fault_unverified_stations(name: str) -> None:
+    from src.config import STATION_DEVICE_IDS
+
+    allowed = set(STATION_DEVICE_IDS.values())
+    instance = load_manifest(name)
+    for fault in instance["faults"]:
+        assert set(fault["nodes"]).issubset(allowed), (name, fault["type"])
+        affected = fault["params"].get("affected_nodes", [])
+        assert set(affected).issubset(allowed), (name, fault["type"])
+
+
+def _fault_targets(instance: dict) -> set[str]:
+    targets: set[str] = set()
+    for fault in instance["faults"]:
+        targets.update(fault["nodes"])
+        targets.update(fault["params"].get("affected_nodes", []))
+    return targets
+
+
+def test_compound_001_faults_a_redundant_evidence_station() -> None:
+    """ADR-0008 rule: compound_001 must exercise redundant evidence.
+
+    It must also keep at least one upstream driver and a drift on a third
+    station distinct from the correlated/stale targets.
+    """
+
+    instance = load_manifest("compound_001.json")
+    targets = _fault_targets(instance)
+    assert targets & REDUNDANT_EVIDENCE_DEVICE_IDS, (
+        "compound_001 faults no redundant evidence station"
+    )
+
+    upstream = {
+        "cwc-subarnarekha-adityapur",
+        "cwc-subarnarekha-saraikela",
+        "cwc-subarnarekha-chandil-dam",
+    }
+    assert targets & upstream, "compound_001 faults no upstream driver"
+
+    drift = next(f for f in instance["faults"] if f["type"] == "drift_bias")
+    other = {
+        node
+        for fault in instance["faults"]
+        if fault["type"] in {"correlated_gateway", "stale_hold"}
+        for node in fault["nodes"]
+    }
+    assert set(drift["nodes"]).isdisjoint(other), (
+        "drift_bias must target a third station distinct from the other faults"
+    )
+
+
+def test_compound_002_is_the_second_hero_correlated_evidence_outage() -> None:
+    """ADR-0008: compound_002 loses both primary redundant witnesses at once."""
+
+    instance = load_manifest("compound_002.json")
+    FaultManifest.model_validate(instance)
+    correlated = next(
+        fault for fault in instance["faults"] if fault["type"] == "correlated_gateway"
+    )
+    assert PRIMARY_REDUNDANT_EVIDENCE_DEVICE_IDS.issubset(
+        set(correlated["params"]["affected_nodes"])
+    )
+    assert "PENDING-P2" in instance["notes"]

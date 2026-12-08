@@ -25,7 +25,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from src.config import git_commit  # noqa: E402
+from src.config import (  # noqa: E402
+    HERO_WINDOW_END,
+    HERO_WINDOW_START,
+    RETIRED_HERO_WINDOW_END,
+    RETIRED_HERO_WINDOW_START,
+    git_commit,
+)
 from src.evaluate.eacm import compute_eacm, render_markdown  # noqa: E402
 from src.harness import make_result, run_arm, write_result  # noqa: E402
 
@@ -81,6 +87,8 @@ def main(argv: list[str] | None = None) -> int:
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     commit = git_commit()
+    window_start = datetime.fromisoformat(HERO_WINDOW_START.replace("Z", "+00:00"))
+    window_end = datetime.fromisoformat(HERO_WINDOW_END.replace("Z", "+00:00"))
 
     manifest_paths = sorted(
         path
@@ -99,6 +107,16 @@ def main(argv: list[str] | None = None) -> int:
             output_dir=out_dir / manifest_path.stem,
             commit=commit,
         )
+        if (
+            outcome.manifest.start_event_time != window_start
+            or outcome.manifest.end_event_time != window_end
+        ):
+            raise SystemExit(
+                f"{manifest_path.name}: manifest window "
+                f"{outcome.manifest.start_event_time.isoformat()} .. "
+                f"{outcome.manifest.end_event_time.isoformat()} does not match "
+                f"the ADR-0007 window {HERO_WINDOW_START} .. {HERO_WINDOW_END}"
+            )
         cycles = read_cycles(outcome.artifacts.cycles_path)
         rows = []
         joined = 0
@@ -123,6 +141,11 @@ def main(argv: list[str] | None = None) -> int:
                 "cycles_unlabelled": unlabelled,
                 "arm1_status": "NOT_IMPLEMENTED_P2",
                 "arm2_status": "NOT_IMPLEMENTED_P2",
+                "adr": "ADR-0007",
+                "hero_window_start": HERO_WINDOW_START,
+                "hero_window_end": HERO_WINDOW_END,
+                "retired_hero_window_start": RETIRED_HERO_WINDOW_START,
+                "retired_hero_window_end": RETIRED_HERO_WINDOW_END,
             },
         )
         result_path = write_result(out_dir / f"{manifest_path.stem}.json", result)
@@ -141,10 +164,16 @@ def main(argv: list[str] | None = None) -> int:
         "# P1 exit — T-COMPOUND-01, Arm 0 (threshold + rate-of-rise)",
         "",
         f"- commit: `{commit}`",
+        f"- hero window (ADR-0007): `{HERO_WINDOW_START}` .. `{HERO_WINDOW_END}`",
+        f"- retired P0 window: `{RETIRED_HERO_WINDOW_START}` .. "
+        f"`{RETIRED_HERO_WINDOW_END}` (archived table: "
+        "`results/eacm/p1_arm0_eacm_pre_adr0007.md`)",
         f"- replay: `{replay.relative_to(ROOT)}`",
         f"- labels: `{Path(args.labels).relative_to(ROOT)}`",
         "- arms 1/2: `NOT_IMPLEMENTED_P2` (wired, not run)",
         "- truth: CWC warning exceedance (>= 9.45 m); missing hour = `unknown`",
+        "- second hero scenario: `manifests/compound_002.json` (validated, not "
+        "run in P1; P2 second hero)",
         "",
         "| fault class | truth | NO_WARNING | WARN | ABSTAIN | primary |",
         "| --- | --- | ---: | ---: | ---: | ---: |",

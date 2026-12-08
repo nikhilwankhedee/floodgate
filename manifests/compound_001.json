@@ -1,8 +1,8 @@
 {
   "manifest_id": "compound_001",
   "seed": 4206,
-  "start_event_time": "2024-09-16T00:00:00+05:30",
-  "end_event_time": "2024-09-20T00:00:00+05:30",
+  "start_event_time": "2024-09-17T00:00:00+05:30",
+  "end_event_time": "2024-09-21T00:00:00+05:30",
   "faults": [
     {
       "type": "correlated_gateway",
@@ -33,7 +33,7 @@
     {
       "type": "stale_hold",
       "nodes": [
-        "cwc-subarnarekha-jamshedpur"
+        "cwc-subarnarekha-jamsholaghat"
       ],
       "severity": "full",
       "params": {
@@ -43,5 +43,5 @@
   ],
   "rain_scenario": "heavy_cached",
   "data_version": "cwc-nwdp-river-water-level-hourly-subarnarekha-2021-2025@2026-12-07",
-  "notes": "HERO scenario (T-COMPOUND-01, claim C1). Heavy cached rain over the real 2024-09-16..2024-09-20 Subarnarekha flood episode + shared upstream gateway outage on Adityapur/Saraikela + mid-catchment drift at Ghatsila + stale upstream Jamshedpur. Arm 1 is expected to keep high-confidence NO_WARNING; Arm 2 must abstain and let the hard rule fire."
+  "notes": "HERO scenario (T-COMPOUND-01, claim C1) in the ADR-0007 window (2024-09-17..2024-09-20). Heavy cached rain over the real Subarnarekha flood episode + shared upstream gateway outage on Adityapur/Saraikela (upstream drivers) + drift on redundant evidence station Ghatsila + stale hold on redundant evidence station Jamsholaghat. The anchor Rajghat_1 is present and is never faulted. PENDING-P2: exact redundancy weights for the ESS/fusion topology, and whether Jamshedpur is usable as a coarse redundant witness after QC."
 }

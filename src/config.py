@@ -73,6 +73,18 @@ HERO_STATIONS: tuple[str, ...] = (
     "Jamsholaghat",
 )
 
+# ADR-0007 hero window, half-open ``[start, end)`` in IST (+05:30).  The P0
+# window 2024-09-16..19 is retired as the hero window; see
+# ``docs/adr/ADR-0007-hero-window.md``.  All P1 manifests and the derived replay
+# must use this window so the fault class is the only changing variable.
+HERO_WINDOW_START = "2024-09-17T00:00:00+05:30"
+HERO_WINDOW_END = "2024-09-21T00:00:00+05:30"
+
+# Retained only for the pre-ADR-0007 evidence archive and the investigation
+# script; never use these for a new P1 run.
+RETIRED_HERO_WINDOW_START = "2024-09-16T00:00:00+05:30"
+RETIRED_HERO_WINDOW_END = "2024-09-20T00:00:00+05:30"
+
 
 def load_manifest(path: str | Path) -> dict[str, Any]:
     """Load a fault manifest as a plain dict (schema validation is elsewhere)."""
