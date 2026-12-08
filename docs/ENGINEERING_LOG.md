@@ -353,3 +353,64 @@ result cited by an entry must also satisfy T-CLAIM-01 (commit, seed,
   The 76 `FALSE_CONFIDENCE` cells also confirm the expected ungated-baseline
   weakness the abstain gate must reduce.
 - **Next:** resolve in P2 before C1 is evaluated; keep C1/C1a/C1b `UNSUPPORTED`.
+
+---
+
+## E-0018
+
+- **Date:** 2026-12-08T12:10:00+05:30
+- **Category:** RESULT
+- **Actor:** Agent
+- **Commit:** `6e690e3`
+- **Refs:** `docs/adr/ADR-0007-hero-window.md`,
+  `docs/adr/ADR-0008-evidence-stations.md`, `results/eacm/p1_arm0_eacm.md`,
+  `results/eacm/{random_001,correlated_001,stale_001,noise_001,drift_001,compound_001}.json`,
+  `scripts/run_p1_exit.py`
+- **Status:** DONE
+- **Observation:** Post-ADR-0007 re-run of T-COMPOUND-01, Arm 0, on the ADR-0007
+  hero window `2024-09-17T00:00:00+05:30 .. 2024-09-21T00:00:00+05:30` with the
+  ADR-0008 manifests (redundant evidence stations now faulted). Every fault
+  class again yields the same EACM: flood {MISSED_FLOOD 0, CORRECT_WARN 16,
+  SAFE_ABSTAIN 0}; no flood {CORRECT_SILENCE 4, FALSE_ALARM 0, COSTLY_ABSTAIN 0};
+  unknown {FALSE_CONFIDENCE 76, UNSUPPORTED_WARN 0, CORRECT_ABSTAIN 0}; total 96;
+  primary = 76; joined = 96, unlabelled = 0. Seeds unchanged: random 4201,
+  correlated 4202, stale 4203, noise 4204, drift 4205, compound 4206. The
+  archived pre-ADR-0007 table is `results/eacm/p1_arm0_eacm_pre_adr0007.md`.
+- **Decision:** Report this as the P1 Arm 0 baseline for the ADR-0007 window. No
+  C1/C1a/C1b claim is supported.
+- **Impact:** supersedes E-0015 as the current P1 exit table; the old table is
+  retained as history.
+- **Next:** P1-FIX stops here; P2 must run Arms 1 and 2 before any claim moves.
+
+---
+
+## E-0019
+
+- **Date:** 2026-12-08T12:11:00+05:30
+- **Category:** RISK
+- **Actor:** Agent
+- **Commit:** `6e690e3`
+- **Refs:** E-0018, `docs/adr/ADR-0008-evidence-stations.md`,
+  `manifests/compound_002.json`, `results/eacm/p1_arm0_eacm.md`
+- **Status:** OPEN
+- **Observation:** Fault classes still do not differentiate: all six ADR-0008
+  manifests produce identical EACM cell counts (16/4/76, primary 76). This is
+  expected, not a regression: Arm 0 is anchor-only (`build_feature_rows`
+  resolves `ANCHOR.device_id = cwc-subarnarekha-rajghat`), and ADR-0008 makes the
+  anchor a permanent non-target. Faulting Jamsholaghat/Ghatsila/Jamshedpur or
+  the upstream drivers therefore cannot change Arm 0's decisions. The compound
+  class is not harder than the single classes for this baseline.
+- **Decision:** Classify E-0019 as RISK, not WIN. Do not claim fault-class
+  separation, compound robustness, or C1/C1a/C1b. Do not begin the P2 redesign.
+- **Impact:** The ADR-0008 manifests correctly stress the evidence a P2
+  reliability/ESS layer will consume, but P1 has no arm that reads that
+  evidence. The 76 `FALSE_CONFIDENCE` cells remain the ungated-baseline
+  weakness.
+- **Proposed P2 redesign (not started):** (1) implement Arm 1/Arm 2 so the
+  decision consumes the redundant evidence stations with an explicit
+  reliability/ESS/common-mode gate; (2) evaluate the second hero,
+  `compound_002` (correlated loss of both primary witnesses while the anchor is
+  present), and require it to be harder than any single class; (3) keep
+  `compound_001` as the first hero. The anchor stays truth-only and is never
+  faulted.
+- **Next:** CTO audit of P1-FIX. P2 waits for "P1 FINAL ACCEPTED."
