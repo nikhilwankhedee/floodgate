@@ -1,0 +1,85 @@
+{
+  "arm": 0,
+  "arm1_status": "NOT_IMPLEMENTED_P2",
+  "arm2_status": "NOT_IMPLEMENTED_P2",
+  "arm_description": "threshold + rate-of-rise only; no calibration, no ESS, no abstain",
+  "commit": "e7911b2a18cc360014c3c66fee621b4b4391eb92",
+  "cycles_joined": 96,
+  "cycles_unlabelled": 0,
+  "data_version": "cwc-nwdp-river-water-level-hourly-subarnarekha-2021-2025@2026-12-07",
+  "eacm": {
+    "abstain_rate": 0.0,
+    "cells": {
+      "CORRECT_ABSTAIN": 0,
+      "CORRECT_SILENCE": 4,
+      "CORRECT_WARN": 16,
+      "COSTLY_ABSTAIN": 0,
+      "FALSE_ALARM": 0,
+      "FALSE_CONFIDENCE": 76,
+      "MISSED_FLOOD": 0,
+      "SAFE_ABSTAIN": 0,
+      "UNSUPPORTED_WARN": 0
+    },
+    "column_totals": {
+      "ABSTAIN": 0,
+      "NO_WARNING": 80,
+      "WARN": 16
+    },
+    "counts": {
+      "flood": {
+        "ABSTAIN": 0,
+        "NO_WARNING": 0,
+        "WARN": 16
+      },
+      "no_flood": {
+        "ABSTAIN": 0,
+        "NO_WARNING": 4,
+        "WARN": 0
+      },
+      "unknown": {
+        "ABSTAIN": 0,
+        "NO_WARNING": 76,
+        "WARN": 0
+      }
+    },
+    "primary_metric": 76,
+    "row_totals": {
+      "flood": 16,
+      "no_flood": 4,
+      "unknown": 76
+    },
+    "schema_version": "floodgate.eacm.v1",
+    "skipped": 0,
+    "total": 96
+  },
+  "fault_class": "compound",
+  "generated_at": "2026-12-08T09:38:34.072042+05:30",
+  "labels_path": "data\\derived\\labels\\rajghat-1_hourly.jsonl",
+  "manifest_id": "compound_001",
+  "manifest_seed": 4206,
+  "rain_scenario": "heavy_cached",
+  "replay_path": "tests\\fixtures\\compound_replay.jsonl",
+  "run": {
+    "alert_count": 96,
+    "alert_log": "C:\\Users\\nr017\\nikhil-wankhede\\floodgate\\results\\eacm\\compound_001\\alerts.ndjson",
+    "cycles_path": "C:\\Users\\nr017\\nikhil-wankhede\\floodgate\\results\\eacm\\compound_001\\cycles.ndjson",
+    "data_version": "cwc-nwdp-river-water-level-hourly-subarnarekha-2021-2025@2026-12-07",
+    "determinism_hash": "cbf8324df430edd296b7f0fda0c3027831330c69ad9322f74aa0812cbb540077",
+    "hard_rule_triggers": 16,
+    "injections": "C:\\Users\\nr017\\nikhil-wankhede\\floodgate\\results\\eacm\\compound_001\\injections.ndjson",
+    "manifest_id": "compound_001",
+    "meta_path": "C:\\Users\\nr017\\nikhil-wankhede\\floodgate\\results\\eacm\\compound_001\\run_meta.json",
+    "output_dir": "C:\\Users\\nr017\\nikhil-wankhede\\floodgate\\results\\eacm\\compound_001",
+    "row_count": 96,
+    "seed": 4206,
+    "target_device": "cwc-subarnarekha-rajghat",
+    "ui_state_path": "C:\\Users\\nr017\\nikhil-wankhede\\floodgate\\results\\eacm\\compound_001\\ui\\ui_state.json"
+  },
+  "schema_version": "floodgate.result.v1",
+  "seed": 4206,
+  "thresholds": {
+    "danger_m": 10.36,
+    "stage_threshold_m": 9.45,
+    "warning_m": 9.45
+  }
+}

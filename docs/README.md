@@ -14,3 +14,7 @@ must obey.
 **Post-gate records:** `adr/ADR-0001-cwc-sentinel-rule.md`,
 `adr/ADR-0002-conventions.md`, `ENGINEERING_LOG.md`, `CLAIM_LEDGER.md`, and
 `PROVENANCE.md`.
+
+**P1 ADRs:** `adr/ADR-0003-event-store-backend.md`,
+`adr/ADR-0004-labels-and-eacm.md`, `adr/ADR-0005-deterministic-replay.md`, and
+`adr/ADR-0006-arm0-thresholds.md`.

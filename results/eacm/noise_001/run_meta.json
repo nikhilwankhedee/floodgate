@@ -1,0 +1,25 @@
+{
+  "alarm_failed": 0,
+  "alarm_ok": 16,
+  "alert_count": 96,
+  "arm": 0,
+  "commit": "e7911b2a18cc360014c3c66fee621b4b4391eb92",
+  "cycles": "C:\\Users\\nr017\\nikhil-wankhede\\floodgate\\results\\eacm\\noise_001\\cycles.ndjson",
+  "data_version": "cwc-nwdp-river-water-level-hourly-subarnarekha-2021-2025@2026-12-07",
+  "determinism_hash": "40ad824f0232c777ef03eeee5cb7729de3b9f24776982878d8957ef2b32aa990",
+  "generated_at": "2026-12-08T09:38:34.339681+05:30",
+  "hard_rule_triggers": 16,
+  "manifest_id": "noise_001",
+  "manifest_seed": 4204,
+  "rain_scenario": "heavy_cached",
+  "row_count": 96,
+  "schema_version": "floodgate.run.v1",
+  "seed": 4204,
+  "target_device": "cwc-subarnarekha-rajghat",
+  "thresholds": {
+    "danger_m": 10.36,
+    "rise_threshold_m_per_h": 0.3,
+    "stage_threshold_m": 9.45,
+    "warning_m": 9.45
+  }
+}

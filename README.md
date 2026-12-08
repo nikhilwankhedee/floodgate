@@ -6,10 +6,14 @@
 
 **Event:** CMR Hackfest 4.0, Problem Statement #10
 
-**Status:** P0 accepted. The four frozen source documents are in `docs/`. The
-safety spine is intentionally RED. No model code has been written. P1 has not
-started and begins only when the CTO sends the P1 contract. Governance records:
+**Status:** P0 accepted; P1 implemented through M9 (Arm 0 only) and awaiting CTO
+acceptance. The six safety-spine tests are GREEN. No model code, reliability,
+ESS, fusion, abstain, calibration or cost policy exists yet; Arms 1/2 are wired
+but raise `NotImplementedError`. Governance records:
 `docs/ENGINEERING_LOG.md`, `docs/CLAIM_LEDGER.md`, `docs/PROVENANCE.md`.
+
+The P1 exit artifact is `results/eacm/p1_arm0_eacm.md`; C1/C1a/C1b remain
+`UNSUPPORTED` until a P2 three-arm run.
 
 ## Frozen sources
 
@@ -18,11 +22,13 @@ started and begins only when the CTO sends the P1 contract. Governance records:
 - `docs/VERIFICATION.md` — requirements-to-test matrix, EACM
 - `docs/FAULT_MANIFEST_SCHEMA.md` — fault classes and manifest schema
 
-## P0 tree
+## P1 tree (Arm 0)
 
-`src/` contains responsibility/ICD READMEs only. `tests/` contains the six
-safety-spine tests (RED) plus contract and CI tests. `manifests/` contains the
-six frozen fault manifests. `ci/` contains the T-LEAK-01 gate.
+`src/` implements labels, faults, ingest, store, features, failsafe, alarm,
+startup, decision, UI stub, harness and EACM. `tests/` has the six safety-spine
+tests (GREEN) plus module tests. `manifests/` contains the six frozen fault
+manifests. `data/` tracks only `README.md`, `manifest.json` and the committed
+truth labels; raw cache is ignored. `results/eacm/` holds the M9 exit run.
 
 ## Hard constraints
 
