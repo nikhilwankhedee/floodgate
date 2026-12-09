@@ -414,3 +414,178 @@ result cited by an entry must also satisfy T-CLAIM-01 (commit, seed,
   `compound_001` as the first hero. The anchor stays truth-only and is never
   faulted.
 - **Next:** CTO audit of P1-FIX. P2 waits for "P1 FINAL ACCEPTED."
+
+---
+
+## E-0020
+
+- **Date:** 2026-12-09T09:00:00+05:30
+- **Category:** DECISION
+- **Actor:** Agent
+- **Commit:** `2bdb44c`
+- **Refs:** `docs/adr/ADR-0009-secondary-truth.md`,
+  `docs/secondary_truth_scan.json`, `scripts/scan_secondary_truth.py`
+- **Status:** DONE
+- **Observation:** ADR-0009 accepted. No secondary truth anchor qualifies.
+  Scan: Rajghat_1 20.8%, Jamsholaghat 20.8%, Ghatsila 1.0%. The 76 unknown
+  hours are shared (0 same-hour overlap), so LOCF cannot recover them. v1 labels
+  kept; 76/96 unknown hours must be reported honestly in every P2 EACM.
+- **Evidence:** `docs/secondary_truth_scan.json`; ADR-0009 table (valid/flood/
+  no_flood/unknown = 20/16/4/76 for Rajghat_1 and Jamsholaghat, 1/1/0/95 for
+  Ghatsila).
+- **Decision:** Keep v1 labels. Do not regenerate `data/derived/labels/`; there
+  is no qualifying secondary anchor, so the label-changing branch of S1 is not
+  taken.
+- **Impact:** Every P2 EACM must show 76/96 unknown hours and must not present
+  those hours as labelled evidence.
+- **Next:** S2 (ADR-0010).
+
+---
+
+## E-0021
+
+- **Date:** 2026-12-09T09:05:00+05:30
+- **Category:** RESULT
+- **Actor:** Agent
+- **Commit:** `2bdb44c`
+- **Refs:** `docs/adr/ADR-0009-secondary-truth.md`,
+  `docs/secondary_truth_scan.json`
+- **Status:** DONE
+- **Observation:** Secondary truth scan correlated-outage finding. Rajghat_1 and
+  Jamsholaghat go dark together on the same 76 hours. LOCF fillable: 2h @ 1h
+  age, 6h @ 3h age, 12h @ 6h age. Same-hour fillable: 0. This is a
+  shared-infrastructure outage, not random missingness.
+- **Evidence:** `docs/secondary_truth_scan.json` same-hour overlap = 0; LOCF
+  age table 2/6/12.
+- **Decision:** Treat the outage as a common-mode event relevant to the
+  compound-failure thesis; it is evidence, not a failed scan.
+- **Impact:** Directly relevant to the compound-failure thesis: the primary and
+  the candidate witness fail together, so redundancy does not survive this
+  outage.
+- **Next:** S2 (ADR-0010).
+
+---
+
+## E-0022
+
+- **Date:** 2026-12-09T09:10:00+05:30
+- **Category:** DECISION
+- **Actor:** Agent
+- **Commit:** `ba9a07c` (ADR file renamed in follow-up commit `79e9ae5`)
+- **Refs:** `docs/adr/ADR-0010-anchor-feature-faulting.md`,
+  `manifests/compound_003.json`, `tests/test_manifests.py`
+- **Status:** DONE
+- **Observation:** ADR-0010 accepted. Anchor Rajghat_1 may be faulted in the
+  feature stream (never labels). New manifest compound_003: drift on anchor,
+  upstream gateway outage, stale on Jamshedpur, Jamsholaghat+Ghatsila untouched.
+  Caveat: witness coverage is 20.8%/1.0%, so witnesses are absent on the same
+  76 hours the anchor is absent; the manifest stresses the evidence gate only
+  in the 20 observed hours.
+- **Evidence:** `manifests/compound_003.json`; ADR-0009 coverage table.
+- **Decision:** Accept ADR-0010 and add the witness-coverage caveat to the ADR
+  Consequences and to the manifest `notes`.
+- **Impact:** compound_003 is the third hero scenario. It cannot demonstrate
+  witness-based gating during the 76 dark hours; results must say so.
+- **Next:** S3/S4/S6 tests.
+
+---
+
+## E-0023
+
+- **Date:** 2026-12-09T09:15:00+05:30
+- **Category:** TEST
+- **Actor:** Agent
+- **Commit:** `79e9ae5`
+- **Refs:** `manifests/compound_003.json`, `tests/test_manifests.py`
+- **Status:** DONE
+- **Observation:** compound_003 schema validation passes after the notes caveat.
+- **Evidence:** `python -m pytest tests/test_manifests.py -v` -> 44 passed,
+  including `test_compound_003_drifts_anchor_but_keeps_primary_witnesses` and
+  `test_anchor_is_never_a_fault_target_except_adr_0010[compound_003.json]`.
+- **Decision:** Keep compound_003 as the third hero scenario.
+- **Impact:** S2 is closed; no manifest change is pending.
+- **Next:** S3/S4/S6 implementation tests.
+
+---
+
+## E-0024
+
+- **Date:** 2026-12-09T09:20:00+05:30
+- **Category:** TEST
+- **Actor:** Agent
+- **Commit:** `79095c8`
+- **Refs:** `tests/test_dataset.py`, `src/forecast/dataset.py`
+- **Status:** DONE
+- **Observation:** test_dataset.py green: shapes, mask/age separation on NaN,
+  leak guard on feature index >= t.
+- **Evidence:** `python -m pytest tests/test_dataset.py -v` -> 3 passed
+  (`test_window_and_label_shapes`, `test_missing_hour_is_zero_filled_and_masked`,
+  `test_label_at_t_sees_only_hours_before_t`).
+- **Decision:** Accept the dataset builder as leak-free for the model contract.
+  Non-finite stage readings are now treated as missing (mask=0, stage=0.0)
+  instead of poisoning the window.
+- **Impact:** S3/S4 dataset path is testable and auditable.
+- **Next:** GRU tests.
+
+---
+
+## E-0025
+
+- **Date:** 2026-12-09T09:25:00+05:30
+- **Category:** TEST
+- **Actor:** Agent
+- **Commit:** `79095c8`
+- **Refs:** `tests/test_gru.py`, `src/forecast/gru.py`
+- **Status:** DONE
+- **Observation:** test_gru.py green: forward shape, no NaN, loss decreases over
+  10 optimizer steps, save/reload determinism.
+- **Evidence:** `python -m pytest tests/test_gru.py -v` -> 3 passed. Ten
+  full-batch Adam steps on a sine target: losses fall monotonically,
+  loss[9]/loss[0] = 0.248 (< 0.95 tolerance). `save` now stores `meta` as JSON
+  so `load` can parse it.
+- **Decision:** Accept the NumPy GRU as the Arm 1/Arm 2 model implementation.
+- **Impact:** No PyTorch/PyG dependency is introduced; the model stays
+  reproducible on the committed seed.
+- **Next:** conformal tests.
+
+---
+
+## E-0026
+
+- **Date:** 2026-12-09T09:30:00+05:30
+- **Category:** TEST
+- **Actor:** Agent
+- **Commit:** `79095c8`
+- **Refs:** `tests/test_conformal.py`, `src/calibration/conformal.py`
+- **Status:** DONE
+- **Observation:** test_conformal.py green: UNDERSAMPLED at fewer than 6
+  residuals, 1-alpha quantile at >= 6, per-regime independence.
+- **Evidence:** `python -m pytest tests/test_conformal.py -v` -> 3 passed.
+- **Decision:** Accept the conformal calibrator as the S6 implementation.
+- **Impact:** HIGH-regime upper bounds will frequently be absent; every P2 EACM
+  must report that honestly.
+- **Next:** ADR-0013.
+
+---
+
+## E-0027
+
+- **Date:** 2026-12-09T09:35:00+05:30
+- **Category:** DECISION
+- **Actor:** Agent
+- **Commit:** `a6026cc`
+- **Refs:** `docs/adr/ADR-0013-conformal-calibration.md`,
+  `src/calibration/conformal.py`, `tests/test_conformal.py`,
+  `docs/adr/ADR-0002-conventions.md` (C-6)
+- **Status:** DONE
+- **Observation:** ADR-0013 conformal calibration accepted, matches
+  conformal.py: regime bins LOW/NORMAL/HIGH at 7.0/9.45 m, missing stage ->
+  HIGH, N_MIN_RESIDUALS = 6 per ADR-0002 C-6, finite-sample 1-alpha quantile,
+  no unconditional guarantee under dependence or drift.
+- **Evidence:** `tests/test_conformal.py` 3 passed; ADR-0013.
+- **Decision:** Accept ADR-0013 as the calibration contract for P2.
+- **Impact:** At Rajghat_1 the verified series has only 30 hours >= 9.45 m and
+  20 hours >= 10.36 m (7 warning / 6 danger episodes), so the HIGH bin will be
+  UNDERSAMPLED in most rolling buffers.
+- **Next:** S7 ESS + decision policy (not started in this chunk).
+
