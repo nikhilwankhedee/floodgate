@@ -31,16 +31,19 @@ def test_arm0_runs_and_result_carries_provenance(tmp_path) -> None:
 
 
 @pytest.mark.parametrize("arm", [1, 2])
-def test_arms_one_and_two_are_wired_but_deferred(arm: int, tmp_path) -> None:
-    from src.harness import run_arm
+def test_arms_one_and_two_run(arm: int, tmp_path) -> None:
+    from src.harness import make_result, run_arm
 
-    with pytest.raises(NotImplementedError):
-        run_arm(
-            arm,
-            data_path=REPLAY,
-            manifest_path=MANIFEST,
-            output_dir=tmp_path / f"arm{arm}",
-        )
+    outcome = run_arm(
+        arm,
+        data_path=REPLAY,
+        manifest_path=MANIFEST,
+        output_dir=tmp_path / f"arm{arm}",
+    )
+    result = make_result(outcome)
+    assert result["arm"] == arm
+    assert result["manifest_id"]
+    assert result["cells"] is not None
 
 
 def test_result_writer_rejects_missing_provenance(tmp_path) -> None:
