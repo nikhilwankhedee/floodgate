@@ -56,3 +56,8 @@ The distinction that makes this safe is:
   is the intended contrast, not a rigged outcome.
 - The drift magnitude is a P2 engineering assumption (-0.03 m/h over <=96 h),
   recorded here and tunable only with a new ADR and a re-run of all three arms.
+- Coverage caveat: Jamsholaghat and Ghatsila have 20.8% and 1.0% coverage in the
+  ADR-0007 hero window, so "redundant witnesses present" holds only for the 20
+  valid hours. During the 76 anchor-missing hours, the witnesses are also missing
+  (per ADR-0009). The compound_003 scenario therefore stresses the evidence gate
+  most in its 20 observed hours, not across the full 96.
