@@ -1,7 +1,7 @@
 {
   "alert_count": 96,
   "arm": 1,
-  "commit": "c2e917cb03192a928dcec2829e1af5154370fcfb",
+  "commit": "a2772b819a147a6d132867b1799741ace354d974",
   "cost_matrix": {
     "c_A": 1,
     "c_FN": 100,
@@ -10,7 +10,7 @@
   "cycles": "C:\\Users\\nr017\\nikhil-wankhede\\floodgate\\results\\eacm\\arm1_compound_001\\cycles.ndjson",
   "data_version": "cwc-nwdp-river-water-level-hourly-subarnarekha-2021-2025@2026-12-07",
   "determinism_hash": "cb493cdfce6c0c44d688bd14fc389efe060fa826c9bf916968bd9314238989ee",
-  "generated_at": "2026-12-09T19:36:38.913860+05:30",
+  "generated_at": "2026-12-09T19:47:02.678140+05:30",
   "hard_rule_triggers": 16,
   "manifest_id": "compound_001",
   "manifest_seed": 4206,

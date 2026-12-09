@@ -1,0 +1,859 @@
+{
+  "actions": [
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-17T00:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 0.0
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-17T01:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 0.0
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-17T02:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 0.0
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-17T03:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 0.0
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-17T04:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 0.0
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-17T05:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 0.0
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-17T06:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 0.0
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-17T07:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 0.0
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-17T08:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 0.0
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-17T09:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 4.335
+    },
+    {
+      "action": "WARNING",
+      "ess": 0.0,
+      "hard_rule_fired": true,
+      "hour": "2024-09-17T10:30:00+05:30",
+      "reason": "HARD_RULE_TRIGGERED",
+      "y_hat": 4.302726790236307
+    },
+    {
+      "action": "WARNING",
+      "ess": 0.0,
+      "hard_rule_fired": true,
+      "hour": "2024-09-17T11:30:00+05:30",
+      "reason": "HARD_RULE_TRIGGERED",
+      "y_hat": 7.866360540073689
+    },
+    {
+      "action": "WARNING",
+      "ess": 0.0,
+      "hard_rule_fired": true,
+      "hour": "2024-09-17T12:30:00+05:30",
+      "reason": "HARD_RULE_TRIGGERED",
+      "y_hat": 8.444635812562666
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-17T13:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 8.526316752403329
+    },
+    {
+      "action": "WARNING",
+      "ess": 0.0,
+      "hard_rule_fired": true,
+      "hour": "2024-09-17T14:30:00+05:30",
+      "reason": "HARD_RULE_TRIGGERED",
+      "y_hat": 7.824410400689402
+    },
+    {
+      "action": "WARNING",
+      "ess": 0.0,
+      "hard_rule_fired": true,
+      "hour": "2024-09-17T15:30:00+05:30",
+      "reason": "HARD_RULE_TRIGGERED",
+      "y_hat": 8.466845982372526
+    },
+    {
+      "action": "WARNING",
+      "ess": 0.0,
+      "hard_rule_fired": true,
+      "hour": "2024-09-17T16:30:00+05:30",
+      "reason": "HARD_RULE_TRIGGERED",
+      "y_hat": 8.55018694865312
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-17T17:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 8.558576685267358
+    },
+    {
+      "action": "WARNING",
+      "ess": 0.0,
+      "hard_rule_fired": true,
+      "hour": "2024-09-17T18:30:00+05:30",
+      "reason": "HARD_RULE_TRIGGERED",
+      "y_hat": 7.855428793052422
+    },
+    {
+      "action": "WARNING",
+      "ess": 0.0,
+      "hard_rule_fired": true,
+      "hour": "2024-09-17T19:30:00+05:30",
+      "reason": "HARD_RULE_TRIGGERED",
+      "y_hat": 8.477343158433275
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-17T20:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 8.562500322309287
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-17T21:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 8.36433455726791
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-17T22:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 8.237098925242687
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-17T23:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 8.147762997200964
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-18T00:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 8.071246504938781
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-18T01:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 8.003545746157386
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-18T02:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 0.0
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-18T03:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 0.0
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-18T04:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 0.0
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-18T05:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 0.0
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-18T06:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 0.0
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-18T07:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 0.0
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-18T08:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 0.0
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-18T09:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 0.0
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-18T10:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 0.0
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-18T11:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 0.0
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-18T12:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 0.0
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-18T13:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 0.0
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-18T14:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 0.0
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-18T15:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 0.0
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-18T16:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 0.0
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-18T17:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 0.0
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-18T18:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 0.0
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-18T19:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 0.0
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-18T20:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 0.0
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-18T21:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 0.0
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-18T22:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 0.0
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-18T23:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 0.0
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-19T00:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 0.0
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-19T01:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 0.0
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-19T02:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 0.0
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-19T03:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 0.0
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-19T04:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 0.0
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-19T05:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 0.0
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-19T06:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 0.0
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-19T07:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 0.0
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-19T08:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 0.0
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-19T09:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 2.8950000000000005
+    },
+    {
+      "action": "WARNING",
+      "ess": 0.0,
+      "hard_rule_fired": true,
+      "hour": "2024-09-19T10:30:00+05:30",
+      "reason": "HARD_RULE_TRIGGERED",
+      "y_hat": 3.784248577144817
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-19T11:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 6.906288388239258
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-19T12:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 7.955031019659598
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-19T13:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 8.408179942951387
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-19T14:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 8.436104571430034
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-19T15:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 8.421670110301399
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-19T16:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 8.359125989326836
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-19T17:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 8.33638460290409
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-19T18:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 8.31986839279834
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-19T19:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 8.151276795714981
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-19T20:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 8.05340975946968
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-19T21:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 7.968907038167262
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-19T22:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 7.915115197618944
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-19T23:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 7.899867109215586
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-20T00:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 0.0
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-20T01:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 0.0
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-20T02:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 0.0
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-20T03:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 0.0
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-20T04:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 0.0
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-20T05:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 0.0
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-20T06:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 0.0
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-20T07:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 0.0
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-20T08:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 0.0
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-20T09:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 0.0
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-20T10:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 0.0
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-20T11:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 0.0
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-20T12:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 0.0
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-20T13:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 0.0
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-20T14:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 0.0
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-20T15:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 0.0
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-20T16:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 0.0
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-20T17:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 0.0
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-20T18:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 0.0
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-20T19:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 0.0
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-20T20:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 0.0
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-20T21:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 0.0
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-20T22:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 0.0
+    },
+    {
+      "action": "ABSTAIN",
+      "ess": 0.0,
+      "hard_rule_fired": false,
+      "hour": "2024-09-20T23:30:00+05:30",
+      "reason": "EVIDENCE_INSUFFICIENT",
+      "y_hat": 0.0
+    }
+  ],
+  "arm": 2,
+  "arm_description": "GRU + rolling split-conformal + ESS + abstain",
+  "cells": {
+    "CORRECT_ABSTAIN": 76,
+    "CORRECT_SILENCE": 0,
+    "CORRECT_WARN": 9,
+    "COSTLY_ABSTAIN": 4,
+    "FALSE_ALARM": 0,
+    "FALSE_CONFIDENCE": 0,
+    "MISSED_FLOOD": 0,
+    "SAFE_ABSTAIN": 7,
+    "UNSUPPORTED_WARN": 0
+  },
+  "commit": "a2772b819a147a6d132867b1799741ace354d974",
+  "data_version": "cwc-nwdp-river-water-level-hourly-subarnarekha-2021-2025@2026-12-07",
+  "eacm": {
+    "abstain_rate": 0.90625,
+    "cells": {
+      "CORRECT_ABSTAIN": 76,
+      "CORRECT_SILENCE": 0,
+      "CORRECT_WARN": 9,
+      "COSTLY_ABSTAIN": 4,
+      "FALSE_ALARM": 0,
+      "FALSE_CONFIDENCE": 0,
+      "MISSED_FLOOD": 0,
+      "SAFE_ABSTAIN": 7,
+      "UNSUPPORTED_WARN": 0
+    },
+    "column_totals": {
+      "ABSTAIN": 87,
+      "NO_WARNING": 0,
+      "WARN": 9
+    },
+    "counts": {
+      "flood": {
+        "ABSTAIN": 7,
+        "NO_WARNING": 0,
+        "WARN": 9
+      },
+      "no_flood": {
+        "ABSTAIN": 4,
+        "NO_WARNING": 0,
+        "WARN": 0
+      },
+      "unknown": {
+        "ABSTAIN": 76,
+        "NO_WARNING": 0,
+        "WARN": 0
+      }
+    },
+    "primary_metric": 0,
+    "row_totals": {
+      "flood": 16,
+      "no_flood": 4,
+      "unknown": 76
+    },
+    "schema_version": "floodgate.eacm.v1",
+    "skipped": 0,
+    "total": 96
+  },
+  "generated_at": "2026-12-09T19:47:14.685251+05:30",
+  "manifest_id": "compound_003",
+  "manifest_seed": 4208,
+  "rain_scenario": "heavy_cached",
+  "run": {
+    "alert_count": 96,
+    "alert_log": "C:\\Users\\nr017\\nikhil-wankhede\\floodgate\\results\\eacm\\arm2_compound_003\\alerts.ndjson",
+    "cycles_path": "C:\\Users\\nr017\\nikhil-wankhede\\floodgate\\results\\eacm\\arm2_compound_003\\cycles.ndjson",
+    "data_version": "cwc-nwdp-river-water-level-hourly-subarnarekha-2021-2025@2026-12-07",
+    "determinism_hash": "35656ac863e9927a42b8cab5cf857c44ba94141c038920a8f4bb63d8f0a7935a",
+    "hard_rule_triggers": 9,
+    "injections": "C:\\Users\\nr017\\nikhil-wankhede\\floodgate\\results\\eacm\\arm2_compound_003\\injections.ndjson",
+    "manifest_id": "compound_003",
+    "meta_path": "C:\\Users\\nr017\\nikhil-wankhede\\floodgate\\results\\eacm\\arm2_compound_003\\run_meta.json",
+    "output_dir": "C:\\Users\\nr017\\nikhil-wankhede\\floodgate\\results\\eacm\\arm2_compound_003",
+    "row_count": 96,
+    "seed": 4208,
+    "target_device": "cwc-subarnarekha-rajghat",
+    "ui_state_path": "C:\\Users\\nr017\\nikhil-wankhede\\floodgate\\results\\eacm\\arm2_compound_003\\ui\\ui_state.json"
+  },
+  "schema_version": "floodgate.result.v1",
+  "seed": 4208,
+  "thresholds": {
+    "danger_m": 10.36,
+    "stage_threshold_m": 9.45,
+    "warning_m": 9.45
+  }
+}
