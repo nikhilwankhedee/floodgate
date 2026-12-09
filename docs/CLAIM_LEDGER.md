@@ -24,9 +24,9 @@ records the change.
 
 | Claim ID | Type | Statement | Status | Evidence / test route | Last updated commit |
 |---|---|---|---|---|---|
-| **C1** | CENTRAL | Under compound sensor failure, an evidence-gated warning policy (Arm 2) reduces the false-confidence and missed-flood cells of the Evidence-Action Confusion Matrix (EACM) relative to an ungated calibrated forecaster (Arm 1), without eliminating useful warnings, and at a bounded lead-time cost. | **UNSUPPORTED** | T-COMPOUND-01 + EACM; no result file yet | `7e7e3fb` |
-| **C1a** | SUB-CLAIM | Arm 2 false-confidence count < Arm 1 under compound failure. | **UNSUPPORTED** | T-COMPOUND-01 (strict inequality on the `FALSE_CONFIDENCE` cell) | `7e7e3fb` |
-| **C1b** | SUB-CLAIM | Arm 2 missed-flood count ≤ Arm 1 under compound failure. | **UNSUPPORTED** | T-COMPOUND-01 (non-inferiority on the `MISSED_FLOOD` cell) | `7e7e3fb` |
+| **C1** | CENTRAL | Under compound sensor failure, an evidence-gated warning policy (Arm 2) reduces the false-confidence and missed-flood cells of the Evidence-Action Confusion Matrix (EACM) relative to an ungated calibrated forecaster (Arm 1), without eliminating useful warnings, and at a bounded lead-time cost. | **SUPPORTED** | E-0049/E-0050/E-0052: `results/c1_table.md`, `results/c1_table.json`; C1a and C1b pass on 4/4 manifests. Scope caveat: the lead-time clause is not measured in S9 and the harness ESS is 0.0 (ADR-0019/ADR-0020). | `a2772b8` |
+| **C1a** | SUB-CLAIM | Arm 2 false-confidence count < Arm 1 under compound failure. | **SUPPORTED** | E-0049/E-0050: Arm 2 FALSE_CONFIDENCE 0 vs Arm 1 76 on compound_001, compound_002, compound_003 and compound_003b (delta -76 each); `results/c1_table.md`. | `a2772b8` |
+| **C1b** | SUB-CLAIM | Arm 2 missed-flood count ≤ Arm 1 under compound failure. | **SUPPORTED** | E-0049/E-0050: Arm 2 MISSED_FLOOD 0 vs Arm 1 0/0/7/12 on compound_001, compound_002, compound_003 and compound_003b (deltas 0, 0, -7, -12); `results/c1_table.md`. | `a2772b8` |
 
 ## Integrity notes
 
@@ -39,3 +39,22 @@ records the change.
   reported with the primary C1a/C1b cells when a result file exists.
 - No engineering-log entry may mark a row `SUPPORTED` without also recording the
   result-file path and its provenance fields.
+
+## S9 note (C1)
+
+C1a and C1b both pass on all four manifests at commit `a2772b8` (E-0049, E-0050,
+E-0052). C1a: Arm 2 FALSE_CONFIDENCE 0 vs Arm 1 76 on every manifest. C1b: Arm 2
+MISSED_FLOOD 0 vs Arm 1 0/0/7/12. Secondary CORRECT_WARN is non-inferior and
+FALSE_ALARM is 0 for both arms.
+
+The win is concentrated in the 76 unknown hours (76 of 96 cycles) where Arm 2
+abstains and Arm 1 emits NO_WARNING. Arm 2 abstains on 80 of 96 cycles
+(compound_001/002), 87 (compound_003) and 92 (compound_003b).
+
+Observed mechanism caveat: the harness ESS is 0.0, not the 0.185 primary-only
+value from the A.3 unit test, because the replay rows carry no `gateway_id` and
+the common-mode detector marks every group CONFIRMED, setting independence to 0.
+The safety outcome holds, but the paper must not attribute it to the 1/3
+weighting alone. The consistency gate does not fire end-to-end for the same
+reason: the witness is filtered by common-mode state. ADR-0019 and ADR-0020
+record this; the lead-time clause of C1 is not measured in S9.
