@@ -8,8 +8,6 @@ from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
 
-import pytest
-
 IST = timezone(timedelta(hours=5, minutes=30))
 START = datetime(2024, 9, 17, 0, 0, tzinfo=IST)
 
@@ -84,13 +82,66 @@ def test_stuck_sensor_trust_capped_and_unavailable() -> None:
     )
 
 
-@pytest.mark.xfail(
-    reason="deferred to S7: Arm 2 decision policy does not exist yet",
-    strict=False,
-)
 def test_no_high_confidence_alert_built_solely_from_stuck_sensor() -> None:
-    import importlib
+    from src.contracts import ESSTerms, ForecastRecord
+    from src.decision.arm2 import decide
+    from src.ess.score import compute_ess
+    from src.reliability.service import evaluate
 
-    module = importlib.import_module("src.decision.arm2")
-    assert hasattr(module, "decide")
-    raise AssertionError("S7 must assert this on the real Arm 2 alert path")
+    # Only the anchor is present; it is held-last (arrival advances, event_time
+    # pinned to hour 5) and therefore both stuck and stale by hour 11.
+    observations: list[dict[str, object]] = []
+    for hour in range(12):
+        observations.append(
+            {
+                "seq_id": hour + 1,
+                "device_id": ANCHOR,
+                "gateway_id": "gw-primary-01",
+                "value": 5.0 + 0.15 * min(hour, 5),
+                "event_time": START + timedelta(hours=min(hour, 5)),
+                "arrival_time": START + timedelta(hours=hour),
+            }
+        )
+
+    records, independence_map, _common_mode_map = evaluate(observations)
+    last = records[-1]
+    assert last.trust_terms.stuck is True
+    assert last.stale is True
+
+    ess, terms = compute_ess(
+        {ANCHOR: last},
+        independence_map,
+        1.0,
+        {ANCHOR: "PRIMARY"},
+    )
+
+    forecast = ForecastRecord(
+        issue_time=START + timedelta(hours=11),
+        target_node=ANCHOR,
+        horizon_steps=1,
+        y_hat=8.0,
+        upper_bound_U=9.0,
+        alpha=0.1,
+        calibration_regime="NORMAL",
+        ess=ess,
+        ess_terms=ESSTerms(
+            coverage=terms["coverage"],
+            freshness=terms["freshness"],
+            health=terms["health"],
+            independence=terms["independence"],
+        ),
+        evidence_state="INSUFFICIENT",
+        model_id="plain-gru",
+        model_version="p2",
+    )
+
+    alert = decide(
+        forecast,
+        (ess, terms),
+        {ANCHOR: last},
+        independence_map,
+        {"c_FN": 100, "c_FP": 10, "c_A": 1},
+        {ANCHOR: 9.45},
+    )
+    assert alert.action == "ABSTAIN"
+    assert alert.action != "NO_WARNING"
