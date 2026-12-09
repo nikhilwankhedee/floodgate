@@ -1,0 +1,47 @@
+{
+  "manifest_id": "compound_003b",
+  "seed": 4209,
+  "start_event_time": "2024-09-17T00:00:00+05:30",
+  "end_event_time": "2024-09-21T00:00:00+05:30",
+  "faults": [
+    {
+      "type": "drift_bias",
+      "nodes": [
+        "cwc-subarnarekha-rajghat"
+      ],
+      "severity": "full",
+      "params": {
+        "slope_per_hr": -0.15,
+        "start_offset": 0.0
+      }
+    },
+    {
+      "type": "correlated_gateway",
+      "nodes": [
+        "cwc-subarnarekha-adityapur",
+        "cwc-subarnarekha-saraikela"
+      ],
+      "severity": "full",
+      "params": {
+        "gateway_id": "gw-subernarekha-upstream-02",
+        "affected_nodes": [
+          "cwc-subarnarekha-adityapur",
+          "cwc-subarnarekha-saraikela"
+        ]
+      }
+    },
+    {
+      "type": "stale_hold",
+      "nodes": [
+        "cwc-subarnarekha-jamshedpur"
+      ],
+      "severity": "full",
+      "params": {
+        "hold_hours": 6.0
+      }
+    }
+  ],
+  "rain_scenario": "heavy_cached",
+  "data_version": "cwc-nwdp-river-water-level-hourly-subarnarekha-2021-2025@2026-12-07",
+  "notes": "COMPANION scenario to compound_003 (ADR-0010) in the ADR-0007 window (2024-09-17..2024-09-20). Anchor Rajghat_1 is drifted DOWNWARD in the FEATURE STREAM ONLY at -0.15 m/h, a stronger slope chosen so the ADR-0016 consistency gate fires; labels remain the clean v1 Rajghat_1 truth series and are never corrupted. Supporting triad faults keep the manifest contract: upstream gateway outage on Adityapur/Saraikela and a 6 h stale hold on coarse witness Jamshedpur. The anchor is deliberately faultable ONLY here and in compound_003, ONLY with drift_bias, per ADR-0010. Purpose: exercise consistency-on-drift in addition to the ESS-on-sparse-evidence mechanism. Coverage caveat: Jamsholaghat and Ghatsila have 20.8% and 1.0% coverage in the ADR-0007 hero window, so 'redundant witnesses present' holds only for the 20 valid hours; during the 76 anchor-missing hours the witnesses are also missing (ADR-0009)."
+}

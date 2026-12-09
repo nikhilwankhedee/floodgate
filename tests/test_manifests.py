@@ -169,7 +169,8 @@ def test_manifest_uses_the_adr_0007_hero_window(name: str) -> None:
 def test_anchor_is_never_a_fault_target_except_adr_0010(name: str) -> None:
     """ADR-0008/ADR-0010: labels are never corrupted.
 
-    Rajghat_1 is a non-target everywhere except ``compound_003``, where
+    Rajghat_1 is a non-target everywhere except the ADR-0010 compound scenarios
+    (``compound_003`` and its stronger-drift companion ``compound_003b``), where
     ADR-0010 permits a feature-stream ``drift_bias`` only.  Truth labels stay
     the clean Rajghat_1 series.
     """
@@ -182,8 +183,8 @@ def test_anchor_is_never_a_fault_target_except_adr_0010(name: str) -> None:
         ].get("affected_nodes", []):
             anchor_faults.append(fault)
 
-    if name == "compound_003.json":
-        assert anchor_faults, "compound_003 must drift the anchor in features"
+    if name in {"compound_003.json", "compound_003b.json"}:
+        assert anchor_faults, f"{name} must drift the anchor in features"
         assert all(fault["type"] == "drift_bias" for fault in anchor_faults)
         assert "feature stream" in instance["notes"].lower()
         assert "labels" in instance["notes"].lower()
