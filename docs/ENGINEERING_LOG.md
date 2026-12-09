@@ -698,4 +698,175 @@ result cited by an entry must also satisfy T-CLAIM-01 (commit, seed,
 - **Impact:** S5 exits; ESS and the decision policy are still S7 and untouched.
 - **Next:** S7 ESS + decision policy (CTO sends separately).
 
+---
+
+## E-0033
+
+- **Date:** 2026-12-09T11:00:00+05:30
+- **Category:** DECISION
+- **Actor:** Agent
+- **Commit:** `ac3f3c0`
+- **Refs:** `docs/adr/ADR-0015-ess-and-asymmetric-policy.md`,
+  `src/decision/arm2.py`
+- **Status:** DONE
+- **Observation:** ADR-0015 accepted: ESS = coverage x freshness x health x
+  independence, with consistency as a hard gate (0 -> ESS 0, not a fifth
+  multiplicative factor). Arm 2 is asymmetric: WARN may rest on the primary
+  anchor alone when fresh+healthy; NO_WARNING requires ESS >= 0.5 AND at least
+  one fresh independent witness; otherwise ABSTAIN.
+- **Evidence:** ADR-0015; `src/decision/arm2.py`; `tests/test_arm2_policy.py`
+  5 passed.
+- **Decision:** Accept the asymmetric policy. DRIFT_THRESHOLD=0.2 m/h does NOT
+  catch compound_003's injected -0.03 m/h; the consistency gate is the defence.
+- **Impact:** False confidence (high-confidence NO_WARNING on thin evidence) is
+  the catastrophic cell; abstain is the safety valve.
+- **Next:** ADR-0016 consistency gate.
+
+---
+
+## E-0034
+
+- **Date:** 2026-12-09T11:05:00+05:30
+- **Category:** DECISION
+- **Actor:** Agent
+- **Commit:** `ac3f3c0`
+- **Refs:** `docs/adr/ADR-0016-cross-sensor-consistency.md`,
+  `src/ess/consistency.py`
+- **Status:** DONE
+- **Observation:** ADR-0016 accepted: for each (anchor, fresh independent
+  witness) pair, normalized rate over W=6 h; if
+  anchor_rate_norm - witness_rate_norm < -0.005/hr, consistency = 0. No
+  comparable pair returns 1.0. Normalization uses the station warning band
+  (Rajghat 9.45 m, Jamsholaghat 48.32 m).
+- **Evidence:** ADR-0016; `tests/test_ess.py` consistency tests passed.
+- **Decision:** Accept tolerance 0.005/hr as an engineering assumption; full
+  sensitivity sweep deferred to S10.
+- **Impact:** Arm 2 abstains on compound_003 where the anchor drifts below the
+  witnesses; Arm 1 ignores consistency entirely.
+- **Next:** ADR-0017 cost matrix.
+
+---
+
+## E-0035
+
+- **Date:** 2026-12-09T11:10:00+05:30
+- **Category:** DECISION
+- **Actor:** Agent
+- **Commit:** `ac3f3c0`
+- **Refs:** `docs/adr/ADR-0017-cost-matrix-placeholder.md`,
+  `src/decision/cost.py`
+- **Status:** DONE
+- **Observation:** ADR-0017 accepted: p* = (c_FP + c_A) / (c_FN + c_FP).
+  Three matrices: (100,10,1) -> 0.1, (10,1,1) -> 2/11 = 0.181818,
+  (1000,10,1) -> 11/1010 = 0.010891.
+- **Evidence:** ADR-0017; `tests/test_decision_cost.py` 4 passed.
+- **Decision:** Accept the costs as illustrative placeholders, not derived from
+  local impact data. S10 reports the p* range and the FP/FN trade-off.
+- **Impact:** Borderline forecasts move with the cost matrix; changes require a
+  re-run of the arm tests.
+- **Next:** S7 test evidence.
+
+---
+
+## E-0036
+
+- **Date:** 2026-12-09T11:15:00+05:30
+- **Category:** TEST
+- **Actor:** Agent
+- **Commit:** `b36d4bc` (tests), `13519ea` (implementation)
+- **Refs:** `tests/test_ess.py`, `src/ess/score.py`, `src/ess/consistency.py`
+- **Status:** DONE
+- **Observation:** ESS tests green (5 passed): perfect evidence gives ESS 1.0;
+  zero coverage gives 0.0; REDUNDANT common-mode CONFIRMED gives ESS 0.333
+  (< 0.5) with independence 0.667; directional disagreement over W=6 gives
+  consistency 0.0 and ESS 0.0; agreeing normalized rates give consistency 1.0
+  and ESS > 0.
+- **Evidence:** `python -m pytest tests/test_ess.py -v` -> 5 passed.
+- **Decision:** Accept ESS with the consistency hard gate for S7.
+- **Impact:** ESS is an operational proxy, not a Gramian or a probability; HIGH
+  regime UNDERSAMPLED caveat applies to every EACM.
+- **Next:** Arm 1.
+
+---
+
+## E-0037
+
+- **Date:** 2026-12-09T11:20:00+05:30
+- **Category:** TEST
+- **Actor:** Agent
+- **Commit:** `b36d4bc` (tests), `13519ea` (implementation)
+- **Refs:** `tests/test_arm1_policy.py`, `src/decision/arm1.py`
+- **Status:** DONE
+- **Observation:** Arm 1 policy green (3 passed): forecast >= threshold warns;
+  forecast below threshold silences; Arm 1 never returns ABSTAIN even at
+  ESS=0.0.
+- **Evidence:** `python -m pytest tests/test_arm1_policy.py -v` -> 3 passed.
+- **Decision:** Accept Arm 1 as the threshold-only, ESS-blind baseline.
+- **Impact:** The Arm 1 / Arm 2 contrast isolates the value of the ESS gate.
+- **Next:** Arm 2.
+
+---
+
+## E-0038
+
+- **Date:** 2026-12-09T11:25:00+05:30
+- **Category:** TEST
+- **Actor:** Agent
+- **Commit:** `b36d4bc` (tests), `13519ea` (implementation)
+- **Refs:** `tests/test_arm2_policy.py`, `src/decision/arm2.py`
+- **Status:** DONE
+- **Observation:** Arm 2 policy green (5 passed): WARN with sufficient
+  evidence; NO_WARNING with an independent anchor; ABSTAIN without evidence;
+  asymmetric WARN with ESS 0.45 (< ESS_MIN 0.5) when the anchor alone is
+  fresh+healthy; ABSTAIN when only a stuck sensor is available, never
+  NO_WARNING.
+- **Evidence:** `python -m pytest tests/test_arm2_policy.py -v` -> 5 passed.
+- **Decision:** Accept Arm 2's asymmetric abstain policy for S7.
+- **Impact:** A stuck anchor with no independent witness cannot produce a
+  high-confidence silence.
+- **Next:** Decision cost.
+
+---
+
+## E-0039
+
+- **Date:** 2026-12-09T11:30:00+05:30
+- **Category:** TEST
+- **Actor:** Agent
+- **Commit:** `b36d4bc` (tests), `13519ea` (implementation)
+- **Refs:** `tests/test_decision_cost.py`, `src/decision/cost.py`,
+  `src/decision/hysteresis.py`
+- **Status:** DONE
+- **Observation:** Decision cost tests green (4 passed): p* formula gives 0.1
+  for (100,10,1); three-matrix sweep gives 11/110, 2/11, 11/1010; hysteresis is
+  OFF by default; when enabled it needs two consecutive cycles to confirm a
+  transition.
+- **Evidence:** `python -m pytest tests/test_decision_cost.py -v` -> 4 passed.
+- **Decision:** Accept the cost placeholder and opt-in hysteresis for S7.
+- **Impact:** Hysteresis stays OFF; enabling it requires a validated
+  chatter-vs-delay trade-off.
+- **Next:** T-STUCK-01 un-xfail.
+
+---
+
+## E-0040
+
+- **Date:** 2026-12-09T11:35:00+05:30
+- **Category:** TEST
+- **Actor:** Agent
+- **Commit:** `a0404e2`
+- **Refs:** `tests/test_stuck.py`, `src/decision/arm2.py`
+- **Status:** DONE
+- **Observation:** T-STUCK-01 un-xfailed: the xfail marker was removed and the
+  second assertion now runs on the real Arm 2 path. With only a held-last
+  anchor (stuck, stale, trust 0.165) and no independent witness, a below-
+  threshold forecast yields ABSTAIN, not NO_WARNING. Both tests green
+  (2 passed), no xfail remains in the S5/S7 suite.
+- **Evidence:** `python -m pytest tests/test_stuck.py -v` -> 2 passed. Full
+  suite `170 passed`; safety spine 6 passed.
+- **Decision:** Accept T-STUCK-01 fully closed for S7.
+- **Impact:** The formerly deferred assertion is now a live safety invariant.
+- **Next:** S8 three-arm harness (not started; CTO sends separately).
+
+
 
