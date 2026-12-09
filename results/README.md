@@ -16,4 +16,6 @@ paper harvest. No result file may be hand-edited.
 - `results/eacm/<manifest_id>/` — the run's alert log, cycles, injection log and
   run metadata for byte-level traceability.
 
-Arms 1 and 2 are `NOT_IMPLEMENTED_P2`; no Arm 1/2 numbers exist yet.
+Arms 1 and 2 are implemented as of P2 S8. `results/eacm/arm{N}_{manifest_id}_*.json`
+and the matching `arm{N}_{manifest_id}/` directories hold the three-arm smoke run
+on compound_001 and compound_003; S9 runs the formal C1 comparison.

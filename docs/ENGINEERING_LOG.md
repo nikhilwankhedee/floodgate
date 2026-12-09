@@ -868,5 +868,148 @@ result cited by an entry must also satisfy T-CLAIM-01 (commit, seed,
 - **Impact:** The formerly deferred assertion is now a live safety invariant.
 - **Next:** S8 three-arm harness (not started; CTO sends separately).
 
+---
+
+## E-0041
+
+- **Date:** 2026-12-09T14:05:00+05:30
+- **Category:** TEST
+- **Actor:** Agent
+- **Commit:** `530dc66` (test), `c2e917c` (guard)
+- **Refs:** `tests/test_consistency_ghatsila.py`, `src/ess/consistency.py`
+- **Status:** DONE
+- **Observation:** `get_threshold()` now returns `None` for a station with no
+  ADR-0009 band, and both the anchor and witness loops skip such a pair. In the
+  synthetic 6-hour Ghatsila case (Rajghat -0.03 m/h, Jamsholaghat rising,
+  Ghatsila a single 5.0 m reading) the gate returns 0.0; removing Ghatsila keeps
+  0.0, and an anchor-only history returns 1.0, so the 0.0 is driven by the
+  anchor-vs-Jamsholaghat pair. On the real compound_003 window the gate returned
+  1.0 at every cycle: the fixture has no anchor-down / witness-up pair in that
+  window. The guard is exercised by the synthetic test, not by the real window.
+- **Evidence:** `python -m pytest tests/test_consistency_ghatsila.py
+  tests/test_ess_independence_weighting.py -v` -> 2 passed.
+- **Decision:** Accept the unknown-threshold guard for S8.
+- **Impact:** Ghatsila is excluded from consistency normalization; it remains
+  usable as sparse upstream/context evidence elsewhere.
+- **Next:** S9 uses the guarded consistency term.
+
+---
+
+## E-0042
+
+- **Date:** 2026-12-09T14:12:00+05:30
+- **Category:** TEST
+- **Actor:** Agent
+- **Commit:** `530dc66`
+- **Refs:** `tests/test_ess_independence_weighting.py`, `src/ess/score.py`
+- **Status:** DONE
+- **Observation:** On the compound_002 shape (PRIMARY fresh+healthy, REDUNDANT
+  unavailable, UPSTREAM unavailable) the current unweighted group mean gives
+  `ESS = 0.18518518518518517`, below `ESS_MIN = 0.5`. Terms: coverage
+  0.5555555555555556, freshness 1.0, health 1.0, independence
+  0.3333333333333333, consistency 1.0. Verdict PASS. No weighting change was
+  made and no limitation is raised on this test.
+- **Evidence:** `python -m pytest tests/test_ess_independence_weighting.py -v -s`
+  -> 1 passed, with the ESS line above.
+- **Decision:** Keep unweighted independence for S8; any re-weighting is an
+  S10/CTO decision.
+- **Impact:** Arm 2 abstains on primary-only evidence instead of emitting a
+  high-confidence silence.
+- **Next:** S10 independence ablation.
+
+---
+
+## E-0043
+
+- **Date:** 2026-12-09T14:20:00+05:30
+- **Category:** DECISION
+- **Actor:** Agent
+- **Commit:** `c2e917c`
+- **Refs:** `docs/adr/ADR-0018-decision-rule-and-weighting-addendum.md`,
+  `src/harness/runner.py`
+- **Status:** DONE
+- **Observation:** ADR-0018 is ACCEPTED (2026-12-09). The primary C1 rule is
+  `y_hat >= threshold`; the conformal `U_{t+h}` is carried but unused.
+  `USE_UPPER_BOUND_DECISION = False` is the harness default. Independence is the
+  unweighted mean of PRIMARY/REDUNDANT/UPSTREAM. The consistency band table is
+  hardcoded and unknown stations are skipped.
+- **Evidence:** `USE_UPPER_BOUND_DECISION is False` test passed; ADR-0018
+  Section 1-3 records the A.2/A.3 values.
+- **Decision:** Accept ADR-0018 for S8.
+- **Impact:** S9 runs C1 with the primary rule and current weighting.
+- **Next:** S10 runs the calibration-aware and re-weighted ablations.
+
+---
+
+## E-0044
+
+- **Date:** 2026-12-09T14:28:00+05:30
+- **Category:** TEST
+- **Actor:** Agent
+- **Commit:** `c2e917c`
+- **Refs:** `tests/test_harness_three_arms.py`, `src/harness/runner.py`,
+  `src/harness/result_writer.py`
+- **Status:** DONE
+- **Observation:** The three-arm harness tests are green (6 passed): Arm 0,
+  Arm 1 and Arm 2 all produce result-schema-v1 documents; Arm 1 never abstains;
+  Arm 2 abstains; Arm 1 and Arm 2 differ on compound_003 (Arm 1: 87 NO_WARNING +
+  9 WARNING; Arm 2: 87 ABSTAIN + 9 WARNING); the result-file writer preserves
+  commit, seed, manifest_id and data_version.
+- **Evidence:** `python -m pytest tests/test_harness_three_arms.py
+  tests/test_injector_missing_hours.py -v` -> 8 passed.
+- **Decision:** Accept arms 1 and 2 as end-to-end for S8.
+- **Impact:** The harness is ready for the S9 C1 comparison.
+- **Next:** S9.
+
+---
+
+## E-0045
+
+- **Date:** 2026-12-09T14:35:00+05:30
+- **Category:** TEST
+- **Actor:** Agent
+- **Commit:** `18c3b97` (tests), `c2e917c` (policy constant)
+- **Refs:** `tests/test_injector_missing_hours.py`, `src/faults/injector.py`
+- **Status:** DONE
+- **Observation:** `MISSING_POLICY = "PRESERVE_FOR_VALUE_FAULTS"`. Applying
+  compound_003's drift to an anchor series with 20 valid hours drifts exactly
+  those 20 by -0.03 m/h; the 76 absent hours stay `None`. `stale_hold` remains
+  the explicit exception: a frozen sensor re-sends its last value.
+- **Evidence:** `python -m pytest tests/test_injector_missing_hours.py -v` ->
+  2 passed (run with the harness file: 8 passed).
+- **Decision:** Value-mutating faults never fabricate a missing anchor hour.
+- **Impact:** The harness cannot create an observation where the replay had a
+  gap.
+- **Next:** S9.
+
+---
+
+## E-0046
+
+- **Date:** 2026-12-09T14:45:00+05:30
+- **Category:** RESULT
+- **Actor:** Agent
+- **Commit:** `c2e917c`
+- **Refs:** `results/eacm/arm0_compound_001_e33872fe.json`,
+  `arm1_compound_001_e33872fe.json`, `arm2_compound_001_e33872fe.json`,
+  `arm0_compound_003_597de548.json`, `arm1_compound_003_597de548.json`,
+  `arm2_compound_003_597de548.json`
+- **Status:** DONE
+- **Observation:** S8 smoke over compound_001 and compound_003, all three arms.
+  compound_001: Arm 0 and Arm 1 FALSE_CONFIDENCE=76, MISSED_FLOOD=0,
+  CORRECT_WARN=16, CORRECT_SILENCE=4; Arm 2 FALSE_CONFIDENCE=0, MISSED_FLOOD=0,
+  CORRECT_WARN=16, CORRECT_ABSTAIN=76, COSTLY_ABSTAIN=4. compound_003: Arm 0 and
+  Arm 1 FALSE_CONFIDENCE=76, MISSED_FLOOD=7, CORRECT_WARN=9, CORRECT_SILENCE=4;
+  Arm 2 FALSE_CONFIDENCE=0, MISSED_FLOOD=0, CORRECT_WARN=9, CORRECT_ABSTAIN=76,
+  SAFE_ABSTAIN=7, COSTLY_ABSTAIN=4. Arm 1 and Arm 2 differ on compound_003 in 87
+  hours; both warn on the same 9 hours.
+- **Evidence:** six `python -m src.harness.runner --arm {0,1,2} --manifest
+  {compound_001,compound_003}` runs at commit `c2e917c`; the six JSON files above
+  carry the cells.
+- **Decision:** Harness runs end to end with real numbers. No C1 comparison is
+  computed in S8.
+- **Impact:** S9 has a working three-arm harness and stored provenance.
+- **Next:** S9 real C1 run (separate chunk).
+
 
 
