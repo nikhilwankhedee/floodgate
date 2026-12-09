@@ -25,9 +25,21 @@ STATION_THRESHOLDS: dict[str, float] = {
 DEFAULT_THRESHOLD = 9.45
 
 
-def _threshold_for(device_id: str, thresholds: Mapping[str, float]) -> float:
-    value = float(thresholds.get(device_id, DEFAULT_THRESHOLD))
-    return value if value > 0.0 else 1.0
+def get_threshold(
+    device_id: str, thresholds: Mapping[str, float] | None = None
+) -> float | None:
+    """Return the station warning band, or ``None`` when it is unknown.
+
+    Unknown stations must not be normalized by another station's band: Ghatsila
+    has 1.0% hero-window coverage and no ADR-0009 threshold, so it cannot be a
+    full consistency witness.
+    """
+
+    bands = STATION_THRESHOLDS if thresholds is None else thresholds
+    if device_id not in bands:
+        return None
+    value = float(bands[device_id])
+    return value if value > 0.0 else None
 
 
 def _normalized_rate(
@@ -70,9 +82,10 @@ def cross_sensor_consistency(
         anchor_series = stage_history.get(anchor)
         if anchor_series is None:
             continue
-        anchor_rate = _normalized_rate(
-            anchor_series, window_hours, _threshold_for(anchor, bands)
-        )
+        anchor_threshold = get_threshold(anchor, bands)
+        if anchor_threshold is None:
+            continue
+        anchor_rate = _normalized_rate(anchor_series, window_hours, anchor_threshold)
         if anchor_rate is None:
             continue
         for witness, group in group_map.items():
@@ -88,8 +101,11 @@ def cross_sensor_consistency(
             witness_series = stage_history.get(witness)
             if witness_series is None:
                 continue
+            witness_threshold = get_threshold(witness, bands)
+            if witness_threshold is None:
+                continue
             witness_rate = _normalized_rate(
-                witness_series, window_hours, _threshold_for(witness, bands)
+                witness_series, window_hours, witness_threshold
             )
             if witness_rate is None:
                 continue
@@ -102,4 +118,5 @@ __all__ = [
     "DEFAULT_THRESHOLD",
     "STATION_THRESHOLDS",
     "cross_sensor_consistency",
+    "get_threshold",
 ]

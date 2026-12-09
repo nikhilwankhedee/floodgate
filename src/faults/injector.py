@@ -26,6 +26,11 @@ from typing import Any, Iterable
 from src.contracts import FaultManifest
 from src.ingest.replay_reader import write_records
 
+# ``drift_bias`` and other value-mutating faults never invent a value for an
+# hour that had no observation: missing hours stay missing. ``stale_hold`` is
+# the explicit exception, because a frozen sensor re-sends its last value.
+MISSING_POLICY = "PRESERVE_FOR_VALUE_FAULTS"
+
 
 def _parse_time(value: Any) -> datetime:
     if isinstance(value, datetime):
@@ -344,6 +349,7 @@ def write_injections(path: str | Path, events: Iterable[InjectionEvent]) -> int:
 
 __all__ = [
     "InjectionEvent",
+    "MISSING_POLICY",
     "apply_manifest",
     "injection_counts",
     "load_fault_manifest",
