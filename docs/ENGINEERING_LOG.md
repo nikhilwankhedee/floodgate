@@ -589,3 +589,113 @@ result cited by an entry must also satisfy T-CLAIM-01 (commit, seed,
   UNDERSAMPLED in most rolling buffers.
 - **Next:** S7 ESS + decision policy (not started in this chunk).
 
+---
+
+## E-0028
+
+- **Date:** 2026-12-09T10:00:00+05:30
+- **Category:** DECISION
+- **Actor:** Agent
+- **Commit:** `36909fa`
+- **Refs:** `docs/adr/ADR-0014-trust-constants.md`,
+  `src/reliability/constants.py`
+- **Status:** DONE
+- **Observation:** ADR-0014 trust constants frozen: R_0=1.0,
+  LAMBDA_AGE_PER_HOUR=0.1, STUCK_PENALTY=0.3, RESIDUAL_PENALTY=0.5,
+  CAL_PENALTY=0.5, R_IMP=0.3, R_STALE=0.2, TRUST_MIN=0.5,
+  STUCK_WINDOW_HOURS=3, SPIKE_K=4.0, DRIFT_WINDOW_HOURS=24,
+  DRIFT_THRESHOLD=0.2 (m/h), STALE_HOURS=3, DELAY_HOURS=2,
+  COMMONMODE_WINDOW_HOURS=3, COMMONMODE_CONFIRM_HOURS=2.
+- **Evidence:** ADR-0014 constants table; `src/reliability/constants.py`.
+- **Decision:** Accept as engineering assumptions, not calibrated estimates.
+  The P2-S10 sensitivity sweep will test +/-50% on each constant.
+- **Impact:** R_IMP/0.3 and R_STALE/0.2 are stricter than the frozen contract
+  caps 0.35/0.35, so ICD-2 validation always passes without editing contracts.
+- **Next:** S5 tests.
+
+---
+
+## E-0029
+
+- **Date:** 2026-12-09T10:05:00+05:30
+- **Category:** TEST
+- **Actor:** Agent
+- **Commit:** `138918a` (tests), `7e965a7` (implementation)
+- **Refs:** `tests/test_stuck.py`, `src/reliability/service.py`,
+  `docs/VERIFICATION.md` (T-STUCK-01)
+- **Status:** DONE
+- **Observation:** T-STUCK-01 green: a sensor held at its last value during a
+  real rise has trust capped (0.165 <= R_STALE 0.2), stuck=True, stale=True,
+  availability_mask=False; independent rising sensors remain usable. The
+  high-confidence-alert assertion is xfail, deferred to S7 because the Arm 2
+  policy does not exist yet.
+- **Evidence:** `python -m pytest tests/test_stuck.py -v` -> 1 passed, 1 xfailed.
+- **Decision:** Accept the stuck path for S5; the alert-path assertion moves to
+  S7 unchanged.
+- **Impact:** A stuck sensor cannot be the sole basis of a high-confidence
+  action once S7 consumes availability and TRUST_MIN.
+- **Next:** S7 (not started).
+
+---
+
+## E-0030
+
+- **Date:** 2026-12-09T10:10:00+05:30
+- **Category:** TEST
+- **Actor:** Agent
+- **Commit:** `138918a` (tests), `7e965a7` (implementation)
+- **Refs:** `tests/test_commonmode.py`, `src/reliability/commonmode.py`,
+  `src/reliability/independence.py`, `docs/VERIFICATION.md` (T-COMMONMODE-01)
+- **Status:** DONE
+- **Observation:** T-COMMONMODE-01 green: two members of one gateway unavailable
+  for 3 consecutive hours give common_mode_state=CONFIRMED for the REDUNDANT
+  group; is_independent returns False; the consistency sidecar reports
+  NOT_INDEPENDENT; every outage record carries common_mode_state != CLEAR.
+- **Evidence:** `python -m pytest tests/test_commonmode.py -v` -> 1 passed.
+- **Decision:** Accept the common-mode hard switch for S5.
+- **Impact:** Consensus from a correlated gateway is never usable as independent
+  evidence; S7 must abstain or degrade, not treat it as agreement.
+- **Next:** S7 (not started).
+
+---
+
+## E-0031
+
+- **Date:** 2026-12-09T10:15:00+05:30
+- **Category:** TEST
+- **Actor:** Agent
+- **Commit:** `138918a` (tests), `7e965a7` (implementation)
+- **Refs:** `tests/test_qc_flood.py`, `src/reliability/qc.py`,
+  `docs/VERIFICATION.md` (T-QC-FLOOD-01)
+- **Status:** DONE
+- **Observation:** T-QC-FLOOD-01 green: a clean 24 h monotone rise at +0.15 m/h
+  produces zero QC false flags (range_ok True, stuck/spike/drift/stale all
+  False) and trust 1.0 >= TRUST_MIN on every reading, availability True.
+- **Evidence:** `python -m pytest tests/test_qc_flood.py -v` -> 2 passed.
+- **Decision:** Accept the QC thresholds for S5. Drift is a sustained-slope
+  rule (m/h) requiring two full windows; it cannot flag a real rise.
+- **Impact:** A real flood is not misclassified as a sensor fault; the drift rule
+  is documented as blind to level steps and to short series.
+- **Next:** S5 unit tests.
+
+---
+
+## E-0032
+
+- **Date:** 2026-12-09T10:20:00+05:30
+- **Category:** TEST
+- **Actor:** Agent
+- **Commit:** `7e965a7`
+- **Refs:** `tests/test_reliability_unit.py`, `src/reliability/trust.py`,
+  `src/reliability/independence.py`
+- **Status:** DONE
+- **Observation:** Reliability unit tests green: imputed cap, stale cap,
+  common-mode hard switch (SUSPECT + CONFIRMED), range zeroing (0.0 and -10.01),
+  boundary -10.0 survives, freshness monotone.
+- **Evidence:** `python -m pytest tests/test_reliability_unit.py -v` -> 9 passed.
+  Full suite `152 passed, 1 xfailed`; safety spine 6 passed.
+- **Decision:** Accept the reliability layer as complete for S5.
+- **Impact:** S5 exits; ESS and the decision policy are still S7 and untouched.
+- **Next:** S7 ESS + decision policy (CTO sends separately).
+
+
