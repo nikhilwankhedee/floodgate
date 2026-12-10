@@ -1011,5 +1011,194 @@ result cited by an entry must also satisfy T-CLAIM-01 (commit, seed,
 - **Impact:** S9 has a working three-arm harness and stored provenance.
 - **Next:** S9 real C1 run (separate chunk).
 
+---
+
+## E-0047
+
+- **Date:** 2026-12-09T15:00:00+05:30
+- **Category:** TEST
+- **Actor:** Agent
+- **Commit:** `a2772b8` (measurement tree)
+- **Refs:** `manifests/compound_003b.json`, `tests/test_manifest_003b.py`
+- **Status:** DONE
+- **Observation:** compound_003b is compound_003 with the Rajghat drift raised from
+  -0.03 to -0.15 m/h (seed 4209, same correlated gateway and 6 h stale hold).
+  The manifest validates against the compound schema. The normalized drift
+  0.15/9.45 = 0.01587/hr exceeds the ADR-0016 tolerance of 0.005/hr. Over the
+  real injected replay, `cross_sensor_consistency` returns 0.0 on 4 of the 20
+  valid anchor hours (2024-09-17 12:00-18:00 and 2024-09-19 10:00-17:00
+  windows), versus 1.0 at every hour for compound_003.
+- **Evidence:** `python -m pytest tests/test_manifest_003b.py -v -s` -> 3 passed;
+  consistency zero hours = 4 of 20 valid anchor hours.
+- **Decision:** Keep compound_003b as the stronger-drift companion scenario and
+  as the regression case for the consistency gate.
+- **Impact:** The consistency-on-drift mechanism is now exercised by a real
+  manifest, not only by a unit-shape test.
+- **Next:** S9-B harness accounting for the end-to-end result.
+
+---
+
+## E-0048
+
+- **Date:** 2026-12-09T15:08:00+05:30
+- **Category:** ADR
+- **Actor:** Agent
+- **Commit:** `a2772b8` (measurement tree)
+- **Refs:** `docs/adr/ADR-0019-two-mechanism-c1.md`,
+  `docs/adr/ADR-0016-cross-sensor-consistency.md`,
+  `docs/adr/ADR-0018-decision-rule-and-weighting-addendum.md`
+- **Status:** DONE
+- **Observation:** compound_003 did not exercise the consistency gate: its
+  -0.03 m/h drift normalizes to 0.00317/hr, below 0.005, and a probe returned
+  1.0 at all 20 valid anchor hours. The harness driver is the ESS gate, but the
+  result files record `ess = 0.0` at every cycle, not the 0.185 primary-only
+  value from the A.3 test. Replay rows carry no `gateway_id`; the common-mode
+  detector therefore marks all groups CONFIRMED, forcing independence 0.
+  ADR-0019 records the two mechanisms and the provenance gap.
+- **Evidence:** `docs/adr/ADR-0019-two-mechanism-c1.md`; probe output showing
+  consistency 1.0 at all 20 compound_003 anchor hours and 4/20 zeros for
+  compound_003b; harness `ess` field = 0.0 in every stored action.
+- **Decision:** Accept ADR-0019: report C1 as an ESS-abstain win end-to-end, with
+  consistency-on-drift demonstrated only in isolation.
+- **Impact:** The paper/pitch wording must not attribute the C1 win to the
+  consistency gate or to the 1/3 weighting alone.
+- **Next:** S9-B.
+
+---
+
+## E-0049
+
+- **Date:** 2026-12-09T15:16:00+05:30
+- **Category:** RESULT
+- **Actor:** Agent
+- **Commit:** `a2772b819a147a6d132867b1799741ace354d974`
+- **Refs:** `results/eacm/arm{0,1,2}_compound_001_8bd47831.json`,
+  `arm{0,1,2}_compound_002_c2907a48.json`,
+  `arm{0,1,2}_compound_003_62038bd9.json`,
+  `arm{0,1,2}_compound_003b_23645794.json`
+- **Status:** DONE
+- **Observation:** Twelve harness runs, arms 0/1/2 over compound_001, 002,
+  003 and 003b (seeds 4206/4207/4208/4209, data_version
+  `cwc-nwdp-river-water-level-hourly-subarnarekha-2021-2025@2026-12-07`).
+  Arm 1 FALSE_CONFIDENCE/MISSED_FLOOD = 76/0, 76/0, 76/7, 76/12. Arm 2 = 0/0 on
+  all four. Arm 0 matches Arm 1 on every cell. Arm 2 abstains on 80/96, 80/96,
+  87/96 and 92/96 cycles respectively; Arm 1 never abstains.
+- **Evidence:** the twelve JSON files above, each carrying commit, seed,
+  manifest_id and data_version.
+- **Decision:** The raw data for C1 is complete; compute the formal table next.
+- **Impact:** Establishes the primary evidence set for C1a/C1b.
+- **Next:** S9 c1_evaluate table.
+
+---
+
+## E-0050
+
+- **Date:** 2026-12-09T15:24:00+05:30
+- **Category:** RESULT
+- **Actor:** Agent
+- **Commit:** `a2772b8`
+- **Refs:** `scripts/c1_evaluate.py`, `results/c1_table.json`,
+  `results/c1_table.md`
+- **Status:** DONE
+- **Observation:** Formal C1 verdicts. C1a: Arm 2 FALSE_CONFIDENCE 0 < Arm 1 76
+  on all four manifests (delta -76 each), PASS 4/4 with no regression, so
+  aggregate C1a PASS. C1b: Arm 2 MISSED_FLOOD 0 <= Arm 1 0/0/7/12, PASS on all
+  four, aggregate PASS. Secondary CORRECT_WARN non-inferior (16/16/9/4 both
+  arms) and FALSE_ALARM 0 for both arms: PASS. Primary metric improvement
+  +76/+76/+83/+88.
+- **Evidence:** `python scripts/c1_evaluate.py`; the printed table and
+  `results/c1_table.md` reproduce the cell counts from E-0049.
+- **Decision:** Record C1a and C1b as SUPPORTED in the Claim Ledger, with the
+  ADR-0019 mechanism caveat.
+- **Impact:** C1 is supported at the EACM-cell level; the lead-time clause is
+  still unmeasured.
+- **Next:** Pareto and cost sensitivity, then ledger update.
+
+---
+
+## E-0051
+
+- **Date:** 2026-12-09T15:30:00+05:30
+- **Category:** RESULT
+- **Actor:** Agent
+- **Commit:** `a2772b8`
+- **Refs:** `scripts/c1_evaluate.py`, `results/pareto.json`
+- **Status:** DONE
+- **Observation:** Arm 1 points are (abstain_rate 0.0000, FALSE_CONFIDENCE 76) on
+  all four manifests. Arm 2 points are (0.8333, 0), (0.8333, 0), (0.9062, 0) and
+  (0.9583, 0). Arm 2 buys zero false confidence with a high abstain rate; it
+  abstains on 4 observed no-flood hours (COSTLY_ABSTAIN) on 001/002 and on
+  7/12 flood hours (SAFE_ABSTAIN) on 003/003b.
+- **Evidence:** `results/pareto.json`, schema `floodgate.pareto.v1`.
+- **Decision:** Report the trade explicitly in ADR-0020; no matplotlib plot.
+- **Impact:** The abstain cost is visible next to the false-confidence win.
+- **Next:** Cost sensitivity sweep.
+
+---
+
+## E-0052
+
+- **Date:** 2026-12-09T15:38:00+05:30
+- **Category:** RESULT
+- **Actor:** Agent
+- **Commit:** `a2772b8`
+- **Refs:** `scripts/c1_evaluate.py`, `results/cost_sensitivity.json`
+- **Status:** DONE
+- **Observation:** Sweep over cost matrices (100,10,1), (10,1,1) and (1000,10,1)
+  on compound_003 and compound_003b for Arms 1 and 2. p* = 0.10000, 0.18182 and
+  0.01089. Every cell is identical across the three matrices: Arm 1 keeps
+  76 FALSE_CONFIDENCE and 7/12 MISSED_FLOOD; Arm 2 keeps 0/0 with abstain rate
+  0.9062/0.9583. All three thresholds lie strictly between the two values
+  `p_flood` can take (0 and 1), so ADR-0018's binary rule yields the same
+  actions.
+- **Evidence:** `results/cost_sensitivity.json`, twelve points each with commit,
+  seed, manifest_id and data_version.
+- **Decision:** Report C1 as stable across the placeholder cost matrices and
+  note that the sweep does not move a decision boundary under the binary rule.
+- **Impact:** S10 needs a continuous probability if the cost matrix is to matter.
+- **Next:** Claim Ledger update.
+
+---
+
+## E-0053
+
+- **Date:** 2026-12-09T15:46:00+05:30
+- **Category:** DOC
+- **Actor:** Agent
+- **Commit:** `a2772b8`
+- **Refs:** `docs/CLAIM_LEDGER.md`
+- **Status:** DONE
+- **Observation:** C1, C1a and C1b move from UNSUPPORTED to SUPPORTED, citing
+  E-0049, E-0050 and E-0052 and `results/c1_table.md` / `results/c1_table.json`.
+  Rows keep the scope caveats: lead-time not measured, harness ESS 0.0, and the
+  consistency gate firing only in isolation. An S9 note records the abstain
+  distribution and the mechanism caveat.
+- **Evidence:** `docs/CLAIM_LEDGER.md` rows C1, C1a, C1b and the S9 note.
+- **Decision:** Promote the three rows with the provenance fields intact.
+- **Impact:** C1 may be cited, with the stated caveats and no consistency-gate
+  attribution.
+- **Next:** ADR-0020.
+
+---
+
+## E-0054
+
+- **Date:** 2026-12-09T15:54:00+05:30
+- **Category:** ADR
+- **Actor:** Agent
+- **Commit:** `a2772b8`
+- **Refs:** `docs/adr/ADR-0020-c1-results.md`
+- **Status:** DONE
+- **Observation:** ADR-0020 records the S9 C1 results: verdict table (C1a 4/4,
+  C1b 4/4), Pareto points, cost sensitivity, the two mechanisms (ESS fired
+  end-to-end, consistency only in isolation), limitations (20/96 valid anchor,
+  gateway provenance gap, HIGH regime undersampled, Arm 0 = Arm 1 on this
+  fixture) and the Claim Ledger state.
+- **Evidence:** `docs/adr/ADR-0020-c1-results.md`; `results/c1_table.json`,
+  `results/pareto.json`, `results/cost_sensitivity.json`.
+- **Decision:** Accept S9 and ADR-0020.
+- **Impact:** S9 is complete; S10 preconditions and open gaps are recorded.
+- **Next:** S10 (not started in this chunk).
+
 
 
