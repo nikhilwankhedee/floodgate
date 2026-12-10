@@ -1335,3 +1335,100 @@ result cited by an entry must also satisfy T-CLAIM-01 (commit, seed,
 
 
 
+
+---
+
+## E-0061
+
+- **Date:** 2026-12-10T11:05:00+05:30
+- **Category:** RESULT
+- **Actor:** Agent
+- **Commit:** `11b71ac`
+- **Refs:** `scripts/sensitivity_sweeps.py`, `results/ess_min_sweep.json`
+- **Status:** DONE
+- **Observation:** ESS_MIN sweep {0.3,0.4,0.5,0.6,0.7} on compound_003 and
+  synthetic_001. C1a/C1b PASS at every value on both manifests. compound_003
+  abstain stays 0.9062 throughout (its ESS never reaches even 0.3):
+  FALSE_CONFIDENCE 0, MISSED_FLOOD 0, CORRECT_WARN 9. synthetic_001 abstain
+  stays 0.1354 for ESS_MIN 0.3-0.6 then rises to 0.7292 at 0.7 because median
+  ESS 0.6656 falls below the gate (FALSE_CONFIDENCE 0, MISSED_FLOOD 0,
+  CORRECT_WARN 10 throughout).
+- **Evidence:** `results/ess_min_sweep.json` at commit `11b71ac`.
+- **Decision:** The mechanism is robust to ESS_MIN in [0.3, 0.6]; 0.7 degrades
+  the synthetic win toward the real-data abstention regime. ESS_MIN is not
+  tuned.
+- **Impact:** Paper reports the robust range and the 0.7 degradation honestly.
+- **Next:** Independence weighting sweep.
+
+---
+
+## E-0062
+
+- **Date:** 2026-12-10T11:12:00+05:30
+- **Category:** RESULT
+- **Actor:** Agent
+- **Commit:** `11b71ac`
+- **Refs:** `scripts/sensitivity_sweeps.py`, `results/independence_weighting_sweep.json`
+- **Status:** DONE
+- **Observation:** PRIMARY weight {0.33,0.5,0.67,0.8} with REDUNDANT = UPSTREAM =
+  (1-PRIMARY)/2. C1a/C1b PASS at every weight on both manifests. Abstain rates
+  are unchanged: compound_003 0.9062, synthetic_001 0.1354; FALSE_CONFIDENCE 0,
+  MISSED_FLOOD 0, CORRECT_WARN 9/10. The role weights feed the coverage term;
+  independence is the unweighted mean of the three group flags, so the
+  independence sweep is flat by construction.
+- **Evidence:** `results/independence_weighting_sweep.json` at commit `11b71ac`.
+- **Decision:** C1 verdict is stable over the whole tested range. Do not claim
+  that role weighting drives the result.
+- **Impact:** Paper states insensitivity to role weighting with the mechanism
+  caveat.
+- **Next:** Continuous-probability cost sweep.
+
+---
+
+## E-0063
+
+- **Date:** 2026-12-10T11:20:00+05:30
+- **Category:** RESULT
+- **Actor:** Agent
+- **Commit:** `11b71ac`
+- **Refs:** `scripts/sensitivity_sweeps.py`, `src/decision/policy.py`,
+  `results/continuous_prob_cost_sensitivity.json`
+- **Status:** DONE
+- **Observation:** Sigmoid variant p_flood = 1/(1+exp(-(U-threshold)/0.1)) with
+  USE_UPPER_BOUND_DECISION=True, three cost matrices (100,10,1) p*=0.10000,
+  (10,1,1) p*=0.18182, (1000,10,1) p*=0.01089. C1a/C1b PASS on both manifests
+  for every matrix. Cells are identical across matrices: compound_003 Arm 1
+  FC 76/MF 7/CW 9, Arm 2 FC 0/MF 0/CW 9 abstain 0.9062; synthetic_001 Arm 1
+  FC 7/MF 6/CW 10, Arm 2 FC 0/MF 0/CW 10 abstain 0.1354. The cost matrix still
+  does not change the action.
+- **Evidence:** `results/continuous_prob_cost_sensitivity.json` at commit
+  `11b71ac`.
+- **Decision:** Report the cost matrix as neutral under both the binary and
+  continuous rules; keep the frozen binary y_hat rule primary (ADR-0023).
+- **Impact:** Cost-sensitive tuning is not demonstrated; no claim is made.
+- **Next:** Ablations.
+
+---
+
+## E-0064
+
+- **Date:** 2026-12-10T11:28:00+05:30
+- **Category:** RESULT
+- **Actor:** Agent
+- **Commit:** `11b71ac`
+- **Refs:** `docs/adr/ADR-0023-decision-rule-primary-config.md`,
+  `src/fusion/README.md`, `src/decision/policy.py`
+- **Status:** DONE
+- **Observation:** Ablations. Fusion (HuberMean vs masked-mean) is DEFERRED:
+  `src/fusion/` is README-only, so no ablation exists and no number is claimed.
+  Upper-bound decision: implemented (ADR-0023) and neutral on both fixtures; the
+  binary rule stays primary and `USE_UPPER_BOUND_DECISION` stays False by
+  default. Graph GRU is DEFERRED: the current GRU is single-series and a graph
+  variant needs a multi-station feature tensor and adjacency path beyond the
+  60-minute budget.
+- **Evidence:** `docs/adr/ADR-0023-decision-rule-primary-config.md`,
+  `results/continuous_prob_cost_sensitivity.json`.
+- **Decision:** No ablation changes the primary configuration; both deferred
+  items go to future work with no fabricated numbers.
+- **Impact:** Paper harvest Sections 5-6 state the neutral/negative outcomes.
+- **Next:** Paper harvest and ledger final state.

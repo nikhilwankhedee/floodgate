@@ -24,9 +24,9 @@ records the change.
 
 | Claim ID | Type | Statement | Status | Evidence / test route | Last updated commit |
 |---|---|---|---|---|---|
-| **C1** | CENTRAL | Under compound sensor failure, an evidence-gated warning policy (Arm 2) reduces the false-confidence and missed-flood cells of the Evidence-Action Confusion Matrix (EACM) relative to an ungated calibrated forecaster (Arm 1), without eliminating useful warnings, and at a bounded lead-time cost. | **UNSUPPORTED** | E-0056/E-0057: post-gateway-fix EACM holds (C1a/C1b PASS 4/4) but the mechanism is not non-degenerate (Arm 2 abstain 0.9583 on compound_003b; ESS < 0.5 at 96/96 cycles). Verdict PARTIALLY SUPPORTED, not citable as SUPPORTED. `docs/adr/ADR-0021-gateway-fix-and-c1-reevaluation.md`. | `dae3c94` |
-| **C1a** | SUB-CLAIM | Arm 2 false-confidence count < Arm 1 under compound failure. | **UNSUPPORTED** | E-0057: Arm 2 FALSE_CONFIDENCE 0 vs Arm 1 76 on all four manifests (delta -76), but achieved by universal abstention; ESS never reaches ESS_MIN. Not re-promoted. | `dae3c94` |
-| **C1b** | SUB-CLAIM | Arm 2 missed-flood count ≤ Arm 1 under compound failure. | **UNSUPPORTED** | E-0057: Arm 2 MISSED_FLOOD 0 vs Arm 1 0/0/7/12 (deltas 0, 0, -7, -12), same degeneracy caveat. Not re-promoted. | `dae3c94` |
+| **C1** | CENTRAL | Under compound sensor failure, an evidence-gated warning policy (Arm 2) reduces the false-confidence and missed-flood cells of the Evidence-Action Confusion Matrix (EACM) relative to an ungated calibrated forecaster (Arm 1), without eliminating useful warnings, and at a bounded lead-time cost. | **UNSUPPORTED** | C1 covers real and synthetic data. The real fixture remains degenerate (E-0056/E-0057: C1a/C1b PASS 4/4 but ESS < 0.5 at 96/96, abstain 0.9583 on compound_003b; ADR-0021). S10 adds a genuine synthetic win (ADR-0022: median ESS 0.6656, abstain 0.1354, 0 false-confidence, 0 missed-flood) but that is scope-limited to the synthetic fixture. Not citable as SUPPORTED. | `f115fb0` |
+| **C1a** | SUB-CLAIM | Arm 2 false-confidence count < Arm 1 under compound failure, **synthetic fixture scope only**. | **SUPPORTED** | S10 ADR-0022 A.4 gate PASS. `synthetic_001`: Arm 2 FALSE_CONFIDENCE 0 vs Arm 1 7 (delta -7); non-degenerate (median ESS 0.6656, abstain 0.1354, CW 10, CORRECT_SILENCE 73, abstain during h24-36 = 13). Evidence: `results/synthetic_c1_table.md`, `results/eacm/arm2_synthetic_001_798f1ba5.json`. Does NOT apply to the real fixture. | `f115fb0` |
+| **C1b** | SUB-CLAIM | Arm 2 missed-flood count ≤ Arm 1 under compound failure, **synthetic fixture scope only**. | **SUPPORTED** | S10 ADR-0022 A.4 gate PASS. `synthetic_001`: Arm 2 MISSED_FLOOD 0 vs Arm 1 6 (delta -6); same non-degenerate gate. Evidence: `results/synthetic_c1_table.md`, `results/eacm/arm2_synthetic_001_798f1ba5.json`. Does NOT apply to the real fixture. | `f115fb0` |
 
 ## Integrity notes
 
@@ -63,6 +63,25 @@ stays at 1/3. Arm 2 therefore abstains on 83-96% of cycles; its lower
 false-confidence count reflects universal abstention on the 76 unknown hours, not
 evidence-gated discrimination. The claim is not falsified, but it is not
 demonstrated on a non-degenerate operating point."
+
+## S10 note (C1a/C1b) — current
+
+S10 introduces a controlled synthetic fixture (`synthetic_001`, ADR-0022) with a
+drifting primary anchor, a primary truth gap on h30–36, clean redundant/upstream
+witnesses and one correlated gateway outage. The pre-registered A.4
+non-degeneracy gate passes: median ESS 0.6656 (> 0.5), Arm 2 abstain 0.1354
+(< 0.5), CORRECT_WARN 10, CORRECT_SILENCE 73, and 13 abstentions inside h24–36.
+Arm 2 FALSE_CONFIDENCE 0 vs Arm 1 7 (C1a, delta −7) and MISSED_FLOOD 0 vs Arm 1 6
+(C1b, delta −6). C1a and C1b are therefore **SUPPORTED for the synthetic fixture
+only**. Evidence: `results/synthetic_c1_table.md`,
+`results/eacm/arm{0,1,2}_synthetic_001_798f1ba5.json` at commit `f115fb0`, seed
+`5001`, manifest `synthetic_001`, data_version
+`synthetic-2025-06-01@2026-12-10`.
+
+C1 remains **UNSUPPORTED**: its statement covers the real network as well, and
+the real fixture is still degenerate (ADR-0021). The paper must always present
+the synthetic win together with the real degeneracy; the synthetic scope is not
+a licence to claim the real result.
 
 ## S9 note (C1) — historical, reverted
 
