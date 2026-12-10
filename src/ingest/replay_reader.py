@@ -10,6 +10,23 @@ import json
 from pathlib import Path
 from typing import Any, Iterable
 
+from src.ingest.gateway_map import gateway_for
+
+
+def _with_gateway(record: dict[str, Any]) -> dict[str, Any]:
+    """Fill ``gateway_id`` from the ADR-0008 map when the source omits it.
+
+    An explicitly supplied non-empty gateway is preserved. The replay fixtures
+    predate the provenance fix, so this is the single place that guarantees the
+    reliability layer receives a gateway for every row.
+    """
+
+    if record.get("gateway_id"):
+        return record
+    enriched = dict(record)
+    enriched["gateway_id"] = gateway_for(str(record.get("device_id", "")))
+    return enriched
+
 
 def read_records(path: str | Path) -> list[dict[str, Any]]:
     """Read a JSONL file (one object per line) or a JSON array of objects."""
@@ -26,7 +43,7 @@ def read_records(path: str | Path) -> list[dict[str, Any]]:
             isinstance(item, dict) for item in payload
         ):
             raise ValueError(f"{source}: JSON root must be an array of objects")
-        return [dict(item) for item in payload]
+        return [_with_gateway(dict(item)) for item in payload]
 
     records: list[dict[str, Any]] = []
     for line_number, line in enumerate(text.splitlines(), start=1):
@@ -39,7 +56,7 @@ def read_records(path: str | Path) -> list[dict[str, Any]]:
         if not isinstance(record, dict):
             raise ValueError(f"{source}:{line_number}: record must be an object")
         records.append(record)
-    return records
+    return [_with_gateway(record) for record in records]
 
 
 def write_records(
