@@ -24,9 +24,9 @@ records the change.
 
 | Claim ID | Type | Statement | Status | Evidence / test route | Last updated commit |
 |---|---|---|---|---|---|
-| **C1** | CENTRAL | Under compound sensor failure, an evidence-gated warning policy (Arm 2) reduces the false-confidence and missed-flood cells of the Evidence-Action Confusion Matrix (EACM) relative to an ungated calibrated forecaster (Arm 1), without eliminating useful warnings, and at a bounded lead-time cost. | **UNSUPPORTED** | Reverted in S9-FIX (E-0055); the S9 promotion was on a degenerate mechanism. Awaiting the post-gateway-fix re-evaluation (E-0056/E-0057). | `650aa4f` |
-| **C1a** | SUB-CLAIM | Arm 2 false-confidence count < Arm 1 under compound failure. | **UNSUPPORTED** | Reverted in S9-FIX (E-0055). The S9 delta was trivial (`ESS = 0.0` every cycle). Awaiting E-0056/E-0057. | `650aa4f` |
-| **C1b** | SUB-CLAIM | Arm 2 missed-flood count ≤ Arm 1 under compound failure. | **UNSUPPORTED** | Reverted in S9-FIX (E-0055). Awaiting E-0056/E-0057. | `650aa4f` |
+| **C1** | CENTRAL | Under compound sensor failure, an evidence-gated warning policy (Arm 2) reduces the false-confidence and missed-flood cells of the Evidence-Action Confusion Matrix (EACM) relative to an ungated calibrated forecaster (Arm 1), without eliminating useful warnings, and at a bounded lead-time cost. | **UNSUPPORTED** | E-0056/E-0057: post-gateway-fix EACM holds (C1a/C1b PASS 4/4) but the mechanism is not non-degenerate (Arm 2 abstain 0.9583 on compound_003b; ESS < 0.5 at 96/96 cycles). Verdict PARTIALLY SUPPORTED, not citable as SUPPORTED. `docs/adr/ADR-0021-gateway-fix-and-c1-reevaluation.md`. | `dae3c94` |
+| **C1a** | SUB-CLAIM | Arm 2 false-confidence count < Arm 1 under compound failure. | **UNSUPPORTED** | E-0057: Arm 2 FALSE_CONFIDENCE 0 vs Arm 1 76 on all four manifests (delta -76), but achieved by universal abstention; ESS never reaches ESS_MIN. Not re-promoted. | `dae3c94` |
+| **C1b** | SUB-CLAIM | Arm 2 missed-flood count ≤ Arm 1 under compound failure. | **UNSUPPORTED** | E-0057: Arm 2 MISSED_FLOOD 0 vs Arm 1 0/0/7/12 (deltas 0, 0, -7, -12), same degeneracy caveat. Not re-promoted. | `dae3c94` |
 
 ## Integrity notes
 
@@ -45,9 +45,24 @@ records the change.
 C1a/C1b were promoted to SUPPORTED in S9 (commit 142b02e) on a degenerate
 mechanism: ESS = 0.0 at every cycle because the replay rows carry no gateway_id,
 so all stations collapse into one gateway and detect_common_mode marks every
-group CONFIRMED. The 0 false-confidence is trivial. S9-FIX is investigating
-whether C1 holds when ESS has a real signal. Do not cite the S9 SUPPORTED status
-in the paper until S9-FIX re-promotes it honestly.
+group CONFIRMED. The 0 false-confidence is trivial. S9-FIX fixed the gateway
+propagation (E-0056) and re-ran all 12 jobs. ESS now varies (0.0 to 0.288964;
+5-6 distinct values per manifest) but stays below ESS_MIN = 0.5 at 96/96 cycles
+on every manifest, because the witness pairs are genuinely common-mode confirmed
+and independence is frozen at 1/3. The EACM inequalities still hold (C1a/C1b PASS
+4/4), but Arm 2 abstains 0.8333/0.8333/0.9062/0.9583 of cycles, and the 0.9583
+on compound_003b fails the pre-registered non-degeneracy bar (< 0.95). Verdict:
+**PARTIALLY SUPPORTED**. C1/C1a/C1b stay **UNSUPPORTED**. Do not cite the S9
+SUPPORTED status in the paper. See E-0057 and ADR-0021.
+
+**Paper limitations text (exact):** "C1 as stated is only partially supported on
+the current hero-window fixture. After fixing station-to-gateway provenance, the
+Evidence Sufficiency Score varies with the evidence (0.00-0.29) but never reaches
+the 0.5 gate, because the correlated witness pairs are co-missing and independence
+stays at 1/3. Arm 2 therefore abstains on 83-96% of cycles; its lower
+false-confidence count reflects universal abstention on the 76 unknown hours, not
+evidence-gated discrimination. The claim is not falsified, but it is not
+demonstrated on a non-degenerate operating point."
 
 ## S9 note (C1) — historical, reverted
 

@@ -1220,5 +1220,118 @@ result cited by an entry must also satisfy T-CLAIM-01 (commit, seed,
 - **Impact:** The paper cannot cite C1 until the gateway fix is evaluated.
 - **Next:** Fix gateway_id propagation and re-run all arms.
 
+---
+
+## E-0056
+
+- **Date:** 2026-12-10T10:00:00+05:30
+- **Category:** RESULT
+- **Actor:** Agent
+- **Commit:** `dae3c947e4d0ce23d95f42187d6e79f523e8b11f`
+- **Refs:** `src/ingest/gateway_map.py`, `src/ingest/replay_reader.py`,
+  `results/eacm/arm2_compound_001_40da99ba.json`,
+  `arm2_compound_002_f18660d4.json`, `arm2_compound_003_11cc510d.json`,
+  `arm2_compound_003b_5d39ba6f.json`, `results/c1_table.md`,
+  `results/c1_table_pre_gateway_fix.md`
+- **Status:** DONE
+- **Observation:** Post-gateway-fix re-run of all 12 harness jobs. Cells are
+  unchanged from S9 because Arm 2 still never reaches the NO_WARNING branch. Arm 2
+  abstain rates: 0.8333 (001), 0.8333 (002), 0.9062 (003), 0.9583 (003b). ESS is
+  no longer constant: min/median/max are 0.0/0.0/0.224750 (001), 0.0/0.0/0.288964
+  (002), 0.0/0.0/0.224750 (003), 0.0/0.0/0.224750 (003b); 5-6 distinct values per
+  manifest; ESS < 0.5 at 96/96 cycles in every manifest.
+- **Evidence:** twelve result files at commit `dae3c94`; ESS distribution script
+  over `actions[*].ess`; c1_table identical to the archived pre-fix table.
+- **Decision:** ESS has a real signal but is below ESS_MIN everywhere; do not
+  treat the C1 win as evidence-gated discrimination.
+- **Impact:** C1 cannot be re-promoted on this fixture.
+- **Next:** C1 verdicts.
+
+---
+
+## E-0057
+
+- **Date:** 2026-12-10T10:08:00+05:30
+- **Category:** RESULT
+- **Actor:** Agent
+- **Commit:** `dae3c94`
+- **Refs:** `scripts/c1_evaluate.py`, `results/c1_table.md`,
+  `results/c1_table.json`
+- **Status:** DONE
+- **Observation:** Post-fix C1 verdicts. C1a: Arm 2 FALSE_CONFIDENCE 0 vs Arm 1
+  76 on all four (delta -76), PASS 4/4, no regression. C1b: Arm 2 MISSED_FLOOD 0
+  vs Arm 1 0/0/7/12 (deltas 0, 0, -7, -12), PASS 4/4. Secondary CORRECT_WARN
+  non-inferior (16/16/9/4) and FALSE_ALARM 0 both arms, PASS. But the
+  pre-registered non-degeneracy bar (abstain < 0.95 on every manifest) fails on
+  compound_003b at 0.9583, and ESS never reaches 0.5.
+- **Evidence:** `results/c1_table.md` verdict table at commit `dae3c94`.
+- **Decision:** Verdict PARTIALLY SUPPORTED. Keep C1/C1a/C1b UNSUPPORTED; do not
+  falsify because the inequalities hold.
+- **Impact:** The paper must use the limitations text, not the S9 promotion.
+- **Next:** Pareto and cost sensitivity.
+
+---
+
+## E-0058
+
+- **Date:** 2026-12-10T10:16:00+05:30
+- **Category:** RESULT
+- **Actor:** Agent
+- **Commit:** `dae3c94`
+- **Refs:** `scripts/c1_evaluate.py`, `results/pareto.json`,
+  `results/cost_sensitivity.json`
+- **Status:** DONE
+- **Observation:** Post-fix Pareto is unchanged: Arm 1 (0.0000, 76) on all four;
+  Arm 2 (0.8333, 0), (0.8333, 0), (0.9062, 0), (0.9583, 0). The abstain rate does
+  not drop below 50%. Cost sweep over (100,10,1), (10,1,1) and (1000,10,1) gives
+  p* = 0.10000/0.18182/0.01089 and identical cells in all three, because every
+  p* lies strictly between the binary p_flood values 0 and 1.
+- **Evidence:** `results/pareto.json`, `results/cost_sensitivity.json` at commit
+  `dae3c94`.
+- **Decision:** Report the trade as degenerate-by-fixture, not discriminating.
+- **Impact:** S10 needs a non-degenerate operating point and a continuous
+  probability before cost matrices matter.
+- **Next:** ADR-0021.
+
+---
+
+## E-0059
+
+- **Date:** 2026-12-10T10:24:00+05:30
+- **Category:** DECISION
+- **Actor:** Agent
+- **Commit:** `dae3c94`
+- **Refs:** `docs/adr/ADR-0021-gateway-fix-and-c1-reevaluation.md`
+- **Status:** DONE
+- **Observation:** ADR-0021 accepted. Documents the gateway_id data gap and the
+  `gateway_for` fix, the ESS distribution before/after (constant 0.0 -> 0.0-0.29
+  with 5-6 distinct values, still < 0.5 at 96/96), the 1/3 independence
+  decomposition, the unchanged EACM cells, and the PARTIALLY SUPPORTED verdict.
+- **Evidence:** `docs/adr/ADR-0021-gateway-fix-and-c1-reevaluation.md`.
+- **Decision:** C1 is PARTIALLY SUPPORTED; not SUPPORTED, not FALSIFIED. Ledger
+  rows stay UNSUPPORTED.
+- **Impact:** S10 must find a non-degenerate operating point or revise the
+  common-mode recovery model under a new ADR.
+- **Next:** Ledger final state.
+
+---
+
+## E-0060
+
+- **Date:** 2026-12-10T10:32:00+05:30
+- **Category:** CLAIM-LEDGER
+- **Actor:** Agent
+- **Commit:** `dae3c94`
+- **Refs:** `docs/CLAIM_LEDGER.md`
+- **Status:** DONE
+- **Observation:** C1/C1a/C1b remain UNSUPPORTED after the post-fix
+  re-evaluation, citing E-0056/E-0057 and ADR-0021. The S9-FIX note records the
+  ESS distribution, the 0.9583 abstain rate on compound_003b, and the exact paper
+  limitations text. The historical S9 note is retained and marked reverted.
+- **Evidence:** `docs/CLAIM_LEDGER.md` rows C1/C1a/C1b and S9-FIX note.
+- **Decision:** Do not re-promote; the non-degeneracy condition is not met.
+- **Impact:** C1 is not citable as a supported finding on this fixture.
+- **Next:** S10 (not started).
+
 
 
