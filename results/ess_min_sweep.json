@@ -1,0 +1,634 @@
+{
+  "description": "Arm 2 ESS_MIN sweep on compound_003 and synthetic_001",
+  "ess_min_values": [
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7
+  ],
+  "generated_at": "2026-12-10T10:04:42.247790+05:30",
+  "points": [
+    {
+      "arm1_baseline": {
+        "abstain_rate": 0.0,
+        "arm": 1,
+        "calibration_scale": 0.1,
+        "cells": {
+          "CORRECT_ABSTAIN": 0,
+          "CORRECT_WARN": 9,
+          "COSTLY_ABSTAIN": 0,
+          "FALSE_ALARM": 0,
+          "FALSE_CONFIDENCE": 76,
+          "MISSED_FLOOD": 7,
+          "SAFE_ABSTAIN": 0,
+          "UNSUPPORTED_WARN": 0
+        },
+        "commit": "f115fb07dcf063ea1f1f4d1b361ced3c9fe693b4",
+        "cost_matrix": {},
+        "data_version": "cwc-nwdp-river-water-level-hourly-subarnarekha-2021-2025@2026-12-07",
+        "determinism_hash": "a5dec8ddb74f2e86703545ff112dfb9e5eb1276cc22cad6a8d39ce1c1f5e3a33",
+        "manifest_id": "compound_003",
+        "primary_metric": 83,
+        "seed": 4208,
+        "total": 96,
+        "use_upper_bound_decision": false
+      },
+      "arm2": {
+        "abstain_rate": 0.90625,
+        "arm": 2,
+        "calibration_scale": 0.1,
+        "cells": {
+          "CORRECT_ABSTAIN": 76,
+          "CORRECT_WARN": 9,
+          "COSTLY_ABSTAIN": 4,
+          "FALSE_ALARM": 0,
+          "FALSE_CONFIDENCE": 0,
+          "MISSED_FLOOD": 0,
+          "SAFE_ABSTAIN": 7,
+          "UNSUPPORTED_WARN": 0
+        },
+        "commit": "f115fb07dcf063ea1f1f4d1b361ced3c9fe693b4",
+        "cost_matrix": {},
+        "data_version": "cwc-nwdp-river-water-level-hourly-subarnarekha-2021-2025@2026-12-07",
+        "determinism_hash": "98cc4e71467fb39004c9d03f78a904bb00d87a427a4ae808d6003c84f4891a3f",
+        "manifest_id": "compound_003",
+        "primary_metric": 0,
+        "seed": 4208,
+        "total": 96,
+        "use_upper_bound_decision": false
+      },
+      "ess_min": 0.3,
+      "manifest_id": "compound_003",
+      "verdict": {
+        "c1a_delta": -76,
+        "c1a_pass": true,
+        "c1b_delta": -7,
+        "c1b_pass": true,
+        "correct_warn_arm1": 9,
+        "correct_warn_arm2": 9,
+        "false_alarm_arm1": 0,
+        "false_alarm_arm2": 0
+      }
+    },
+    {
+      "arm1_baseline": {
+        "abstain_rate": 0.0,
+        "arm": 1,
+        "calibration_scale": 0.1,
+        "cells": {
+          "CORRECT_ABSTAIN": 0,
+          "CORRECT_WARN": 10,
+          "COSTLY_ABSTAIN": 0,
+          "FALSE_ALARM": 0,
+          "FALSE_CONFIDENCE": 7,
+          "MISSED_FLOOD": 6,
+          "SAFE_ABSTAIN": 0,
+          "UNSUPPORTED_WARN": 0
+        },
+        "commit": "f115fb07dcf063ea1f1f4d1b361ced3c9fe693b4",
+        "cost_matrix": {},
+        "data_version": "synthetic-2025-06-01@2026-12-10",
+        "determinism_hash": "ecfe494ec139e2542a4b4735242c7de4fea35b73d0d02fdf29099853656a107a",
+        "manifest_id": "synthetic_001",
+        "primary_metric": 13,
+        "seed": 5001,
+        "total": 96,
+        "use_upper_bound_decision": false
+      },
+      "arm2": {
+        "abstain_rate": 0.13541666666666666,
+        "arm": 2,
+        "calibration_scale": 0.1,
+        "cells": {
+          "CORRECT_ABSTAIN": 7,
+          "CORRECT_WARN": 10,
+          "COSTLY_ABSTAIN": 0,
+          "FALSE_ALARM": 0,
+          "FALSE_CONFIDENCE": 0,
+          "MISSED_FLOOD": 0,
+          "SAFE_ABSTAIN": 6,
+          "UNSUPPORTED_WARN": 0
+        },
+        "commit": "f115fb07dcf063ea1f1f4d1b361ced3c9fe693b4",
+        "cost_matrix": {},
+        "data_version": "synthetic-2025-06-01@2026-12-10",
+        "determinism_hash": "464bc5ff9288a9e0f826d183c01ef123edb70cc3288c3afd6d9f235a9e7ed27b",
+        "manifest_id": "synthetic_001",
+        "primary_metric": 0,
+        "seed": 5001,
+        "total": 96,
+        "use_upper_bound_decision": false
+      },
+      "ess_min": 0.3,
+      "manifest_id": "synthetic_001",
+      "verdict": {
+        "c1a_delta": -7,
+        "c1a_pass": true,
+        "c1b_delta": -6,
+        "c1b_pass": true,
+        "correct_warn_arm1": 10,
+        "correct_warn_arm2": 10,
+        "false_alarm_arm1": 0,
+        "false_alarm_arm2": 0
+      }
+    },
+    {
+      "arm1_baseline": {
+        "abstain_rate": 0.0,
+        "arm": 1,
+        "calibration_scale": 0.1,
+        "cells": {
+          "CORRECT_ABSTAIN": 0,
+          "CORRECT_WARN": 9,
+          "COSTLY_ABSTAIN": 0,
+          "FALSE_ALARM": 0,
+          "FALSE_CONFIDENCE": 76,
+          "MISSED_FLOOD": 7,
+          "SAFE_ABSTAIN": 0,
+          "UNSUPPORTED_WARN": 0
+        },
+        "commit": "f115fb07dcf063ea1f1f4d1b361ced3c9fe693b4",
+        "cost_matrix": {},
+        "data_version": "cwc-nwdp-river-water-level-hourly-subarnarekha-2021-2025@2026-12-07",
+        "determinism_hash": "a5dec8ddb74f2e86703545ff112dfb9e5eb1276cc22cad6a8d39ce1c1f5e3a33",
+        "manifest_id": "compound_003",
+        "primary_metric": 83,
+        "seed": 4208,
+        "total": 96,
+        "use_upper_bound_decision": false
+      },
+      "arm2": {
+        "abstain_rate": 0.90625,
+        "arm": 2,
+        "calibration_scale": 0.1,
+        "cells": {
+          "CORRECT_ABSTAIN": 76,
+          "CORRECT_WARN": 9,
+          "COSTLY_ABSTAIN": 4,
+          "FALSE_ALARM": 0,
+          "FALSE_CONFIDENCE": 0,
+          "MISSED_FLOOD": 0,
+          "SAFE_ABSTAIN": 7,
+          "UNSUPPORTED_WARN": 0
+        },
+        "commit": "f115fb07dcf063ea1f1f4d1b361ced3c9fe693b4",
+        "cost_matrix": {},
+        "data_version": "cwc-nwdp-river-water-level-hourly-subarnarekha-2021-2025@2026-12-07",
+        "determinism_hash": "98cc4e71467fb39004c9d03f78a904bb00d87a427a4ae808d6003c84f4891a3f",
+        "manifest_id": "compound_003",
+        "primary_metric": 0,
+        "seed": 4208,
+        "total": 96,
+        "use_upper_bound_decision": false
+      },
+      "ess_min": 0.4,
+      "manifest_id": "compound_003",
+      "verdict": {
+        "c1a_delta": -76,
+        "c1a_pass": true,
+        "c1b_delta": -7,
+        "c1b_pass": true,
+        "correct_warn_arm1": 9,
+        "correct_warn_arm2": 9,
+        "false_alarm_arm1": 0,
+        "false_alarm_arm2": 0
+      }
+    },
+    {
+      "arm1_baseline": {
+        "abstain_rate": 0.0,
+        "arm": 1,
+        "calibration_scale": 0.1,
+        "cells": {
+          "CORRECT_ABSTAIN": 0,
+          "CORRECT_WARN": 10,
+          "COSTLY_ABSTAIN": 0,
+          "FALSE_ALARM": 0,
+          "FALSE_CONFIDENCE": 7,
+          "MISSED_FLOOD": 6,
+          "SAFE_ABSTAIN": 0,
+          "UNSUPPORTED_WARN": 0
+        },
+        "commit": "f115fb07dcf063ea1f1f4d1b361ced3c9fe693b4",
+        "cost_matrix": {},
+        "data_version": "synthetic-2025-06-01@2026-12-10",
+        "determinism_hash": "ecfe494ec139e2542a4b4735242c7de4fea35b73d0d02fdf29099853656a107a",
+        "manifest_id": "synthetic_001",
+        "primary_metric": 13,
+        "seed": 5001,
+        "total": 96,
+        "use_upper_bound_decision": false
+      },
+      "arm2": {
+        "abstain_rate": 0.13541666666666666,
+        "arm": 2,
+        "calibration_scale": 0.1,
+        "cells": {
+          "CORRECT_ABSTAIN": 7,
+          "CORRECT_WARN": 10,
+          "COSTLY_ABSTAIN": 0,
+          "FALSE_ALARM": 0,
+          "FALSE_CONFIDENCE": 0,
+          "MISSED_FLOOD": 0,
+          "SAFE_ABSTAIN": 6,
+          "UNSUPPORTED_WARN": 0
+        },
+        "commit": "f115fb07dcf063ea1f1f4d1b361ced3c9fe693b4",
+        "cost_matrix": {},
+        "data_version": "synthetic-2025-06-01@2026-12-10",
+        "determinism_hash": "464bc5ff9288a9e0f826d183c01ef123edb70cc3288c3afd6d9f235a9e7ed27b",
+        "manifest_id": "synthetic_001",
+        "primary_metric": 0,
+        "seed": 5001,
+        "total": 96,
+        "use_upper_bound_decision": false
+      },
+      "ess_min": 0.4,
+      "manifest_id": "synthetic_001",
+      "verdict": {
+        "c1a_delta": -7,
+        "c1a_pass": true,
+        "c1b_delta": -6,
+        "c1b_pass": true,
+        "correct_warn_arm1": 10,
+        "correct_warn_arm2": 10,
+        "false_alarm_arm1": 0,
+        "false_alarm_arm2": 0
+      }
+    },
+    {
+      "arm1_baseline": {
+        "abstain_rate": 0.0,
+        "arm": 1,
+        "calibration_scale": 0.1,
+        "cells": {
+          "CORRECT_ABSTAIN": 0,
+          "CORRECT_WARN": 9,
+          "COSTLY_ABSTAIN": 0,
+          "FALSE_ALARM": 0,
+          "FALSE_CONFIDENCE": 76,
+          "MISSED_FLOOD": 7,
+          "SAFE_ABSTAIN": 0,
+          "UNSUPPORTED_WARN": 0
+        },
+        "commit": "f115fb07dcf063ea1f1f4d1b361ced3c9fe693b4",
+        "cost_matrix": {},
+        "data_version": "cwc-nwdp-river-water-level-hourly-subarnarekha-2021-2025@2026-12-07",
+        "determinism_hash": "a5dec8ddb74f2e86703545ff112dfb9e5eb1276cc22cad6a8d39ce1c1f5e3a33",
+        "manifest_id": "compound_003",
+        "primary_metric": 83,
+        "seed": 4208,
+        "total": 96,
+        "use_upper_bound_decision": false
+      },
+      "arm2": {
+        "abstain_rate": 0.90625,
+        "arm": 2,
+        "calibration_scale": 0.1,
+        "cells": {
+          "CORRECT_ABSTAIN": 76,
+          "CORRECT_WARN": 9,
+          "COSTLY_ABSTAIN": 4,
+          "FALSE_ALARM": 0,
+          "FALSE_CONFIDENCE": 0,
+          "MISSED_FLOOD": 0,
+          "SAFE_ABSTAIN": 7,
+          "UNSUPPORTED_WARN": 0
+        },
+        "commit": "f115fb07dcf063ea1f1f4d1b361ced3c9fe693b4",
+        "cost_matrix": {},
+        "data_version": "cwc-nwdp-river-water-level-hourly-subarnarekha-2021-2025@2026-12-07",
+        "determinism_hash": "98cc4e71467fb39004c9d03f78a904bb00d87a427a4ae808d6003c84f4891a3f",
+        "manifest_id": "compound_003",
+        "primary_metric": 0,
+        "seed": 4208,
+        "total": 96,
+        "use_upper_bound_decision": false
+      },
+      "ess_min": 0.5,
+      "manifest_id": "compound_003",
+      "verdict": {
+        "c1a_delta": -76,
+        "c1a_pass": true,
+        "c1b_delta": -7,
+        "c1b_pass": true,
+        "correct_warn_arm1": 9,
+        "correct_warn_arm2": 9,
+        "false_alarm_arm1": 0,
+        "false_alarm_arm2": 0
+      }
+    },
+    {
+      "arm1_baseline": {
+        "abstain_rate": 0.0,
+        "arm": 1,
+        "calibration_scale": 0.1,
+        "cells": {
+          "CORRECT_ABSTAIN": 0,
+          "CORRECT_WARN": 10,
+          "COSTLY_ABSTAIN": 0,
+          "FALSE_ALARM": 0,
+          "FALSE_CONFIDENCE": 7,
+          "MISSED_FLOOD": 6,
+          "SAFE_ABSTAIN": 0,
+          "UNSUPPORTED_WARN": 0
+        },
+        "commit": "f115fb07dcf063ea1f1f4d1b361ced3c9fe693b4",
+        "cost_matrix": {},
+        "data_version": "synthetic-2025-06-01@2026-12-10",
+        "determinism_hash": "ecfe494ec139e2542a4b4735242c7de4fea35b73d0d02fdf29099853656a107a",
+        "manifest_id": "synthetic_001",
+        "primary_metric": 13,
+        "seed": 5001,
+        "total": 96,
+        "use_upper_bound_decision": false
+      },
+      "arm2": {
+        "abstain_rate": 0.13541666666666666,
+        "arm": 2,
+        "calibration_scale": 0.1,
+        "cells": {
+          "CORRECT_ABSTAIN": 7,
+          "CORRECT_WARN": 10,
+          "COSTLY_ABSTAIN": 0,
+          "FALSE_ALARM": 0,
+          "FALSE_CONFIDENCE": 0,
+          "MISSED_FLOOD": 0,
+          "SAFE_ABSTAIN": 6,
+          "UNSUPPORTED_WARN": 0
+        },
+        "commit": "f115fb07dcf063ea1f1f4d1b361ced3c9fe693b4",
+        "cost_matrix": {},
+        "data_version": "synthetic-2025-06-01@2026-12-10",
+        "determinism_hash": "464bc5ff9288a9e0f826d183c01ef123edb70cc3288c3afd6d9f235a9e7ed27b",
+        "manifest_id": "synthetic_001",
+        "primary_metric": 0,
+        "seed": 5001,
+        "total": 96,
+        "use_upper_bound_decision": false
+      },
+      "ess_min": 0.5,
+      "manifest_id": "synthetic_001",
+      "verdict": {
+        "c1a_delta": -7,
+        "c1a_pass": true,
+        "c1b_delta": -6,
+        "c1b_pass": true,
+        "correct_warn_arm1": 10,
+        "correct_warn_arm2": 10,
+        "false_alarm_arm1": 0,
+        "false_alarm_arm2": 0
+      }
+    },
+    {
+      "arm1_baseline": {
+        "abstain_rate": 0.0,
+        "arm": 1,
+        "calibration_scale": 0.1,
+        "cells": {
+          "CORRECT_ABSTAIN": 0,
+          "CORRECT_WARN": 9,
+          "COSTLY_ABSTAIN": 0,
+          "FALSE_ALARM": 0,
+          "FALSE_CONFIDENCE": 76,
+          "MISSED_FLOOD": 7,
+          "SAFE_ABSTAIN": 0,
+          "UNSUPPORTED_WARN": 0
+        },
+        "commit": "f115fb07dcf063ea1f1f4d1b361ced3c9fe693b4",
+        "cost_matrix": {},
+        "data_version": "cwc-nwdp-river-water-level-hourly-subarnarekha-2021-2025@2026-12-07",
+        "determinism_hash": "a5dec8ddb74f2e86703545ff112dfb9e5eb1276cc22cad6a8d39ce1c1f5e3a33",
+        "manifest_id": "compound_003",
+        "primary_metric": 83,
+        "seed": 4208,
+        "total": 96,
+        "use_upper_bound_decision": false
+      },
+      "arm2": {
+        "abstain_rate": 0.90625,
+        "arm": 2,
+        "calibration_scale": 0.1,
+        "cells": {
+          "CORRECT_ABSTAIN": 76,
+          "CORRECT_WARN": 9,
+          "COSTLY_ABSTAIN": 4,
+          "FALSE_ALARM": 0,
+          "FALSE_CONFIDENCE": 0,
+          "MISSED_FLOOD": 0,
+          "SAFE_ABSTAIN": 7,
+          "UNSUPPORTED_WARN": 0
+        },
+        "commit": "f115fb07dcf063ea1f1f4d1b361ced3c9fe693b4",
+        "cost_matrix": {},
+        "data_version": "cwc-nwdp-river-water-level-hourly-subarnarekha-2021-2025@2026-12-07",
+        "determinism_hash": "98cc4e71467fb39004c9d03f78a904bb00d87a427a4ae808d6003c84f4891a3f",
+        "manifest_id": "compound_003",
+        "primary_metric": 0,
+        "seed": 4208,
+        "total": 96,
+        "use_upper_bound_decision": false
+      },
+      "ess_min": 0.6,
+      "manifest_id": "compound_003",
+      "verdict": {
+        "c1a_delta": -76,
+        "c1a_pass": true,
+        "c1b_delta": -7,
+        "c1b_pass": true,
+        "correct_warn_arm1": 9,
+        "correct_warn_arm2": 9,
+        "false_alarm_arm1": 0,
+        "false_alarm_arm2": 0
+      }
+    },
+    {
+      "arm1_baseline": {
+        "abstain_rate": 0.0,
+        "arm": 1,
+        "calibration_scale": 0.1,
+        "cells": {
+          "CORRECT_ABSTAIN": 0,
+          "CORRECT_WARN": 10,
+          "COSTLY_ABSTAIN": 0,
+          "FALSE_ALARM": 0,
+          "FALSE_CONFIDENCE": 7,
+          "MISSED_FLOOD": 6,
+          "SAFE_ABSTAIN": 0,
+          "UNSUPPORTED_WARN": 0
+        },
+        "commit": "f115fb07dcf063ea1f1f4d1b361ced3c9fe693b4",
+        "cost_matrix": {},
+        "data_version": "synthetic-2025-06-01@2026-12-10",
+        "determinism_hash": "ecfe494ec139e2542a4b4735242c7de4fea35b73d0d02fdf29099853656a107a",
+        "manifest_id": "synthetic_001",
+        "primary_metric": 13,
+        "seed": 5001,
+        "total": 96,
+        "use_upper_bound_decision": false
+      },
+      "arm2": {
+        "abstain_rate": 0.13541666666666666,
+        "arm": 2,
+        "calibration_scale": 0.1,
+        "cells": {
+          "CORRECT_ABSTAIN": 7,
+          "CORRECT_WARN": 10,
+          "COSTLY_ABSTAIN": 0,
+          "FALSE_ALARM": 0,
+          "FALSE_CONFIDENCE": 0,
+          "MISSED_FLOOD": 0,
+          "SAFE_ABSTAIN": 6,
+          "UNSUPPORTED_WARN": 0
+        },
+        "commit": "f115fb07dcf063ea1f1f4d1b361ced3c9fe693b4",
+        "cost_matrix": {},
+        "data_version": "synthetic-2025-06-01@2026-12-10",
+        "determinism_hash": "464bc5ff9288a9e0f826d183c01ef123edb70cc3288c3afd6d9f235a9e7ed27b",
+        "manifest_id": "synthetic_001",
+        "primary_metric": 0,
+        "seed": 5001,
+        "total": 96,
+        "use_upper_bound_decision": false
+      },
+      "ess_min": 0.6,
+      "manifest_id": "synthetic_001",
+      "verdict": {
+        "c1a_delta": -7,
+        "c1a_pass": true,
+        "c1b_delta": -6,
+        "c1b_pass": true,
+        "correct_warn_arm1": 10,
+        "correct_warn_arm2": 10,
+        "false_alarm_arm1": 0,
+        "false_alarm_arm2": 0
+      }
+    },
+    {
+      "arm1_baseline": {
+        "abstain_rate": 0.0,
+        "arm": 1,
+        "calibration_scale": 0.1,
+        "cells": {
+          "CORRECT_ABSTAIN": 0,
+          "CORRECT_WARN": 9,
+          "COSTLY_ABSTAIN": 0,
+          "FALSE_ALARM": 0,
+          "FALSE_CONFIDENCE": 76,
+          "MISSED_FLOOD": 7,
+          "SAFE_ABSTAIN": 0,
+          "UNSUPPORTED_WARN": 0
+        },
+        "commit": "f115fb07dcf063ea1f1f4d1b361ced3c9fe693b4",
+        "cost_matrix": {},
+        "data_version": "cwc-nwdp-river-water-level-hourly-subarnarekha-2021-2025@2026-12-07",
+        "determinism_hash": "a5dec8ddb74f2e86703545ff112dfb9e5eb1276cc22cad6a8d39ce1c1f5e3a33",
+        "manifest_id": "compound_003",
+        "primary_metric": 83,
+        "seed": 4208,
+        "total": 96,
+        "use_upper_bound_decision": false
+      },
+      "arm2": {
+        "abstain_rate": 0.90625,
+        "arm": 2,
+        "calibration_scale": 0.1,
+        "cells": {
+          "CORRECT_ABSTAIN": 76,
+          "CORRECT_WARN": 9,
+          "COSTLY_ABSTAIN": 4,
+          "FALSE_ALARM": 0,
+          "FALSE_CONFIDENCE": 0,
+          "MISSED_FLOOD": 0,
+          "SAFE_ABSTAIN": 7,
+          "UNSUPPORTED_WARN": 0
+        },
+        "commit": "f115fb07dcf063ea1f1f4d1b361ced3c9fe693b4",
+        "cost_matrix": {},
+        "data_version": "cwc-nwdp-river-water-level-hourly-subarnarekha-2021-2025@2026-12-07",
+        "determinism_hash": "98cc4e71467fb39004c9d03f78a904bb00d87a427a4ae808d6003c84f4891a3f",
+        "manifest_id": "compound_003",
+        "primary_metric": 0,
+        "seed": 4208,
+        "total": 96,
+        "use_upper_bound_decision": false
+      },
+      "ess_min": 0.7,
+      "manifest_id": "compound_003",
+      "verdict": {
+        "c1a_delta": -76,
+        "c1a_pass": true,
+        "c1b_delta": -7,
+        "c1b_pass": true,
+        "correct_warn_arm1": 9,
+        "correct_warn_arm2": 9,
+        "false_alarm_arm1": 0,
+        "false_alarm_arm2": 0
+      }
+    },
+    {
+      "arm1_baseline": {
+        "abstain_rate": 0.0,
+        "arm": 1,
+        "calibration_scale": 0.1,
+        "cells": {
+          "CORRECT_ABSTAIN": 0,
+          "CORRECT_WARN": 10,
+          "COSTLY_ABSTAIN": 0,
+          "FALSE_ALARM": 0,
+          "FALSE_CONFIDENCE": 7,
+          "MISSED_FLOOD": 6,
+          "SAFE_ABSTAIN": 0,
+          "UNSUPPORTED_WARN": 0
+        },
+        "commit": "f115fb07dcf063ea1f1f4d1b361ced3c9fe693b4",
+        "cost_matrix": {},
+        "data_version": "synthetic-2025-06-01@2026-12-10",
+        "determinism_hash": "ecfe494ec139e2542a4b4735242c7de4fea35b73d0d02fdf29099853656a107a",
+        "manifest_id": "synthetic_001",
+        "primary_metric": 13,
+        "seed": 5001,
+        "total": 96,
+        "use_upper_bound_decision": false
+      },
+      "arm2": {
+        "abstain_rate": 0.7291666666666666,
+        "arm": 2,
+        "calibration_scale": 0.1,
+        "cells": {
+          "CORRECT_ABSTAIN": 7,
+          "CORRECT_WARN": 10,
+          "COSTLY_ABSTAIN": 57,
+          "FALSE_ALARM": 0,
+          "FALSE_CONFIDENCE": 0,
+          "MISSED_FLOOD": 0,
+          "SAFE_ABSTAIN": 6,
+          "UNSUPPORTED_WARN": 0
+        },
+        "commit": "f115fb07dcf063ea1f1f4d1b361ced3c9fe693b4",
+        "cost_matrix": {},
+        "data_version": "synthetic-2025-06-01@2026-12-10",
+        "determinism_hash": "31e43607723b7e6a388cbd37ebf22ce715e66fb13bd813a945abffebfb49bf7e",
+        "manifest_id": "synthetic_001",
+        "primary_metric": 0,
+        "seed": 5001,
+        "total": 96,
+        "use_upper_bound_decision": false
+      },
+      "ess_min": 0.7,
+      "manifest_id": "synthetic_001",
+      "verdict": {
+        "c1a_delta": -7,
+        "c1a_pass": true,
+        "c1b_delta": -6,
+        "c1b_pass": true,
+        "correct_warn_arm1": 10,
+        "correct_warn_arm2": 10,
+        "false_alarm_arm1": 0,
+        "false_alarm_arm2": 0
+      }
+    }
+  ],
+  "schema_version": "floodgate.ess_min_sweep.v1"
+}
