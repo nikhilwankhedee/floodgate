@@ -7,7 +7,12 @@ Supported faults (``docs/FAULT_MANIFEST_SCHEMA.md``):
 * ``stale_hold``         - hold last value for ``hold_hours``
 * ``noise``              - seeded Gaussian noise
 * ``drift_bias``         - linear bias drift from the manifest start
+* ``primary_dropout``    - contiguous declared anchor outage (ADR-0022)
 * ``compound``           - recurse into an embedded faults array
+
+Any fault may carry ``params["window_hours"] = [start_hour, end_hour]`` to
+restrict it to a sub-window relative to the manifest start (ADR-0022).  Without
+it the whole manifest window is used, so pre-S10 manifests are unchanged.
 
 Every draw uses a ``random.Random`` seeded from ``manifest.seed`` and the fault
 index, so two runs with the same manifest are byte-identical.  The replay seed
@@ -19,7 +24,7 @@ from __future__ import annotations
 
 import random
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Iterable
 
@@ -65,6 +70,22 @@ def _matches(node: str, device_id: str) -> bool:
 
 def _in_window(moment: datetime, start: datetime, end: datetime) -> bool:
     return start <= moment <= end
+
+
+def _fault_window(
+    fault: Any, start: datetime, end: datetime
+) -> tuple[datetime, datetime]:
+    """Return the fault's active window.
+
+    ``params["window_hours"] = [start_hour, end_hour]`` narrows a fault to a
+    sub-window relative to the manifest start (ADR-0022).  Without it the whole
+    manifest window is used, preserving the pre-S10 behaviour byte-for-byte.
+    """
+
+    raw = getattr(fault, "params", {}).get("window_hours")
+    if not raw:
+        return start, end
+    return start + timedelta(hours=float(raw[0])), start + timedelta(hours=float(raw[1]))
 
 
 @dataclass(frozen=True)
@@ -197,7 +218,8 @@ def apply_manifest(
     for fault_index, fault in enumerate(fault_manifest.faults):
         fault_type = fault.type.value
         rng = random.Random(base_seed + fault_index)
-        selected = _affected(output, fault.nodes, start, end)
+        window_start, window_end = _fault_window(fault, start, end)
+        selected = _affected(output, fault.nodes, window_start, window_end)
         params = fault.params
 
         if fault_type == "random_dropout":
@@ -239,7 +261,7 @@ def apply_manifest(
 
         elif fault_type == "stale_hold":
             hold_hours = float(params["hold_hours"])
-            hold_until = start.timestamp() + hold_hours * 3600.0
+            hold_until = window_start.timestamp() + hold_hours * 3600.0
             selected_nodes = {record["device_id"] for record in selected}
             for device_id in sorted(selected_nodes):
                 node_records = [r for r in selected if r["device_id"] == device_id]
@@ -285,6 +307,23 @@ def apply_manifest(
                     {"sigma": sigma, "distribution": params.get("distribution")},
                 )
 
+        elif fault_type == "primary_dropout":
+            for record in selected:
+                if record.get("value") is None:
+                    continue
+                before = float(record["value"])
+                _mutate(
+                    record,
+                    "PRIMARY_DROPOUT",
+                    before,
+                    None,
+                    events,
+                    fault_manifest.manifest_id,
+                    fault_index,
+                    fault_type,
+                    {"window_hours": list(params.get("window_hours", []))},
+                )
+
         elif fault_type == "drift_bias":
             slope = float(params["slope_per_hr"])
             offset = float(params["start_offset"])
@@ -292,7 +331,7 @@ def apply_manifest(
                 if record.get("value") is None:
                     continue
                 moment = _parse_time(record["event_time"])
-                hours = (moment - start).total_seconds() / 3600.0
+                hours = (moment - window_start).total_seconds() / 3600.0
                 before = float(record["value"])
                 after = before + offset + slope * hours
                 _mutate(

@@ -9,7 +9,14 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 REPLAY = ROOT / "tests" / "fixtures" / "compound_replay.jsonl"
-MANIFESTS = sorted((ROOT / "manifests").glob("*_001.json"))
+# ADR-0022: synthetic_001 declares faults over synth-* stations and a 2025
+# fixture, not the 2024 compound replay.  It is covered by
+# tests/test_synthetic_fixture.py and the manifest validation instead.
+MANIFESTS = sorted(
+    path
+    for path in (ROOT / "manifests").glob("*_001.json")
+    if path.stem != "synthetic_001"
+)
 
 
 def _read(path: Path) -> list[dict[str, object]]:

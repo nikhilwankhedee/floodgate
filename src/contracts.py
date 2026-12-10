@@ -254,6 +254,10 @@ class FaultType(str, Enum):
     NOISE = "noise"
     DRIFT_BIAS = "drift_bias"
     COMPOUND = "compound"
+    # ADR-0022: a declared anchor dropout window.  Unlike random_dropout it is a
+    # contiguous, deterministic outage and is used only by the synthetic fixture
+    # to make the C1a false-confidence cell testable without corrupting labels.
+    PRIMARY_DROPOUT = "primary_dropout"
 
 
 class Fault(BaseModel):
@@ -318,6 +322,21 @@ class Fault(BaseModel):
             for key in ("slope_per_hr", "start_offset"):
                 if not isinstance(params[key], (int, float)):
                     raise ValueError(f"drift_bias.{key} must be numeric")
+
+        elif self.type == FaultType.PRIMARY_DROPOUT:
+            # ADR-0022: contiguous deterministic anchor outage.  ``window_hours``
+            # is [start_hour, end_hour] relative to the manifest start.
+            require(("window_hours",))
+            window = params["window_hours"]
+            if (
+                not isinstance(window, list)
+                or len(window) != 2
+                or not all(isinstance(item, (int, float)) for item in window)
+                or not 0 <= window[0] < window[1]
+            ):
+                raise ValueError(
+                    "primary_dropout.window_hours must be [start, end] with 0 <= start < end"
+                )
 
         elif self.type == FaultType.COMPOUND:
             if not params:

@@ -30,7 +30,13 @@ correlated_gateway:  { "gateway_id": string, "affected_nodes": [device_id,...] }
 stale_hold:          { "hold_hours": float }
 noise:               { "sigma": float, "distribution": "gaussian" }
 drift_bias:          { "slope_per_hr": float, "start_offset": float }
+primary_dropout:     { "window_hours": [start_hour, end_hour] }   (ADR-0022)
 compound:            combination of the above entries in one faults array
+
+Any fault may also carry ``"window_hours": [start_hour, end_hour]`` to restrict
+it to a sub-window relative to the manifest start. When omitted the whole
+manifest window is used (pre-S10 behaviour). ``primary_dropout`` is a contiguous
+declared anchor outage used only by the ADR-0022 synthetic fixture.
 
 ## Required manifests (authored in P0)
 

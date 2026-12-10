@@ -150,12 +150,40 @@ PRIMARY_REDUNDANT_EVIDENCE_DEVICE_IDS = frozenset(
     }
 )
 
+SYNTHETIC_MANIFESTS = frozenset({"synthetic_001.json"})
 ALL_MANIFESTS = sorted(
     path.name for path in MANIFESTS.glob("*.json") if path.name != SCHEMA_PATH.name
 )
+# ADR-0022: the synthetic fixture has its own 2025-06 window and synth-* station
+# ids, so the real-data hero-window/station invariants apply to the real
+# manifests only.  The synthetic manifest gets its own invariants below.
+REAL_MANIFESTS = [name for name in ALL_MANIFESTS if name not in SYNTHETIC_MANIFESTS]
 
 
-@pytest.mark.parametrize("name", ALL_MANIFESTS)
+def test_synthetic_manifest_is_valid_and_declares_the_fixture_faults() -> None:
+    instance = load_manifest("synthetic_001.json")
+    validate_schema(instance)
+    model = FaultManifest.model_validate(instance)
+
+    assert model.manifest_id == "synthetic_001"
+    assert model.seed == 5001
+    assert model.start_event_time.isoformat() == "2025-06-01T00:00:00+05:30"
+    assert model.end_event_time.isoformat() == "2025-06-05T00:00:00+05:30"
+    assert model.data_version == "synthetic-2025-06-01@2026-12-10"
+
+    types = {fault.type.value for fault in model.faults}
+    assert {"drift_bias", "primary_dropout", "correlated_gateway", "noise"} <= types
+    targets = _fault_targets(instance)
+    assert targets <= {
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-upstream-01",
+        "synth-upstream-02",
+    }
+    assert "synthetic" in instance["notes"].lower()
+
+
+@pytest.mark.parametrize("name", REAL_MANIFESTS)
 def test_manifest_uses_the_adr_0007_hero_window(name: str) -> None:
     from src.config import HERO_WINDOW_END, HERO_WINDOW_START
 
@@ -165,7 +193,7 @@ def test_manifest_uses_the_adr_0007_hero_window(name: str) -> None:
     assert model.end_event_time.isoformat() == HERO_WINDOW_END
 
 
-@pytest.mark.parametrize("name", ALL_MANIFESTS)
+@pytest.mark.parametrize("name", REAL_MANIFESTS)
 def test_anchor_is_never_a_fault_target_except_adr_0010(name: str) -> None:
     """ADR-0008/ADR-0010: labels are never corrupted.
 
@@ -192,7 +220,7 @@ def test_anchor_is_never_a_fault_target_except_adr_0010(name: str) -> None:
         assert not anchor_faults, (name, [f["type"] for f in anchor_faults])
 
 
-@pytest.mark.parametrize("name", ALL_MANIFESTS)
+@pytest.mark.parametrize("name", REAL_MANIFESTS)
 def test_manifests_do_not_fault_unverified_stations(name: str) -> None:
     from src.config import STATION_DEVICE_IDS
 

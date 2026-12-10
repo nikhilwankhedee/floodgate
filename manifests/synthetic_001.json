@@ -1,0 +1,73 @@
+{
+  "manifest_id": "synthetic_001",
+  "seed": 5001,
+  "start_event_time": "2025-06-01T00:00:00+05:30",
+  "end_event_time": "2025-06-05T00:00:00+05:30",
+  "faults": [
+    {
+      "type": "drift_bias",
+      "nodes": [
+        "synth-primary"
+      ],
+      "severity": "full",
+      "params": {
+        "slope_per_hr": -0.15,
+        "start_offset": -1.5,
+        "window_hours": [
+          24,
+          29
+        ]
+      }
+    },
+    {
+      "type": "primary_dropout",
+      "nodes": [
+        "synth-primary"
+      ],
+      "severity": "full",
+      "params": {
+        "window_hours": [
+          30,
+          36
+        ]
+      }
+    },
+    {
+      "type": "correlated_gateway",
+      "nodes": [
+        "synth-upstream-01",
+        "synth-upstream-02"
+      ],
+      "severity": "full",
+      "params": {
+        "gateway_id": "gw-up-01",
+        "affected_nodes": [
+          "synth-upstream-01",
+          "synth-upstream-02"
+        ],
+        "window_hours": [
+          28,
+          38
+        ]
+      }
+    },
+    {
+      "type": "noise",
+      "nodes": [
+        "synth-redundant-01"
+      ],
+      "severity": "full",
+      "params": {
+        "sigma": 0.05,
+        "distribution": "gaussian",
+        "window_hours": [
+          28,
+          32
+        ]
+      }
+    }
+  ],
+  "rain_scenario": "heavy_cached",
+  "data_version": "synthetic-2025-06-01@2026-12-10",
+  "notes": "Non-degenerate synthetic fixture per ADR-0022 (Option 1 amendment). Primary drifts hours 24-29 (C1b test), primary nulls hours 30-36 (C1a test). Upstream gw-up-01 outage hours 28-38 brackets both windows. Redundant witnesses and upstream-03 clean during the primary-null window, so ESS is bounded between ESS_MIN-failure and ESS_MIN-success: Arm 2 must abstain on the null window (low ESS) and commit to NO_WARNING on clean hours (high ESS). The fixture is fully faulted at generation time; this manifest is declarative and the injector is not applied on top. truth_value in the fixture carries the clean base series (null on the primary dropout window) so labels are never corrupted by the drift."
+}
