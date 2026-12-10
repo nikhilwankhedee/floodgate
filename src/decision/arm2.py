@@ -20,6 +20,7 @@ from typing import Any, Mapping
 from src.contracts import AlertReason, AlertRecord, ForecastRecord, ReliabilityRecord
 from src.decision._alert import build_alert
 from src.decision.cost import threshold
+from src.decision.policy import CALIBRATION_SCALE, flood_probability
 from src.ess.constants import ESS_MIN
 from src.reliability.constants import DEFAULT_CONSTANTS, group_for
 
@@ -50,11 +51,24 @@ def decide(
     cost_matrix: Mapping[str, float],
     thresholds: Mapping[str, float],
     constants: Any | None = None,
+    *,
+    use_upper_bound_decision: bool = False,
+    calibration_scale: float = CALIBRATION_SCALE,
 ) -> AlertRecord:
     ess = _ess_value(ess_record)
     limit = float(thresholds[forecast_record.target_node])
     p_star = threshold(cost_matrix)
-    p_flood = 1.0 if forecast_record.y_hat >= limit else 0.0
+    if use_upper_bound_decision:
+        continuous = flood_probability(
+            forecast_record.upper_bound_U, limit, calibration_scale
+        )
+    else:
+        continuous = None
+    p_flood = (
+        continuous
+        if continuous is not None
+        else (1.0 if forecast_record.y_hat >= limit else 0.0)
+    )
 
     primary = [
         record

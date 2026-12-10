@@ -51,6 +51,8 @@ class RunArtifacts:
     manifest_id: str
     data_version: str
     seed: int
+    use_upper_bound_decision: bool = False
+    calibration_scale: float = 0.1
 
     def as_dict(self) -> dict[str, Any]:
         return {
@@ -68,6 +70,8 @@ class RunArtifacts:
             "manifest_id": self.manifest_id,
             "data_version": self.data_version,
             "seed": self.seed,
+            "use_upper_bound_decision": self.use_upper_bound_decision,
+            "calibration_scale": self.calibration_scale,
         }
 
 

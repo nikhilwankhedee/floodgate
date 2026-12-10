@@ -12,16 +12,30 @@ from typing import Mapping
 from src.contracts import AlertReason, AlertRecord, ForecastRecord
 from src.decision._alert import build_alert
 from src.decision.cost import threshold
+from src.decision.policy import CALIBRATION_SCALE, flood_probability
 
 
 def decide(
     forecast_record: ForecastRecord,
     cost_matrix: Mapping[str, float],
     thresholds: Mapping[str, float],
+    *,
+    use_upper_bound_decision: bool = False,
+    calibration_scale: float = CALIBRATION_SCALE,
 ) -> AlertRecord:
     p_star = threshold(cost_matrix)
     limit = float(thresholds[forecast_record.target_node])
-    p_flood = 1.0 if forecast_record.y_hat >= limit else 0.0
+    if use_upper_bound_decision:
+        continuous = flood_probability(
+            forecast_record.upper_bound_U, limit, calibration_scale
+        )
+    else:
+        continuous = None
+    p_flood = (
+        continuous
+        if continuous is not None
+        else (1.0 if forecast_record.y_hat >= limit else 0.0)
+    )
 
     if p_flood > p_star:
         return build_alert(

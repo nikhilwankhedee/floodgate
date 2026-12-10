@@ -47,7 +47,10 @@ RESULT_SCHEMA_VERSION = "floodgate.result.v1"
 
 # ADR-0018 Section 1: the primary C1 rule uses y_hat. The calibration-aware
 # variant (U_{t+h} >= threshold) is an S10 ablation and stays off here.
+# ADR-0023: when enabled, U is converted to a continuous flood probability with
+# the sigmoid in src/decision/policy.py; CALIBRATION_SCALE is its width in m.
 USE_UPPER_BOUND_DECISION = False
+CALIBRATION_SCALE = 0.1
 
 COST_MATRIX = {"c_FN": 100, "c_FP": 10, "c_A": 1}
 # ADR-0022: the synthetic fixture shares the 9.45 m warning band on every
@@ -176,7 +179,20 @@ def _run_model_arm(
     device_id: str | None,
     manifest: FaultManifest,
     apply_faults: bool = True,
+    use_upper_bound_decision: bool | None = None,
+    calibration_scale: float | None = None,
 ) -> RunArtifacts:
+    effective_upper_bound = (
+        USE_UPPER_BOUND_DECISION
+        if use_upper_bound_decision is None
+        else bool(use_upper_bound_decision)
+    )
+    effective_scale = (
+        CALIBRATION_SCALE
+        if calibration_scale is None
+        else float(calibration_scale)
+    )
+
     out = Path(output_dir)
     out.mkdir(parents=True, exist_ok=True)
 
@@ -284,7 +300,13 @@ def _run_model_arm(
         )
 
         if arm == 1:
-            alert = arm1.decide(forecast, COST_MATRIX, THRESHOLDS)
+            alert = arm1.decide(
+                forecast,
+                COST_MATRIX,
+                THRESHOLDS,
+                use_upper_bound_decision=effective_upper_bound,
+                calibration_scale=effective_scale,
+            )
         else:
             alert = arm2.decide(
                 forecast,
@@ -293,6 +315,8 @@ def _run_model_arm(
                 independence_map,
                 COST_MATRIX,
                 THRESHOLDS,
+                use_upper_bound_decision=effective_upper_bound,
+                calibration_scale=effective_scale,
             )
 
         stage_m = live_row["observed_stage"]
@@ -359,7 +383,8 @@ def _run_model_arm(
         "alert_count": len(rows),
         "hard_rule_triggers": hard_rule_triggers,
         "determinism_hash": determinism_hash,
-        "use_upper_bound_decision": USE_UPPER_BOUND_DECISION,
+        "use_upper_bound_decision": effective_upper_bound,
+        "calibration_scale": effective_scale,
         "cost_matrix": COST_MATRIX,
         "thresholds": {"stage_threshold_m": ANCHOR.stage_threshold_m},
         "cycles": str(cycles_path),
@@ -382,6 +407,8 @@ def _run_model_arm(
         manifest_id=manifest.manifest_id,
         data_version=manifest.data_version,
         seed=seed,
+        use_upper_bound_decision=effective_upper_bound,
+        calibration_scale=effective_scale,
     )
 
 
@@ -466,6 +493,8 @@ def run_arm(
     device_id: str | None = None,
     commit: str | None = None,
     apply_faults: bool = True,
+    use_upper_bound_decision: bool | None = None,
+    calibration_scale: float | None = None,
 ) -> ArmOutcome:
     """Run one arm end to end and attach its EACM cells and action stream."""
 
@@ -495,6 +524,8 @@ def run_arm(
             device_id=device_id,
             manifest=manifest,
             apply_faults=apply_faults,
+            use_upper_bound_decision=use_upper_bound_decision,
+            calibration_scale=calibration_scale,
         )
 
     truth = _truth_by_hour(data_path, artifacts.target_device)
