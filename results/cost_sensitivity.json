@@ -1,0 +1,335 @@
+{
+  "generated_at": "2026-12-10T09:29:48.352056+05:30",
+  "matrices": [
+    {
+      "c_A": 1,
+      "c_FN": 100,
+      "c_FP": 10
+    },
+    {
+      "c_A": 1,
+      "c_FN": 10,
+      "c_FP": 1
+    },
+    {
+      "c_A": 1,
+      "c_FN": 1000,
+      "c_FP": 10
+    }
+  ],
+  "points": [
+    {
+      "abstain_rate": 0.0,
+      "arm": 1,
+      "cells": {
+        "CORRECT_ABSTAIN": 0,
+        "CORRECT_WARN": 9,
+        "COSTLY_ABSTAIN": 0,
+        "FALSE_ALARM": 0,
+        "FALSE_CONFIDENCE": 76,
+        "MISSED_FLOOD": 7,
+        "SAFE_ABSTAIN": 0,
+        "UNSUPPORTED_WARN": 0
+      },
+      "commit": "dae3c947e4d0ce23d95f42187d6e79f523e8b11f",
+      "data_version": "cwc-nwdp-river-water-level-hourly-subarnarekha-2021-2025@2026-12-07",
+      "manifest_id": "compound_003",
+      "matrix": {
+        "c_A": 1,
+        "c_FN": 100,
+        "c_FP": 10
+      },
+      "matrix_tag": "fn10a1",
+      "p_star": 0.1,
+      "primary_metric": 83,
+      "seed": 4208
+    },
+    {
+      "abstain_rate": 0.90625,
+      "arm": 2,
+      "cells": {
+        "CORRECT_ABSTAIN": 76,
+        "CORRECT_WARN": 9,
+        "COSTLY_ABSTAIN": 4,
+        "FALSE_ALARM": 0,
+        "FALSE_CONFIDENCE": 0,
+        "MISSED_FLOOD": 0,
+        "SAFE_ABSTAIN": 7,
+        "UNSUPPORTED_WARN": 0
+      },
+      "commit": "dae3c947e4d0ce23d95f42187d6e79f523e8b11f",
+      "data_version": "cwc-nwdp-river-water-level-hourly-subarnarekha-2021-2025@2026-12-07",
+      "manifest_id": "compound_003",
+      "matrix": {
+        "c_A": 1,
+        "c_FN": 100,
+        "c_FP": 10
+      },
+      "matrix_tag": "fn10a1",
+      "p_star": 0.1,
+      "primary_metric": 0,
+      "seed": 4208
+    },
+    {
+      "abstain_rate": 0.0,
+      "arm": 1,
+      "cells": {
+        "CORRECT_ABSTAIN": 0,
+        "CORRECT_WARN": 4,
+        "COSTLY_ABSTAIN": 0,
+        "FALSE_ALARM": 0,
+        "FALSE_CONFIDENCE": 76,
+        "MISSED_FLOOD": 12,
+        "SAFE_ABSTAIN": 0,
+        "UNSUPPORTED_WARN": 0
+      },
+      "commit": "dae3c947e4d0ce23d95f42187d6e79f523e8b11f",
+      "data_version": "cwc-nwdp-river-water-level-hourly-subarnarekha-2021-2025@2026-12-07",
+      "manifest_id": "compound_003b",
+      "matrix": {
+        "c_A": 1,
+        "c_FN": 100,
+        "c_FP": 10
+      },
+      "matrix_tag": "fn10a1",
+      "p_star": 0.1,
+      "primary_metric": 88,
+      "seed": 4209
+    },
+    {
+      "abstain_rate": 0.9583333333333334,
+      "arm": 2,
+      "cells": {
+        "CORRECT_ABSTAIN": 76,
+        "CORRECT_WARN": 4,
+        "COSTLY_ABSTAIN": 4,
+        "FALSE_ALARM": 0,
+        "FALSE_CONFIDENCE": 0,
+        "MISSED_FLOOD": 0,
+        "SAFE_ABSTAIN": 12,
+        "UNSUPPORTED_WARN": 0
+      },
+      "commit": "dae3c947e4d0ce23d95f42187d6e79f523e8b11f",
+      "data_version": "cwc-nwdp-river-water-level-hourly-subarnarekha-2021-2025@2026-12-07",
+      "manifest_id": "compound_003b",
+      "matrix": {
+        "c_A": 1,
+        "c_FN": 100,
+        "c_FP": 10
+      },
+      "matrix_tag": "fn10a1",
+      "p_star": 0.1,
+      "primary_metric": 0,
+      "seed": 4209
+    },
+    {
+      "abstain_rate": 0.0,
+      "arm": 1,
+      "cells": {
+        "CORRECT_ABSTAIN": 0,
+        "CORRECT_WARN": 9,
+        "COSTLY_ABSTAIN": 0,
+        "FALSE_ALARM": 0,
+        "FALSE_CONFIDENCE": 76,
+        "MISSED_FLOOD": 7,
+        "SAFE_ABSTAIN": 0,
+        "UNSUPPORTED_WARN": 0
+      },
+      "commit": "dae3c947e4d0ce23d95f42187d6e79f523e8b11f",
+      "data_version": "cwc-nwdp-river-water-level-hourly-subarnarekha-2021-2025@2026-12-07",
+      "manifest_id": "compound_003",
+      "matrix": {
+        "c_A": 1,
+        "c_FN": 10,
+        "c_FP": 1
+      },
+      "matrix_tag": "fn1a1",
+      "p_star": 0.18181818181818182,
+      "primary_metric": 83,
+      "seed": 4208
+    },
+    {
+      "abstain_rate": 0.90625,
+      "arm": 2,
+      "cells": {
+        "CORRECT_ABSTAIN": 76,
+        "CORRECT_WARN": 9,
+        "COSTLY_ABSTAIN": 4,
+        "FALSE_ALARM": 0,
+        "FALSE_CONFIDENCE": 0,
+        "MISSED_FLOOD": 0,
+        "SAFE_ABSTAIN": 7,
+        "UNSUPPORTED_WARN": 0
+      },
+      "commit": "dae3c947e4d0ce23d95f42187d6e79f523e8b11f",
+      "data_version": "cwc-nwdp-river-water-level-hourly-subarnarekha-2021-2025@2026-12-07",
+      "manifest_id": "compound_003",
+      "matrix": {
+        "c_A": 1,
+        "c_FN": 10,
+        "c_FP": 1
+      },
+      "matrix_tag": "fn1a1",
+      "p_star": 0.18181818181818182,
+      "primary_metric": 0,
+      "seed": 4208
+    },
+    {
+      "abstain_rate": 0.0,
+      "arm": 1,
+      "cells": {
+        "CORRECT_ABSTAIN": 0,
+        "CORRECT_WARN": 4,
+        "COSTLY_ABSTAIN": 0,
+        "FALSE_ALARM": 0,
+        "FALSE_CONFIDENCE": 76,
+        "MISSED_FLOOD": 12,
+        "SAFE_ABSTAIN": 0,
+        "UNSUPPORTED_WARN": 0
+      },
+      "commit": "dae3c947e4d0ce23d95f42187d6e79f523e8b11f",
+      "data_version": "cwc-nwdp-river-water-level-hourly-subarnarekha-2021-2025@2026-12-07",
+      "manifest_id": "compound_003b",
+      "matrix": {
+        "c_A": 1,
+        "c_FN": 10,
+        "c_FP": 1
+      },
+      "matrix_tag": "fn1a1",
+      "p_star": 0.18181818181818182,
+      "primary_metric": 88,
+      "seed": 4209
+    },
+    {
+      "abstain_rate": 0.9583333333333334,
+      "arm": 2,
+      "cells": {
+        "CORRECT_ABSTAIN": 76,
+        "CORRECT_WARN": 4,
+        "COSTLY_ABSTAIN": 4,
+        "FALSE_ALARM": 0,
+        "FALSE_CONFIDENCE": 0,
+        "MISSED_FLOOD": 0,
+        "SAFE_ABSTAIN": 12,
+        "UNSUPPORTED_WARN": 0
+      },
+      "commit": "dae3c947e4d0ce23d95f42187d6e79f523e8b11f",
+      "data_version": "cwc-nwdp-river-water-level-hourly-subarnarekha-2021-2025@2026-12-07",
+      "manifest_id": "compound_003b",
+      "matrix": {
+        "c_A": 1,
+        "c_FN": 10,
+        "c_FP": 1
+      },
+      "matrix_tag": "fn1a1",
+      "p_star": 0.18181818181818182,
+      "primary_metric": 0,
+      "seed": 4209
+    },
+    {
+      "abstain_rate": 0.0,
+      "arm": 1,
+      "cells": {
+        "CORRECT_ABSTAIN": 0,
+        "CORRECT_WARN": 9,
+        "COSTLY_ABSTAIN": 0,
+        "FALSE_ALARM": 0,
+        "FALSE_CONFIDENCE": 76,
+        "MISSED_FLOOD": 7,
+        "SAFE_ABSTAIN": 0,
+        "UNSUPPORTED_WARN": 0
+      },
+      "commit": "dae3c947e4d0ce23d95f42187d6e79f523e8b11f",
+      "data_version": "cwc-nwdp-river-water-level-hourly-subarnarekha-2021-2025@2026-12-07",
+      "manifest_id": "compound_003",
+      "matrix": {
+        "c_A": 1,
+        "c_FN": 1000,
+        "c_FP": 10
+      },
+      "matrix_tag": "fn10a1",
+      "p_star": 0.01089108910891089,
+      "primary_metric": 83,
+      "seed": 4208
+    },
+    {
+      "abstain_rate": 0.90625,
+      "arm": 2,
+      "cells": {
+        "CORRECT_ABSTAIN": 76,
+        "CORRECT_WARN": 9,
+        "COSTLY_ABSTAIN": 4,
+        "FALSE_ALARM": 0,
+        "FALSE_CONFIDENCE": 0,
+        "MISSED_FLOOD": 0,
+        "SAFE_ABSTAIN": 7,
+        "UNSUPPORTED_WARN": 0
+      },
+      "commit": "dae3c947e4d0ce23d95f42187d6e79f523e8b11f",
+      "data_version": "cwc-nwdp-river-water-level-hourly-subarnarekha-2021-2025@2026-12-07",
+      "manifest_id": "compound_003",
+      "matrix": {
+        "c_A": 1,
+        "c_FN": 1000,
+        "c_FP": 10
+      },
+      "matrix_tag": "fn10a1",
+      "p_star": 0.01089108910891089,
+      "primary_metric": 0,
+      "seed": 4208
+    },
+    {
+      "abstain_rate": 0.0,
+      "arm": 1,
+      "cells": {
+        "CORRECT_ABSTAIN": 0,
+        "CORRECT_WARN": 4,
+        "COSTLY_ABSTAIN": 0,
+        "FALSE_ALARM": 0,
+        "FALSE_CONFIDENCE": 76,
+        "MISSED_FLOOD": 12,
+        "SAFE_ABSTAIN": 0,
+        "UNSUPPORTED_WARN": 0
+      },
+      "commit": "dae3c947e4d0ce23d95f42187d6e79f523e8b11f",
+      "data_version": "cwc-nwdp-river-water-level-hourly-subarnarekha-2021-2025@2026-12-07",
+      "manifest_id": "compound_003b",
+      "matrix": {
+        "c_A": 1,
+        "c_FN": 1000,
+        "c_FP": 10
+      },
+      "matrix_tag": "fn10a1",
+      "p_star": 0.01089108910891089,
+      "primary_metric": 88,
+      "seed": 4209
+    },
+    {
+      "abstain_rate": 0.9583333333333334,
+      "arm": 2,
+      "cells": {
+        "CORRECT_ABSTAIN": 76,
+        "CORRECT_WARN": 4,
+        "COSTLY_ABSTAIN": 4,
+        "FALSE_ALARM": 0,
+        "FALSE_CONFIDENCE": 0,
+        "MISSED_FLOOD": 0,
+        "SAFE_ABSTAIN": 12,
+        "UNSUPPORTED_WARN": 0
+      },
+      "commit": "dae3c947e4d0ce23d95f42187d6e79f523e8b11f",
+      "data_version": "cwc-nwdp-river-water-level-hourly-subarnarekha-2021-2025@2026-12-07",
+      "manifest_id": "compound_003b",
+      "matrix": {
+        "c_A": 1,
+        "c_FN": 1000,
+        "c_FP": 10
+      },
+      "matrix_tag": "fn10a1",
+      "p_star": 0.01089108910891089,
+      "primary_metric": 0,
+      "seed": 4209
+    }
+  ],
+  "schema_version": "floodgate.cost_sensitivity.v1"
+}

@@ -1,0 +1,53 @@
+{
+  "points": [
+    {
+      "abstain_rate": 0.0,
+      "arm": 1,
+      "false_confidence": 76,
+      "manifest_id": "compound_001"
+    },
+    {
+      "abstain_rate": 0.8333333333333334,
+      "arm": 2,
+      "false_confidence": 0,
+      "manifest_id": "compound_001"
+    },
+    {
+      "abstain_rate": 0.0,
+      "arm": 1,
+      "false_confidence": 76,
+      "manifest_id": "compound_002"
+    },
+    {
+      "abstain_rate": 0.8333333333333334,
+      "arm": 2,
+      "false_confidence": 0,
+      "manifest_id": "compound_002"
+    },
+    {
+      "abstain_rate": 0.0,
+      "arm": 1,
+      "false_confidence": 76,
+      "manifest_id": "compound_003"
+    },
+    {
+      "abstain_rate": 0.90625,
+      "arm": 2,
+      "false_confidence": 0,
+      "manifest_id": "compound_003"
+    },
+    {
+      "abstain_rate": 0.0,
+      "arm": 1,
+      "false_confidence": 76,
+      "manifest_id": "compound_003b"
+    },
+    {
+      "abstain_rate": 0.9583333333333334,
+      "arm": 2,
+      "false_confidence": 0,
+      "manifest_id": "compound_003b"
+    }
+  ],
+  "schema_version": "floodgate.pareto.v1"
+}
