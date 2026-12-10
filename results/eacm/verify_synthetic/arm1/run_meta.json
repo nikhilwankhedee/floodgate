@@ -1,0 +1,26 @@
+{
+  "alert_count": 96,
+  "arm": 1,
+  "commit": "d59143d1237d988cdbcf7a1a4aa32610503bb8a5",
+  "cost_matrix": {
+    "c_A": 1,
+    "c_FN": 100,
+    "c_FP": 10
+  },
+  "cycles": "C:\\Users\\nr017\\nikhil-wankhede\\floodgate\\results\\eacm\\verify_synthetic\\arm1\\cycles.ndjson",
+  "data_version": "synthetic-2025-06-01@2026-12-10",
+  "determinism_hash": "ecfe494ec139e2542a4b4735242c7de4fea35b73d0d02fdf29099853656a107a",
+  "generated_at": "2026-12-10T10:01:00.138848+05:30",
+  "hard_rule_triggers": 10,
+  "manifest_id": "synthetic_001",
+  "manifest_seed": 5001,
+  "rain_scenario": "heavy_cached",
+  "row_count": 96,
+  "schema_version": "floodgate.run.v1",
+  "seed": 5001,
+  "target_device": "synth-primary",
+  "thresholds": {
+    "stage_threshold_m": 9.45
+  },
+  "use_upper_bound_decision": false
+}

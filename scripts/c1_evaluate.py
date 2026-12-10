@@ -27,6 +27,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 RESULTS = ROOT / "results"
 MANIFESTS = ("compound_001", "compound_002", "compound_003", "compound_003b")
+SYNTHETIC_MANIFESTS = ("synthetic_001",)
 ARMS = (0, 1, 2)
 CELL_ORDER = (
     "FALSE_CONFIDENCE",
@@ -56,9 +57,9 @@ def _newest_result(arm: int, manifest_id: str) -> Path:
     return max(candidates, key=lambda path: (path.stat().st_mtime_ns, path.name))
 
 
-def _load_rows() -> list[dict[str, Any]]:
+def _load_rows(manifests: tuple[str, ...] = MANIFESTS) -> list[dict[str, Any]]:
     rows: list[dict[str, Any]] = []
-    for manifest_id in MANIFESTS:
+    for manifest_id in manifests:
         for arm in ARMS:
             path = _newest_result(arm, manifest_id)
             payload = json.loads(path.read_text(encoding="utf-8"))
@@ -83,10 +84,12 @@ def _load_rows() -> list[dict[str, Any]]:
     return rows
 
 
-def _verdicts(rows: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+def _verdicts(
+    rows: list[dict[str, Any]], manifests: tuple[str, ...] = MANIFESTS
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     by_key = {(row["manifest_id"], row["arm"]): row for row in rows}
     verdicts: list[dict[str, Any]] = []
-    for manifest_id in MANIFESTS:
+    for manifest_id in manifests:
         arm1 = by_key[(manifest_id, 1)]
         arm2 = by_key[(manifest_id, 2)]
         delta_correct_warn = 0.10 * arm1["total"]
@@ -173,16 +176,19 @@ def _verdict_markdown(
             )
         )
     lines.append("")
+    total = len(verdicts)
     lines.append(
-        "Aggregate C1a: {status} ({wins}/4 manifests, regressions: {regressions})".format(
+        "Aggregate C1a: {status} ({wins}/{total} manifests, regressions: {regressions})".format(
             status="PASS" if aggregate["c1a_overall_pass"] else "FAIL",
             wins=aggregate["c1a_wins"],
+            total=total,
             regressions=", ".join(aggregate["c1a_regressions"]) or "none",
         )
     )
     lines.append(
-        "Aggregate C1b: {status} (Arm 2 MISSED_FLOOD <= Arm 1 on all four manifests)".format(
-            status="PASS" if aggregate["c1b_overall_pass"] else "FAIL"
+        "Aggregate C1b: {status} (Arm 2 MISSED_FLOOD <= Arm 1 on all {total} manifests)".format(
+            status="PASS" if aggregate["c1b_overall_pass"] else "FAIL",
+            total=total,
         )
     )
     lines.append(
@@ -303,6 +309,174 @@ def _cost_markdown(points: list[dict[str, Any]]) -> str:
     return "\n".join(lines)
 
 
+def _synthetic_gate(
+    rows: list[dict[str, Any]], verdicts: list[dict[str, Any]]
+) -> dict[str, Any]:
+    """A.4 non-degeneracy gate on the ADR-0022 synthetic fixture."""
+
+    ess_path = RESULTS / "synthetic_ess.json"
+    ess = json.loads(ess_path.read_text(encoding="utf-8"))
+    by_arm = {row["arm"]: row for row in rows}
+    arm2 = by_arm[2]
+    arm2_payload = json.loads(
+        (ROOT / arm2["result_path"]).read_text(encoding="utf-8")
+    )
+    start = datetime.fromisoformat("2025-06-01T00:00:00+05:30")
+
+    def _hour(row: dict[str, Any]) -> int:
+        return int(
+            (datetime.fromisoformat(str(row["hour"])) - start).total_seconds() // 3600
+        )
+
+    abstain_window = sum(
+        1
+        for row in arm2_payload["actions"]
+        if 24 <= _hour(row) <= 36 and str(row["action"]) == "ABSTAIN"
+    )
+    verdict = verdicts[0]
+    gate = {
+        "ng1_median_ess_gt_0_5": {
+            "pass": float(ess["ess_median"]) > 0.5,
+            "observed": float(ess["ess_median"]),
+        },
+        "ng2_arm2_abstain_rate_lt_0_5": {
+            "pass": float(arm2["abstain_rate"]) < 0.5,
+            "observed": float(arm2["abstain_rate"]),
+        },
+        "ng3_arm2_correct_warn_ge_1": {
+            "pass": int(arm2["CORRECT_WARN"]) >= 1,
+            "observed": int(arm2["CORRECT_WARN"]),
+        },
+        "ng4_arm2_correct_silence_ge_1": {
+            "pass": int(arm2_payload["cells"].get("CORRECT_SILENCE", 0)) >= 1,
+            "observed": int(arm2_payload["cells"].get("CORRECT_SILENCE", 0)),
+        },
+        "ng5_arm2_abstain_h24_36_ge_1": {
+            "pass": abstain_window >= 1,
+            "observed": abstain_window,
+        },
+        "c1a_arm2_fc_lt_arm1_fc": {
+            "pass": bool(verdict["c1a_pass"]),
+            "observed": int(verdict["c1a_delta"]),
+        },
+        "c1b_arm2_mf_le_arm1_mf": {
+            "pass": bool(verdict["c1b_pass"]),
+            "observed": int(verdict["c1b_delta"]),
+        },
+    }
+    return {
+        "gate": gate,
+        "all_pass": all(item["pass"] for item in gate.values()),
+        "ess": {
+            "min": float(ess["ess_min"]),
+            "median": float(ess["ess_median"]),
+            "max": float(ess["ess_max"]),
+            "n_distinct": int(ess["n_distinct"]),
+            "n_below_0_5": int(ess["n_below_ess_min"]),
+        },
+        "commit": str(arm2["commit"]),
+        "seed": int(arm2["seed"]),
+        "manifest_id": str(arm2["manifest_id"]),
+        "data_version": str(arm2["data_version"]),
+    }
+
+
+def _synthetic_markdown(
+    rows: list[dict[str, Any]],
+    verdicts: list[dict[str, Any]],
+    gate: dict[str, Any],
+) -> str:
+    lines = [
+        "# S10 synthetic C1 evaluation (ADR-0022)",
+        "",
+        f"Provenance: commit `{gate['commit']}`, seed {gate['seed']}, "
+        f"manifest `{gate['manifest_id']}`, data_version `{gate['data_version']}`.",
+        "",
+        "## EACM table",
+        "",
+        _markdown_table(rows),
+        "",
+        "## C1 verdicts",
+        "",
+        _verdict_markdown(verdicts, {
+            "c1a_overall_pass": verdicts[0]["c1a_pass"],
+            "c1a_wins": 1 if verdicts[0]["c1a_pass"] else 0,
+            "c1a_regressions": [] if verdicts[0]["c1a_delta"] <= 0 else ["synthetic_001"],
+            "c1b_overall_pass": verdicts[0]["c1b_pass"],
+            "correct_warn_all_non_inferior": verdicts[0]["correct_warn_non_inferior"],
+            "false_alarm_all_non_inferior": verdicts[0]["false_alarm_non_inferior"],
+        }),
+        "",
+        "## A.4 non-degeneracy gate",
+        "",
+        "| gate | observed | verdict |",
+        "| --- | ---: | --- |",
+    ]
+    for name, item in gate["gate"].items():
+        lines.append(f"| {name} | {item['observed']} | "
+                     f"{'PASS' if item['pass'] else 'FAIL'} |")
+    ess = gate["ess"]
+    lines += [
+        "",
+        f"ESS min/median/max = {ess['min']:.6f} / {ess['median']:.6f} / "
+        f"{ess['max']:.6f}; n_distinct = {ess['n_distinct']}; "
+        f"n<0.5 = {ess['n_below_0_5']}.",
+        "",
+        f"A.4 RESULT: {'PASS' if gate['all_pass'] else 'FAIL'}",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def _run_synthetic() -> int:
+    rows = _load_rows(SYNTHETIC_MANIFESTS)
+    verdicts, _aggregate = _verdicts(rows, SYNTHETIC_MANIFESTS)
+    gate = _synthetic_gate(rows, verdicts)
+    table_md = _markdown_table(rows)
+    verdict_md = _verdict_markdown(verdicts, {
+        "c1a_overall_pass": verdicts[0]["c1a_pass"],
+        "c1a_wins": 1 if verdicts[0]["c1a_pass"] else 0,
+        "c1a_regressions": [] if verdicts[0]["c1a_delta"] <= 0 else ["synthetic_001"],
+        "c1b_overall_pass": verdicts[0]["c1b_pass"],
+        "correct_warn_all_non_inferior": verdicts[0]["correct_warn_non_inferior"],
+        "false_alarm_all_non_inferior": verdicts[0]["false_alarm_non_inferior"],
+    })
+
+    RESULTS.mkdir(parents=True, exist_ok=True)
+    payload = {
+        "schema_version": "floodgate.synthetic_c1.v1",
+        "generated_at": datetime.now().astimezone().isoformat(),
+        "manifests": list(SYNTHETIC_MANIFESTS),
+        "arms": list(ARMS),
+        "rows": rows,
+        "verdicts": verdicts,
+        "gate": gate,
+    }
+    (RESULTS / "synthetic_c1_table.json").write_text(
+        json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
+    (RESULTS / "synthetic_c1_table.md").write_text(
+        _synthetic_markdown(rows, verdicts, gate), encoding="utf-8"
+    )
+
+    print("## Synthetic EACM table")
+    print(table_md)
+    print()
+    print("## Synthetic C1 verdicts")
+    print(verdict_md)
+    print()
+    print("## A.4 non-degeneracy gate")
+    for name, item in gate["gate"].items():
+        print(f"{name}: observed={item['observed']} "
+              f"{'PASS' if item['pass'] else 'FAIL'}")
+    ess = gate["ess"]
+    print(f"ESS min/median/max = {ess['min']:.6f} / {ess['median']:.6f} / "
+          f"{ess['max']:.6f}; n_distinct={ess['n_distinct']}; "
+          f"n<0.5={ess['n_below_0_5']}")
+    print(f"A.4 RESULT: {'PASS' if gate['all_pass'] else 'FAIL'}")
+    return 0 if gate["all_pass"] else 1
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Build the S9 C1 evaluation tables.")
     parser.add_argument(
@@ -310,7 +484,15 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="re-run Arm 1/2 on compound_003 and compound_003b under three matrices",
     )
+    parser.add_argument(
+        "--synthetic",
+        action="store_true",
+        help="evaluate only synthetic_001 and the A.4 non-degeneracy gate",
+    )
     args = parser.parse_args(argv)
+
+    if args.synthetic:
+        return _run_synthetic()
 
     rows = _load_rows()
     verdicts, aggregate = _verdicts(rows)

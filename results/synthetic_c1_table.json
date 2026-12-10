@@ -1,0 +1,134 @@
+{
+  "arms": [
+    0,
+    1,
+    2
+  ],
+  "gate": {
+    "all_pass": true,
+    "commit": "d59143d1237d988cdbcf7a1a4aa32610503bb8a5",
+    "data_version": "synthetic-2025-06-01@2026-12-10",
+    "ess": {
+      "max": 0.9983347214509387,
+      "median": 0.6655564809672925,
+      "min": 0.0,
+      "n_below_0_5": 13,
+      "n_distinct": 5
+    },
+    "gate": {
+      "c1a_arm2_fc_lt_arm1_fc": {
+        "observed": -7,
+        "pass": true
+      },
+      "c1b_arm2_mf_le_arm1_mf": {
+        "observed": -6,
+        "pass": true
+      },
+      "ng1_median_ess_gt_0_5": {
+        "observed": 0.6655564809672925,
+        "pass": true
+      },
+      "ng2_arm2_abstain_rate_lt_0_5": {
+        "observed": 0.13541666666666666,
+        "pass": true
+      },
+      "ng3_arm2_correct_warn_ge_1": {
+        "observed": 10,
+        "pass": true
+      },
+      "ng4_arm2_correct_silence_ge_1": {
+        "observed": 73,
+        "pass": true
+      },
+      "ng5_arm2_abstain_h24_36_ge_1": {
+        "observed": 13,
+        "pass": true
+      }
+    },
+    "manifest_id": "synthetic_001",
+    "seed": 5001
+  },
+  "generated_at": "2026-12-10T10:00:59.068466+05:30",
+  "manifests": [
+    "synthetic_001"
+  ],
+  "rows": [
+    {
+      "CORRECT_ABSTAIN": 0,
+      "CORRECT_WARN": 10,
+      "COSTLY_ABSTAIN": 0,
+      "FALSE_ALARM": 0,
+      "FALSE_CONFIDENCE": 7,
+      "MISSED_FLOOD": 6,
+      "SAFE_ABSTAIN": 0,
+      "UNSUPPORTED_WARN": 0,
+      "abstain_rate": 0.0,
+      "arm": 0,
+      "commit": "d59143d1237d988cdbcf7a1a4aa32610503bb8a5",
+      "data_version": "synthetic-2025-06-01@2026-12-10",
+      "manifest_id": "synthetic_001",
+      "primary_metric": 13,
+      "result_path": "results\\eacm\\arm0_synthetic_001_798f1ba5.json",
+      "seed": 5001,
+      "total": 96
+    },
+    {
+      "CORRECT_ABSTAIN": 0,
+      "CORRECT_WARN": 10,
+      "COSTLY_ABSTAIN": 0,
+      "FALSE_ALARM": 0,
+      "FALSE_CONFIDENCE": 7,
+      "MISSED_FLOOD": 6,
+      "SAFE_ABSTAIN": 0,
+      "UNSUPPORTED_WARN": 0,
+      "abstain_rate": 0.0,
+      "arm": 1,
+      "commit": "d59143d1237d988cdbcf7a1a4aa32610503bb8a5",
+      "data_version": "synthetic-2025-06-01@2026-12-10",
+      "manifest_id": "synthetic_001",
+      "primary_metric": 13,
+      "result_path": "results\\eacm\\arm1_synthetic_001_798f1ba5.json",
+      "seed": 5001,
+      "total": 96
+    },
+    {
+      "CORRECT_ABSTAIN": 7,
+      "CORRECT_WARN": 10,
+      "COSTLY_ABSTAIN": 0,
+      "FALSE_ALARM": 0,
+      "FALSE_CONFIDENCE": 0,
+      "MISSED_FLOOD": 0,
+      "SAFE_ABSTAIN": 6,
+      "UNSUPPORTED_WARN": 0,
+      "abstain_rate": 0.13541666666666666,
+      "arm": 2,
+      "commit": "d59143d1237d988cdbcf7a1a4aa32610503bb8a5",
+      "data_version": "synthetic-2025-06-01@2026-12-10",
+      "manifest_id": "synthetic_001",
+      "primary_metric": 0,
+      "result_path": "results\\eacm\\arm2_synthetic_001_798f1ba5.json",
+      "seed": 5001,
+      "total": 96
+    }
+  ],
+  "schema_version": "floodgate.synthetic_c1.v1",
+  "verdicts": [
+    {
+      "c1a_delta": -7,
+      "c1a_pass": true,
+      "c1b_delta": -6,
+      "c1b_pass": true,
+      "correct_warn_arm1": 10,
+      "correct_warn_arm2": 10,
+      "correct_warn_delta_allowed": 9.600000000000001,
+      "correct_warn_non_inferior": true,
+      "false_alarm_arm1": 0,
+      "false_alarm_arm2": 0,
+      "false_alarm_non_inferior": true,
+      "manifest_id": "synthetic_001",
+      "primary_arm1": 13,
+      "primary_arm2": 0,
+      "primary_improvement": 13
+    }
+  ]
+}

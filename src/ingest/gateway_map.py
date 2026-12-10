@@ -26,6 +26,15 @@ GATEWAY_BY_DEVICE: dict[str, str] = {
     "cwc-subarnarekha-jamshedpur": "gw-suvernarekha-mid-01",
     "cwc-subarnarekha-adityapur": "gw-subernarekha-upstream-02",
     "cwc-subarnarekha-saraikela": "gw-subernarekha-upstream-02",
+    # ADR-0022 synthetic fixture.  upstream-01/02 share gw-up-01 so the
+    # correlated outage is a genuine common-mode event; every other station has
+    # its own gateway so it cannot join that outage by accident.
+    "synth-primary": "gw-up-03",
+    "synth-redundant-01": "gw-down-01",
+    "synth-redundant-02": "gw-down-02",
+    "synth-upstream-01": "gw-up-01",
+    "synth-upstream-02": "gw-up-01",
+    "synth-upstream-03": "gw-up-02",
 }
 
 

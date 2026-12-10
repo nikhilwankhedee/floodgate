@@ -21,6 +21,14 @@ from src.reliability.constants import DEFAULT_CONSTANTS
 STATION_THRESHOLDS: dict[str, float] = {
     "cwc-subarnarekha-rajghat": 9.45,
     "cwc-subarnarekha-jamsholaghat": 48.32,
+    # ADR-0022: the synthetic fixture is a single-band catchment; every station
+    # shares the 9.45 m threshold so normalized rates are directly comparable.
+    "synth-primary": 9.45,
+    "synth-redundant-01": 9.45,
+    "synth-redundant-02": 9.45,
+    "synth-upstream-01": 9.45,
+    "synth-upstream-02": 9.45,
+    "synth-upstream-03": 9.45,
 }
 DEFAULT_THRESHOLD = 9.45
 

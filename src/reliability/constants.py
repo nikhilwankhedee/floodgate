@@ -22,6 +22,14 @@ GROUP_BY_DEVICE: dict[str, str] = {
     "cwc-subarnarekha-adityapur": UPSTREAM,
     "cwc-subarnarekha-saraikela": UPSTREAM,
     "cwc-subarnarekha-chandil-dam": UPSTREAM,
+    # ADR-0022: synthetic non-degenerate fixture roles.  Kept separate from the
+    # real ADR-0008 stations so the real evidence set is unchanged.
+    "synth-primary": PRIMARY,
+    "synth-redundant-01": REDUNDANT,
+    "synth-redundant-02": REDUNDANT,
+    "synth-upstream-01": UPSTREAM,
+    "synth-upstream-02": UPSTREAM,
+    "synth-upstream-03": UPSTREAM,
 }
 
 

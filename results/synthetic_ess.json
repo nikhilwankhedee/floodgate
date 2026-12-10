@@ -1,0 +1,3005 @@
+{
+  "commit": "d59143d1237d988cdbcf7a1a4aa32610503bb8a5",
+  "data_version": "synthetic-2025-06-01@2026-12-10",
+  "ess_max": 0.9983347214509387,
+  "ess_median": 0.6655564809672925,
+  "ess_min": 0.0,
+  "fixture": "tests\\fixtures\\synthetic_dense.jsonl",
+  "hours": 96,
+  "manifest_id": "synthetic_001",
+  "n_below_ess_min": 13,
+  "n_distinct": 5,
+  "n_zero": 6,
+  "schema_version": "floodgate.synthetic_ess.v1",
+  "seed": 5001,
+  "snapshots": [
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CLEAR"
+      },
+      "consistency": 1.0,
+      "ess": 0.9983347214509387,
+      "hour": "2025-06-01T00:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": true
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 1.0
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CLEAR"
+      },
+      "consistency": 1.0,
+      "ess": 0.9983347214509387,
+      "hour": "2025-06-01T01:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": true
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 1.0
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CLEAR"
+      },
+      "consistency": 1.0,
+      "ess": 0.9983347214509387,
+      "hour": "2025-06-01T02:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": true
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 1.0
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CLEAR"
+      },
+      "consistency": 1.0,
+      "ess": 0.9983347214509387,
+      "hour": "2025-06-01T03:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": true
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 1.0
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CLEAR"
+      },
+      "consistency": 1.0,
+      "ess": 0.9983347214509387,
+      "hour": "2025-06-01T04:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": true
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 1.0
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CLEAR"
+      },
+      "consistency": 1.0,
+      "ess": 0.9983347214509387,
+      "hour": "2025-06-01T05:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": true
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 1.0
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CLEAR"
+      },
+      "consistency": 1.0,
+      "ess": 0.9983347214509387,
+      "hour": "2025-06-01T06:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": true
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 1.0
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CLEAR"
+      },
+      "consistency": 1.0,
+      "ess": 0.9983347214509387,
+      "hour": "2025-06-01T07:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": true
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 1.0
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CLEAR"
+      },
+      "consistency": 1.0,
+      "ess": 0.9983347214509387,
+      "hour": "2025-06-01T08:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": true
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 1.0
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CLEAR"
+      },
+      "consistency": 1.0,
+      "ess": 0.9983347214509387,
+      "hour": "2025-06-01T09:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": true
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 1.0
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CLEAR"
+      },
+      "consistency": 1.0,
+      "ess": 0.9983347214509387,
+      "hour": "2025-06-01T10:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": true
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 1.0
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CLEAR"
+      },
+      "consistency": 1.0,
+      "ess": 0.9983347214509387,
+      "hour": "2025-06-01T11:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": true
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 1.0
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CLEAR"
+      },
+      "consistency": 1.0,
+      "ess": 0.9983347214509387,
+      "hour": "2025-06-01T12:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": true
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 1.0
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CLEAR"
+      },
+      "consistency": 1.0,
+      "ess": 0.9983347214509387,
+      "hour": "2025-06-01T13:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": true
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 1.0
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CLEAR"
+      },
+      "consistency": 1.0,
+      "ess": 0.9983347214509387,
+      "hour": "2025-06-01T14:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": true
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 1.0
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CLEAR"
+      },
+      "consistency": 1.0,
+      "ess": 0.9983347214509387,
+      "hour": "2025-06-01T15:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": true
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 1.0
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CLEAR"
+      },
+      "consistency": 1.0,
+      "ess": 0.9983347214509387,
+      "hour": "2025-06-01T16:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": true
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 1.0
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CLEAR"
+      },
+      "consistency": 1.0,
+      "ess": 0.9983347214509387,
+      "hour": "2025-06-01T17:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": true
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 1.0
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CLEAR"
+      },
+      "consistency": 1.0,
+      "ess": 0.9983347214509387,
+      "hour": "2025-06-01T18:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": true
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 1.0
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CLEAR"
+      },
+      "consistency": 1.0,
+      "ess": 0.9983347214509387,
+      "hour": "2025-06-01T19:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": true
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 1.0
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CLEAR"
+      },
+      "consistency": 1.0,
+      "ess": 0.9983347214509387,
+      "hour": "2025-06-01T20:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": true
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 1.0
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CLEAR"
+      },
+      "consistency": 1.0,
+      "ess": 0.9983347214509387,
+      "hour": "2025-06-01T21:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": true
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 1.0
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CLEAR"
+      },
+      "consistency": 1.0,
+      "ess": 0.9983347214509387,
+      "hour": "2025-06-01T22:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": true
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 1.0
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CLEAR"
+      },
+      "consistency": 1.0,
+      "ess": 0.9983347214509387,
+      "hour": "2025-06-01T23:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": true
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 1.0
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CLEAR"
+      },
+      "consistency": 0.0,
+      "ess": 0.0,
+      "hour": "2025-06-02T00:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": true
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 0.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 1.0
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CLEAR"
+      },
+      "consistency": 0.0,
+      "ess": 0.0,
+      "hour": "2025-06-02T01:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": true
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 0.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 1.0
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CLEAR"
+      },
+      "consistency": 0.0,
+      "ess": 0.0,
+      "hour": "2025-06-02T02:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": true
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 0.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 1.0
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CLEAR"
+      },
+      "consistency": 0.0,
+      "ess": 0.0,
+      "hour": "2025-06-02T03:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": true
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 0.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 1.0
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "SUSPECT"
+      },
+      "consistency": 0.0,
+      "ess": 0.0,
+      "hour": "2025-06-02T04:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": false
+      },
+      "missing": [
+        "synth-upstream-01",
+        "synth-upstream-02"
+      ],
+      "terms": {
+        "consistency": 0.0,
+        "coverage": 0.7924428040422946,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 0.6666666666666666
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CONFIRMED"
+      },
+      "consistency": 0.0,
+      "ess": 0.0,
+      "hour": "2025-06-02T05:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": false
+      },
+      "missing": [
+        "synth-upstream-01",
+        "synth-upstream-02"
+      ],
+      "terms": {
+        "consistency": 0.0,
+        "coverage": 0.7924428040422946,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 0.6666666666666666
+      }
+    },
+    {
+      "available": [
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CONFIRMED"
+      },
+      "consistency": 1.0,
+      "ess": 0.2983529052612,
+      "hour": "2025-06-02T06:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": false
+      },
+      "missing": [
+        "synth-primary",
+        "synth-upstream-01",
+        "synth-upstream-02"
+      ],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.4479024544586882,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 0.6666666666666666
+      }
+    },
+    {
+      "available": [
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CONFIRMED"
+      },
+      "consistency": 1.0,
+      "ess": 0.2983529052612,
+      "hour": "2025-06-02T07:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": false
+      },
+      "missing": [
+        "synth-primary",
+        "synth-upstream-01",
+        "synth-upstream-02"
+      ],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.4479024544586882,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 0.6666666666666666
+      }
+    },
+    {
+      "available": [
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CONFIRMED"
+      },
+      "consistency": 1.0,
+      "ess": 0.2983529052612,
+      "hour": "2025-06-02T08:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": false
+      },
+      "missing": [
+        "synth-primary",
+        "synth-upstream-01",
+        "synth-upstream-02"
+      ],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.4479024544586882,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 0.6666666666666666
+      }
+    },
+    {
+      "available": [
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CONFIRMED"
+      },
+      "consistency": 1.0,
+      "ess": 0.2983529052612,
+      "hour": "2025-06-02T09:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": false
+      },
+      "missing": [
+        "synth-primary",
+        "synth-upstream-01",
+        "synth-upstream-02"
+      ],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.4479024544586882,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 0.6666666666666666
+      }
+    },
+    {
+      "available": [
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CONFIRMED"
+      },
+      "consistency": 1.0,
+      "ess": 0.2983529052612,
+      "hour": "2025-06-02T10:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": false
+      },
+      "missing": [
+        "synth-primary",
+        "synth-upstream-01",
+        "synth-upstream-02"
+      ],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.4479024544586882,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 0.6666666666666666
+      }
+    },
+    {
+      "available": [
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CONFIRMED"
+      },
+      "consistency": 1.0,
+      "ess": 0.2983529052612,
+      "hour": "2025-06-02T11:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": false
+      },
+      "missing": [
+        "synth-primary",
+        "synth-upstream-01",
+        "synth-upstream-02"
+      ],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.4479024544586882,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 0.6666666666666666
+      }
+    },
+    {
+      "available": [
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CONFIRMED"
+      },
+      "consistency": 1.0,
+      "ess": 0.2983529052612,
+      "hour": "2025-06-02T12:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": false
+      },
+      "missing": [
+        "synth-primary",
+        "synth-upstream-01",
+        "synth-upstream-02"
+      ],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.4479024544586882,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 0.6666666666666666
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CONFIRMED"
+      },
+      "consistency": 1.0,
+      "ess": 0.5278551400775078,
+      "hour": "2025-06-02T13:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": false
+      },
+      "missing": [
+        "synth-upstream-01",
+        "synth-upstream-02"
+      ],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.7924428040422946,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 0.6666666666666666
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CONFIRMED"
+      },
+      "consistency": 1.0,
+      "ess": 0.5278551400775078,
+      "hour": "2025-06-02T14:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": false
+      },
+      "missing": [
+        "synth-upstream-01",
+        "synth-upstream-02"
+      ],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.7924428040422946,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 0.6666666666666666
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CONFIRMED"
+      },
+      "consistency": 1.0,
+      "ess": 0.6655564809672925,
+      "hour": "2025-06-02T15:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": false
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 0.6666666666666666
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CONFIRMED"
+      },
+      "consistency": 1.0,
+      "ess": 0.6655564809672925,
+      "hour": "2025-06-02T16:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": false
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 0.6666666666666666
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CONFIRMED"
+      },
+      "consistency": 1.0,
+      "ess": 0.6655564809672925,
+      "hour": "2025-06-02T17:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": false
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 0.6666666666666666
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CONFIRMED"
+      },
+      "consistency": 1.0,
+      "ess": 0.6655564809672925,
+      "hour": "2025-06-02T18:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": false
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 0.6666666666666666
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CONFIRMED"
+      },
+      "consistency": 1.0,
+      "ess": 0.6655564809672925,
+      "hour": "2025-06-02T19:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": false
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 0.6666666666666666
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CONFIRMED"
+      },
+      "consistency": 1.0,
+      "ess": 0.6655564809672925,
+      "hour": "2025-06-02T20:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": false
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 0.6666666666666666
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CONFIRMED"
+      },
+      "consistency": 1.0,
+      "ess": 0.6655564809672925,
+      "hour": "2025-06-02T21:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": false
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 0.6666666666666666
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CONFIRMED"
+      },
+      "consistency": 1.0,
+      "ess": 0.6655564809672925,
+      "hour": "2025-06-02T22:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": false
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 0.6666666666666666
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CONFIRMED"
+      },
+      "consistency": 1.0,
+      "ess": 0.6655564809672925,
+      "hour": "2025-06-02T23:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": false
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 0.6666666666666666
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CONFIRMED"
+      },
+      "consistency": 1.0,
+      "ess": 0.6655564809672925,
+      "hour": "2025-06-03T00:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": false
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 0.6666666666666666
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CONFIRMED"
+      },
+      "consistency": 1.0,
+      "ess": 0.6655564809672925,
+      "hour": "2025-06-03T01:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": false
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 0.6666666666666666
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CONFIRMED"
+      },
+      "consistency": 1.0,
+      "ess": 0.6655564809672925,
+      "hour": "2025-06-03T02:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": false
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 0.6666666666666666
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CONFIRMED"
+      },
+      "consistency": 1.0,
+      "ess": 0.6655564809672925,
+      "hour": "2025-06-03T03:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": false
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 0.6666666666666666
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CONFIRMED"
+      },
+      "consistency": 1.0,
+      "ess": 0.6655564809672925,
+      "hour": "2025-06-03T04:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": false
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 0.6666666666666666
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CONFIRMED"
+      },
+      "consistency": 1.0,
+      "ess": 0.6655564809672925,
+      "hour": "2025-06-03T05:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": false
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 0.6666666666666666
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CONFIRMED"
+      },
+      "consistency": 1.0,
+      "ess": 0.6655564809672925,
+      "hour": "2025-06-03T06:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": false
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 0.6666666666666666
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CONFIRMED"
+      },
+      "consistency": 1.0,
+      "ess": 0.6655564809672925,
+      "hour": "2025-06-03T07:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": false
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 0.6666666666666666
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CONFIRMED"
+      },
+      "consistency": 1.0,
+      "ess": 0.6655564809672925,
+      "hour": "2025-06-03T08:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": false
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 0.6666666666666666
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CONFIRMED"
+      },
+      "consistency": 1.0,
+      "ess": 0.6655564809672925,
+      "hour": "2025-06-03T09:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": false
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 0.6666666666666666
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CONFIRMED"
+      },
+      "consistency": 1.0,
+      "ess": 0.6655564809672925,
+      "hour": "2025-06-03T10:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": false
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 0.6666666666666666
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CONFIRMED"
+      },
+      "consistency": 1.0,
+      "ess": 0.6655564809672925,
+      "hour": "2025-06-03T11:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": false
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 0.6666666666666666
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CONFIRMED"
+      },
+      "consistency": 1.0,
+      "ess": 0.6655564809672925,
+      "hour": "2025-06-03T12:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": false
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 0.6666666666666666
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CONFIRMED"
+      },
+      "consistency": 1.0,
+      "ess": 0.6655564809672925,
+      "hour": "2025-06-03T13:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": false
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 0.6666666666666666
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CONFIRMED"
+      },
+      "consistency": 1.0,
+      "ess": 0.6655564809672925,
+      "hour": "2025-06-03T14:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": false
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 0.6666666666666666
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CONFIRMED"
+      },
+      "consistency": 1.0,
+      "ess": 0.6655564809672925,
+      "hour": "2025-06-03T15:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": false
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 0.6666666666666666
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CONFIRMED"
+      },
+      "consistency": 1.0,
+      "ess": 0.6655564809672925,
+      "hour": "2025-06-03T16:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": false
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 0.6666666666666666
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CONFIRMED"
+      },
+      "consistency": 1.0,
+      "ess": 0.6655564809672925,
+      "hour": "2025-06-03T17:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": false
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 0.6666666666666666
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CONFIRMED"
+      },
+      "consistency": 1.0,
+      "ess": 0.6655564809672925,
+      "hour": "2025-06-03T18:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": false
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 0.6666666666666666
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CONFIRMED"
+      },
+      "consistency": 1.0,
+      "ess": 0.6655564809672925,
+      "hour": "2025-06-03T19:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": false
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 0.6666666666666666
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CONFIRMED"
+      },
+      "consistency": 1.0,
+      "ess": 0.6655564809672925,
+      "hour": "2025-06-03T20:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": false
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 0.6666666666666666
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CONFIRMED"
+      },
+      "consistency": 1.0,
+      "ess": 0.6655564809672925,
+      "hour": "2025-06-03T21:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": false
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 0.6666666666666666
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CONFIRMED"
+      },
+      "consistency": 1.0,
+      "ess": 0.6655564809672925,
+      "hour": "2025-06-03T22:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": false
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 0.6666666666666666
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CONFIRMED"
+      },
+      "consistency": 1.0,
+      "ess": 0.6655564809672925,
+      "hour": "2025-06-03T23:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": false
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 0.6666666666666666
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CONFIRMED"
+      },
+      "consistency": 1.0,
+      "ess": 0.6655564809672925,
+      "hour": "2025-06-04T00:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": false
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 0.6666666666666666
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CONFIRMED"
+      },
+      "consistency": 1.0,
+      "ess": 0.6655564809672925,
+      "hour": "2025-06-04T01:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": false
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 0.6666666666666666
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CONFIRMED"
+      },
+      "consistency": 1.0,
+      "ess": 0.6655564809672925,
+      "hour": "2025-06-04T02:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": false
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 0.6666666666666666
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CONFIRMED"
+      },
+      "consistency": 1.0,
+      "ess": 0.6655564809672925,
+      "hour": "2025-06-04T03:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": false
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 0.6666666666666666
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CONFIRMED"
+      },
+      "consistency": 1.0,
+      "ess": 0.6655564809672925,
+      "hour": "2025-06-04T04:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": false
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 0.6666666666666666
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CONFIRMED"
+      },
+      "consistency": 1.0,
+      "ess": 0.6655564809672925,
+      "hour": "2025-06-04T05:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": false
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 0.6666666666666666
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CONFIRMED"
+      },
+      "consistency": 1.0,
+      "ess": 0.6655564809672925,
+      "hour": "2025-06-04T06:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": false
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 0.6666666666666666
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CONFIRMED"
+      },
+      "consistency": 1.0,
+      "ess": 0.6655564809672925,
+      "hour": "2025-06-04T07:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": false
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 0.6666666666666666
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CONFIRMED"
+      },
+      "consistency": 1.0,
+      "ess": 0.6655564809672925,
+      "hour": "2025-06-04T08:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": false
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 0.6666666666666666
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CONFIRMED"
+      },
+      "consistency": 1.0,
+      "ess": 0.6655564809672925,
+      "hour": "2025-06-04T09:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": false
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 0.6666666666666666
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CONFIRMED"
+      },
+      "consistency": 1.0,
+      "ess": 0.6655564809672925,
+      "hour": "2025-06-04T10:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": false
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 0.6666666666666666
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CONFIRMED"
+      },
+      "consistency": 1.0,
+      "ess": 0.6655564809672925,
+      "hour": "2025-06-04T11:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": false
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 0.6666666666666666
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CONFIRMED"
+      },
+      "consistency": 1.0,
+      "ess": 0.6655564809672925,
+      "hour": "2025-06-04T12:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": false
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 0.6666666666666666
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CONFIRMED"
+      },
+      "consistency": 1.0,
+      "ess": 0.6655564809672925,
+      "hour": "2025-06-04T13:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": false
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 0.6666666666666666
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CONFIRMED"
+      },
+      "consistency": 1.0,
+      "ess": 0.6655564809672925,
+      "hour": "2025-06-04T14:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": false
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 0.6666666666666666
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CONFIRMED"
+      },
+      "consistency": 1.0,
+      "ess": 0.6655564809672925,
+      "hour": "2025-06-04T15:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": false
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 0.6666666666666666
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CONFIRMED"
+      },
+      "consistency": 1.0,
+      "ess": 0.6655564809672925,
+      "hour": "2025-06-04T16:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": false
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 0.6666666666666666
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CONFIRMED"
+      },
+      "consistency": 1.0,
+      "ess": 0.6655564809672925,
+      "hour": "2025-06-04T17:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": false
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 0.6666666666666666
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CONFIRMED"
+      },
+      "consistency": 1.0,
+      "ess": 0.6655564809672925,
+      "hour": "2025-06-04T18:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": false
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 0.6666666666666666
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CONFIRMED"
+      },
+      "consistency": 1.0,
+      "ess": 0.6655564809672925,
+      "hour": "2025-06-04T19:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": false
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 0.6666666666666666
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CONFIRMED"
+      },
+      "consistency": 1.0,
+      "ess": 0.6655564809672925,
+      "hour": "2025-06-04T20:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": false
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 0.6666666666666666
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CONFIRMED"
+      },
+      "consistency": 1.0,
+      "ess": 0.6655564809672925,
+      "hour": "2025-06-04T21:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": false
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 0.6666666666666666
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CONFIRMED"
+      },
+      "consistency": 1.0,
+      "ess": 0.6655564809672925,
+      "hour": "2025-06-04T22:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": false
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 0.6666666666666666
+      }
+    },
+    {
+      "available": [
+        "synth-primary",
+        "synth-redundant-01",
+        "synth-redundant-02",
+        "synth-upstream-01",
+        "synth-upstream-02",
+        "synth-upstream-03"
+      ],
+      "common_mode": {
+        "PRIMARY": "CLEAR",
+        "REDUNDANT": "CLEAR",
+        "UPSTREAM": "CONFIRMED"
+      },
+      "consistency": 1.0,
+      "ess": 0.6655564809672925,
+      "hour": "2025-06-04T23:00:00+05:30",
+      "independence_map": {
+        "PRIMARY": true,
+        "REDUNDANT": true,
+        "UPSTREAM": false
+      },
+      "missing": [],
+      "terms": {
+        "consistency": 1.0,
+        "coverage": 0.9991670137924584,
+        "freshness": 0.9991670137924583,
+        "health": 1.0,
+        "independence": 0.6666666666666666
+      }
+    }
+  ],
+  "target": "synth-primary"
+}

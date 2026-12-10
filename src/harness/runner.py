@@ -50,7 +50,17 @@ RESULT_SCHEMA_VERSION = "floodgate.result.v1"
 USE_UPPER_BOUND_DECISION = False
 
 COST_MATRIX = {"c_FN": 100, "c_FP": 10, "c_A": 1}
-THRESHOLDS = {ANCHOR.device_id: ANCHOR.stage_threshold_m}
+# ADR-0022: the synthetic fixture shares the 9.45 m warning band on every
+# station, so Arm 1/Arm 2 can look the target threshold up by device id.
+THRESHOLDS = {
+    ANCHOR.device_id: ANCHOR.stage_threshold_m,
+    "synth-primary": ANCHOR.stage_threshold_m,
+    "synth-redundant-01": ANCHOR.stage_threshold_m,
+    "synth-redundant-02": ANCHOR.stage_threshold_m,
+    "synth-upstream-01": ANCHOR.stage_threshold_m,
+    "synth-upstream-02": ANCHOR.stage_threshold_m,
+    "synth-upstream-03": ANCHOR.stage_threshold_m,
+}
 
 ROOT = Path(__file__).resolve().parents[2]
 STAGE_FIXTURE = ROOT / "tests" / "fixtures" / "rajghat_1_stage.jsonl"
@@ -165,6 +175,7 @@ def _run_model_arm(
     seed: int,
     device_id: str | None,
     manifest: FaultManifest,
+    apply_faults: bool = True,
 ) -> RunArtifacts:
     out = Path(output_dir)
     out.mkdir(parents=True, exist_ok=True)
@@ -173,9 +184,17 @@ def _run_model_arm(
     target = device_id or ANCHOR.device_id
     if not any(record.get("device_id") == target for record in clean_records):
         target = ANCHOR.device_id
-    records, injection_events = apply_manifest(clean_records, manifest)
+    if apply_faults:
+        records, injection_events = apply_manifest(clean_records, manifest)
+    else:
+        # ADR-0022: a fully-faulted fixture is used as-is; the manifest is the
+        # declarative provenance record, not a second injection.
+        records, injection_events = clean_records, []
     injections_path = out / "injections.ndjson"
-    write_injections(injections_path, injection_events)
+    if injection_events:
+        write_injections(injections_path, injection_events)
+    else:
+        injections_path.write_text("", encoding="utf-8")
 
     scaler, params, calibrator = _forecast_bundle()
     live = build_live_windows(records, device_id=target, scaler=scaler)
@@ -367,8 +386,14 @@ def _run_model_arm(
 
 
 def _truth_by_hour(data_path: str | Path, device_id: str) -> dict[datetime, str]:
+    # ADR-0022: a fixture may carry an explicit ``truth_value`` (the generator's
+    # clean base).  Labels must never be corrupted by an injected/observed
+    # drift, so prefer it when present.  Real fixtures do not define it.
     series = [
-        {"event_time": record["event_time"], "value": record.get("value")}
+        {
+            "event_time": record["event_time"],
+            "value": record.get("truth_value", record.get("value")),
+        }
         for record in read_records(data_path)
         if record.get("device_id") == device_id
     ]
@@ -440,6 +465,7 @@ def run_arm(
     seed: int | None = None,
     device_id: str | None = None,
     commit: str | None = None,
+    apply_faults: bool = True,
 ) -> ArmOutcome:
     """Run one arm end to end and attach its EACM cells and action stream."""
 
@@ -456,7 +482,7 @@ def run_arm(
             output_dir=output_dir,
             seed=effective_seed,
             device_id=device_id,
-            apply_faults=True,
+            apply_faults=apply_faults,
             write_ui=False,
         )
     else:
@@ -468,6 +494,7 @@ def run_arm(
             seed=effective_seed,
             device_id=device_id,
             manifest=manifest,
+            apply_faults=apply_faults,
         )
 
     truth = _truth_by_hour(data_path, artifacts.target_device)
@@ -547,6 +574,17 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--data", default=str(COMPOUND_REPLAY), help="replay JSONL path"
     )
+    parser.add_argument(
+        "--fixture",
+        default=None,
+        help=(
+            "fully-faulted fixture JSONL; used as-is (the manifest is declarative) "
+            "and defaults the target to synth-primary"
+        ),
+    )
+    parser.add_argument(
+        "--device-id", default=None, help="target device id (default: anchor/fixture)"
+    )
     parser.add_argument("--seed", type=int, default=None)
     parser.add_argument(
         "--results-dir", default=str(ROOT / "results" / "eacm"), help="result directory"
@@ -557,14 +595,22 @@ def main(argv: list[str] | None = None) -> int:
     manifest_path = ROOT / "manifests" / f"{manifest_id}.json"
     output_dir = Path(args.results_dir) / f"arm{args.arm}_{manifest_id}"
 
+    data_path = args.fixture or args.data
+    apply_faults = args.fixture is None
+    device_id = args.device_id
+    if args.fixture and device_id is None:
+        device_id = "synth-primary"
+
     from src.harness.result_writer import result_filename, write_arm_result
 
     outcome = run_arm(
         args.arm,
-        data_path=args.data,
+        data_path=data_path,
         manifest_path=manifest_path,
         output_dir=output_dir,
         seed=args.seed,
+        device_id=device_id,
+        apply_faults=apply_faults,
     )
     payload = make_result(outcome)
     name = result_filename(
