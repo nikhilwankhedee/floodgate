@@ -1200,5 +1200,25 @@ result cited by an entry must also satisfy T-CLAIM-01 (commit, seed,
 - **Impact:** S9 is complete; S10 preconditions and open gaps are recorded.
 - **Next:** S10 (not started in this chunk).
 
+---
+
+## E-0055
+
+- **Date:** 2026-12-10T09:00:00+05:30
+- **Category:** CLAIM-LEDGER
+- **Actor:** Agent
+- **Commit:** `142b02e` (S9 promotion being reverted; revert lands in this S9-FIX commit)
+- **Refs:** `docs/CLAIM_LEDGER.md`, `docs/adr/ADR-0019-two-mechanism-c1.md`,
+  `docs/adr/ADR-0020-c1-results.md`
+- **Status:** DONE
+- **Observation:** C1/C1a/C1b reverted to UNSUPPORTED because the S9 SUPPORTED
+  promotion was on a degenerate mechanism (ESS constant 0 due to missing
+  gateway_id). S9-FIX will re-evaluate.
+- **Evidence:** `docs/CLAIM_LEDGER.md` rows C1, C1a, C1b now read UNSUPPORTED and
+  the S9-FIX note records the degenerate-mechanism reason.
+- **Decision:** Do not cite S9 SUPPORTED status; wait for S9-FIX.
+- **Impact:** The paper cannot cite C1 until the gateway fix is evaluated.
+- **Next:** Fix gateway_id propagation and re-run all arms.
+
 
 

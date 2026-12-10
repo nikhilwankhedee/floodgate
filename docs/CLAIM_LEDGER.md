@@ -24,9 +24,9 @@ records the change.
 
 | Claim ID | Type | Statement | Status | Evidence / test route | Last updated commit |
 |---|---|---|---|---|---|
-| **C1** | CENTRAL | Under compound sensor failure, an evidence-gated warning policy (Arm 2) reduces the false-confidence and missed-flood cells of the Evidence-Action Confusion Matrix (EACM) relative to an ungated calibrated forecaster (Arm 1), without eliminating useful warnings, and at a bounded lead-time cost. | **SUPPORTED** | E-0049/E-0050/E-0052: `results/c1_table.md`, `results/c1_table.json`; C1a and C1b pass on 4/4 manifests. Scope caveat: the lead-time clause is not measured in S9 and the harness ESS is 0.0 (ADR-0019/ADR-0020). | `a2772b8` |
-| **C1a** | SUB-CLAIM | Arm 2 false-confidence count < Arm 1 under compound failure. | **SUPPORTED** | E-0049/E-0050: Arm 2 FALSE_CONFIDENCE 0 vs Arm 1 76 on compound_001, compound_002, compound_003 and compound_003b (delta -76 each); `results/c1_table.md`. | `a2772b8` |
-| **C1b** | SUB-CLAIM | Arm 2 missed-flood count ≤ Arm 1 under compound failure. | **SUPPORTED** | E-0049/E-0050: Arm 2 MISSED_FLOOD 0 vs Arm 1 0/0/7/12 on compound_001, compound_002, compound_003 and compound_003b (deltas 0, 0, -7, -12); `results/c1_table.md`. | `a2772b8` |
+| **C1** | CENTRAL | Under compound sensor failure, an evidence-gated warning policy (Arm 2) reduces the false-confidence and missed-flood cells of the Evidence-Action Confusion Matrix (EACM) relative to an ungated calibrated forecaster (Arm 1), without eliminating useful warnings, and at a bounded lead-time cost. | **UNSUPPORTED** | Reverted in S9-FIX (E-0055); the S9 promotion was on a degenerate mechanism. Awaiting the post-gateway-fix re-evaluation (E-0056/E-0057). | `650aa4f` |
+| **C1a** | SUB-CLAIM | Arm 2 false-confidence count < Arm 1 under compound failure. | **UNSUPPORTED** | Reverted in S9-FIX (E-0055). The S9 delta was trivial (`ESS = 0.0` every cycle). Awaiting E-0056/E-0057. | `650aa4f` |
+| **C1b** | SUB-CLAIM | Arm 2 missed-flood count ≤ Arm 1 under compound failure. | **UNSUPPORTED** | Reverted in S9-FIX (E-0055). Awaiting E-0056/E-0057. | `650aa4f` |
 
 ## Integrity notes
 
@@ -40,7 +40,16 @@ records the change.
 - No engineering-log entry may mark a row `SUPPORTED` without also recording the
   result-file path and its provenance fields.
 
-## S9 note (C1)
+## S9-FIX note (C1) — current
+
+C1a/C1b were promoted to SUPPORTED in S9 (commit 142b02e) on a degenerate
+mechanism: ESS = 0.0 at every cycle because the replay rows carry no gateway_id,
+so all stations collapse into one gateway and detect_common_mode marks every
+group CONFIRMED. The 0 false-confidence is trivial. S9-FIX is investigating
+whether C1 holds when ESS has a real signal. Do not cite the S9 SUPPORTED status
+in the paper until S9-FIX re-promotes it honestly.
+
+## S9 note (C1) — historical, reverted
 
 C1a and C1b both pass on all four manifests at commit `a2772b8` (E-0049, E-0050,
 E-0052). C1a: Arm 2 FALSE_CONFIDENCE 0 vs Arm 1 76 on every manifest. C1b: Arm 2
