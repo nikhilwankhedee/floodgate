@@ -1343,7 +1343,7 @@ result cited by an entry must also satisfy T-CLAIM-01 (commit, seed,
 - **Date:** 2026-12-10T11:05:00+05:30
 - **Category:** RESULT
 - **Actor:** Agent
-- **Commit:** `11b71ac`
+- **Commit:** `f115fb0`
 - **Refs:** `scripts/sensitivity_sweeps.py`, `results/ess_min_sweep.json`
 - **Status:** DONE
 - **Observation:** ESS_MIN sweep {0.3,0.4,0.5,0.6,0.7} on compound_003 and
@@ -1353,7 +1353,7 @@ result cited by an entry must also satisfy T-CLAIM-01 (commit, seed,
   stays 0.1354 for ESS_MIN 0.3-0.6 then rises to 0.7292 at 0.7 because median
   ESS 0.6656 falls below the gate (FALSE_CONFIDENCE 0, MISSED_FLOOD 0,
   CORRECT_WARN 10 throughout).
-- **Evidence:** `results/ess_min_sweep.json` at commit `11b71ac`.
+- **Evidence:** `results/ess_min_sweep.json` at commit `f115fb0`.
 - **Decision:** The mechanism is robust to ESS_MIN in [0.3, 0.6]; 0.7 degrades
   the synthetic win toward the real-data abstention regime. ESS_MIN is not
   tuned.
@@ -1367,7 +1367,7 @@ result cited by an entry must also satisfy T-CLAIM-01 (commit, seed,
 - **Date:** 2026-12-10T11:12:00+05:30
 - **Category:** RESULT
 - **Actor:** Agent
-- **Commit:** `11b71ac`
+- **Commit:** `f115fb0`
 - **Refs:** `scripts/sensitivity_sweeps.py`, `results/independence_weighting_sweep.json`
 - **Status:** DONE
 - **Observation:** PRIMARY weight {0.33,0.5,0.67,0.8} with REDUNDANT = UPSTREAM =
@@ -1376,7 +1376,7 @@ result cited by an entry must also satisfy T-CLAIM-01 (commit, seed,
   MISSED_FLOOD 0, CORRECT_WARN 9/10. The role weights feed the coverage term;
   independence is the unweighted mean of the three group flags, so the
   independence sweep is flat by construction.
-- **Evidence:** `results/independence_weighting_sweep.json` at commit `11b71ac`.
+- **Evidence:** `results/independence_weighting_sweep.json` at commit `f115fb0`.
 - **Decision:** C1 verdict is stable over the whole tested range. Do not claim
   that role weighting drives the result.
 - **Impact:** Paper states insensitivity to role weighting with the mechanism

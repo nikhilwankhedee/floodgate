@@ -90,8 +90,8 @@ counts.
 
 ## 3. Results
 
-Provenance for every number below: commit `d59143d` (fixture) and `f115fb0`
-(three-arm run), seed `5001`, manifest `synthetic_001`, data_version
+Provenance for every number below: commit `d59143d` (fixture and three-arm
+run), seed `5001`, manifest `synthetic_001`, data_version
 `synthetic-2025-06-01@2026-12-10`. Result files:
 `results/synthetic_ess.json`, `results/synthetic_c1_table.md`,
 `results/eacm/arm{0,1,2}_synthetic_001_798f1ba5.json`.
@@ -184,7 +184,7 @@ synthetic fixture only**, with the scope caveat recorded in the ledger. C1
 synthetic data and the real fixture is degenerate.
 
 Evidence: `results/synthetic_c1_table.json` and
-`results/eacm/arm*_synthetic_001_798f1ba5.json` at commit `d59143d`/`f115fb0`,
+`results/eacm/arm*_synthetic_001_798f1ba5.json` at commit `d59143d`,
 seed 5001, manifest `synthetic_001`, data_version
 `synthetic-2025-06-01@2026-12-10`. The ledger change is recorded in E-0061…E-0064
 and in the final S10 ledger note.

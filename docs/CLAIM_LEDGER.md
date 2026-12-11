@@ -24,9 +24,9 @@ records the change.
 
 | Claim ID | Type | Statement | Status | Evidence / test route | Last updated commit |
 |---|---|---|---|---|---|
-| **C1** | CENTRAL | Under compound sensor failure, an evidence-gated warning policy (Arm 2) reduces the false-confidence and missed-flood cells of the Evidence-Action Confusion Matrix (EACM) relative to an ungated calibrated forecaster (Arm 1), without eliminating useful warnings, and at a bounded lead-time cost. | **UNSUPPORTED** | C1 covers real and synthetic data. The real fixture remains degenerate (E-0056/E-0057: C1a/C1b PASS 4/4 but ESS < 0.5 at 96/96, abstain 0.9583 on compound_003b; ADR-0021). S10 adds a genuine synthetic win (ADR-0022: median ESS 0.6656, abstain 0.1354, 0 false-confidence, 0 missed-flood) but that is scope-limited to the synthetic fixture. Not citable as SUPPORTED. | `f115fb0` |
-| **C1a** | SUB-CLAIM | Arm 2 false-confidence count < Arm 1 under compound failure, **synthetic fixture scope only**. | **SUPPORTED** | S10 ADR-0022 A.4 gate PASS. `synthetic_001`: Arm 2 FALSE_CONFIDENCE 0 vs Arm 1 7 (delta -7); non-degenerate (median ESS 0.6656, abstain 0.1354, CW 10, CORRECT_SILENCE 73, abstain during h24-36 = 13). Evidence: `results/synthetic_c1_table.md`, `results/eacm/arm2_synthetic_001_798f1ba5.json`. Does NOT apply to the real fixture. | `f115fb0` |
-| **C1b** | SUB-CLAIM | Arm 2 missed-flood count ≤ Arm 1 under compound failure, **synthetic fixture scope only**. | **SUPPORTED** | S10 ADR-0022 A.4 gate PASS. `synthetic_001`: Arm 2 MISSED_FLOOD 0 vs Arm 1 6 (delta -6); same non-degenerate gate. Evidence: `results/synthetic_c1_table.md`, `results/eacm/arm2_synthetic_001_798f1ba5.json`. Does NOT apply to the real fixture. | `f115fb0` |
+| **C1** | CENTRAL | Under compound sensor failure, an evidence-gated warning policy (Arm 2) reduces the false-confidence and missed-flood cells of the Evidence-Action Confusion Matrix (EACM) relative to an ungated calibrated forecaster (Arm 1), without eliminating useful warnings, and at a bounded lead-time cost. | **UNSUPPORTED** | C1 covers real and synthetic data. The real fixture remains degenerate (E-0056/E-0057: C1a/C1b PASS 4/4 but ESS < 0.5 at 96/96, abstain 0.9583 on compound_003b; ADR-0021). S10 adds a genuine synthetic win (ADR-0022: median ESS 0.6656, abstain 0.1354, 0 false-confidence, 0 missed-flood) but that is scope-limited to the synthetic fixture. Not citable as SUPPORTED. | `d59143d` |
+| **C1a** | SUB-CLAIM | Arm 2 false-confidence count < Arm 1 under compound failure, **synthetic fixture scope only**. | **SUPPORTED** | S10 ADR-0022 A.4 gate PASS. `synthetic_001`: Arm 2 FALSE_CONFIDENCE 0 vs Arm 1 7 (delta -7); non-degenerate (median ESS 0.6656, abstain 0.1354, CW 10, CORRECT_SILENCE 73, abstain during h24-36 = 13). Evidence: `results/synthetic_c1_table.md`, `results/eacm/arm2_synthetic_001_798f1ba5.json`. Does NOT apply to the real fixture. | `d59143d` |
+| **C1b** | SUB-CLAIM | Arm 2 missed-flood count ≤ Arm 1 under compound failure, **synthetic fixture scope only**. | **SUPPORTED** | S10 ADR-0022 A.4 gate PASS. `synthetic_001`: Arm 2 MISSED_FLOOD 0 vs Arm 1 6 (delta -6); same non-degenerate gate. Evidence: `results/synthetic_c1_table.md`, `results/eacm/arm2_synthetic_001_798f1ba5.json`. Does NOT apply to the real fixture. | `d59143d` |
 
 ## Integrity notes
 
@@ -74,7 +74,7 @@ non-degeneracy gate passes: median ESS 0.6656 (> 0.5), Arm 2 abstain 0.1354
 Arm 2 FALSE_CONFIDENCE 0 vs Arm 1 7 (C1a, delta −7) and MISSED_FLOOD 0 vs Arm 1 6
 (C1b, delta −6). C1a and C1b are therefore **SUPPORTED for the synthetic fixture
 only**. Evidence: `results/synthetic_c1_table.md`,
-`results/eacm/arm{0,1,2}_synthetic_001_798f1ba5.json` at commit `f115fb0`, seed
+`results/eacm/arm{0,1,2}_synthetic_001_798f1ba5.json` at commit `d59143d`, seed
 `5001`, manifest `synthetic_001`, data_version
 `synthetic-2025-06-01@2026-12-10`.
 

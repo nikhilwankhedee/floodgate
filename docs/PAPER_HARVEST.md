@@ -17,8 +17,8 @@ Falsified sub-claims: **none**. No claim is FALSIFIED or REFUTED. C1 stays
 UNSUPPORTED rather than falsified because its inequalities hold on the real
 fixture; the real result is degenerate, not contradictory (ADR-0021).
 
-Provenance of the synthetic promotion: fixture commit `d59143d`, three-arm run
-commit `f115fb0`, seed `5001`, manifest `synthetic_001`, data_version
+Provenance of the synthetic promotion: fixture and three-arm run commit
+`d59143d`, seed `5001`, manifest `synthetic_001`, data_version
 `synthetic-2025-06-01@2026-12-10`. Provenance of the real evaluation: commit
 `dae3c94`, manifests `compound_001/002/003/003b`.
 
@@ -70,7 +70,7 @@ from the compound manifests. Result files: `results/eacm/arm{0,1,2}_compound_*.j
 
 ### 3.2 Synthetic fixture (all arms × `synthetic_001`)
 
-Provenance: commit `f115fb0`, seed `5001`, manifest `synthetic_001`,
+Provenance: commit `d59143d`, seed `5001`, manifest `synthetic_001`,
 data_version `synthetic-2025-06-01@2026-12-10`. Result files:
 `results/eacm/arm{0,1,2}_synthetic_001_798f1ba5.json`,
 `results/synthetic_c1_table.md`.
@@ -88,7 +88,7 @@ behaviour on non-flood hours.
 ## 4. Pareto curves
 
 Provenance: real points from `results/pareto.json` (commit `dae3c94`); synthetic
-points from `results/synthetic_c1_table.json` (commit `f115fb0`).
+points from `results/synthetic_c1_table.json` (commit `d59143d`).
 
 | fixture | manifest | arm | abstain_rate | FALSE_CONFIDENCE |
 | --- | --- | ---: | ---: | ---: |
